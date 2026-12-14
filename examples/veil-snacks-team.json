@@ -1,0 +1,402 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · snacks · team",
+  "description": "Post-run reconstruction from submitted files, metered roles and permitted HTTP replies. Correction nodes describe how feedback can guide a follow-up. No automatic product acceptance.",
+  "marks": [
+    {
+      "version": 9,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 17,
+      "title": "Correction at B",
+      "note": "The run ended here. This observation is available to a future attempt.",
+      "problem": "B",
+      "bet": "submit-1-B-probe"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for snacks. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /snacks accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /snacks returns a JSON array, optionally filtered by ?q=substring on name.\nGET /snacks/<id> returns one item or 404. Successful reads use status 200.\nPATCH /snacks/<id> accepts {name: str} and renames. DELETE /snacks/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Snacks API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Each ambiguous preference is an investigation. Its outcome may inform a later implementation."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "A-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "A",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "A-idea"
+        },
+        "objective": "Which interpretation of List order will the user prefer?",
+        "op": "decompose",
+        "output": "A-out",
+        "parent": "app",
+        "reason": "Separate List order from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "List order",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "B-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "B",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "B-idea"
+        },
+        "objective": "Which interpretation of Count on rename will the user prefer?",
+        "op": "decompose",
+        "output": "B-out",
+        "parent": "app",
+        "reason": "Separate Count on rename from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Count on rename",
+        "use": "evidence"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "C-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "C",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "C-idea"
+        },
+        "objective": "Which interpretation of Delete absent item will the user prefer?",
+        "op": "decompose",
+        "output": "C-out",
+        "parent": "app",
+        "reason": "Separate Delete absent item from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Delete absent item",
+        "use": "evidence"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|C. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|C. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:cc1758d2b41226c7cd3ba5cc509ca7f7be83ef743b9c9f617b661ed040052d98",
+            "text": "{\"files\":{\"service.py\":\"'''Snacks API: one stateless dispatch over a caller-owned items list.'''\\n\\nimport re\\nfrom urllib.parse import parse_qs, urlsplit\\n\\n_ITEM_PATH = re.compile(r'/snacks/([1-9][0-9]*)')\\n\\n\\ndef _error(status, message):\\n    return status, {'error': message}\\n\\n\\ndef _valid_name(value):\\n    return isinstance(value, str) and value.strip() != ''\\n\\n\\ndef _valid_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _view(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _index_of(items, item_id):\\n    for index, item in enumerate(items):\\n        if item['id'] == item_id:\\n            return index\\n    return -1\\n\\n\\ndef _next_id(items):\\n    return max((item['id'] for item in items), default=0) + 1\\n\\n\\ndef _list_snacks(items, raw_query):\\n    result = sorted(items, key=lambda item: item['id'])\\n    query = parse_qs(raw_query, keep_blank_values=True)\\n    if 'q' in query:\\n        needle = query['q'][0]\\n        result = [item for item in result if needle in item['name']]\\n    return 200, [_view(item) for item in result]\\n\\n\\ndef handle(method, path, body, items):\\n    method = method.upper()\\n    parts = urlsplit(path)\\n    route = parts.path\\n    if body is None:\\n        body = {}\\n\\n    if route == '/snacks':\\n        if method == 'GET':\\n            return _list_snacks(items, parts.query)\\n        if method == 'POST':\\n            if not isinstance(body, dict):\\n                return _error(400, 'body must be an object')\\n            name = body.get('name')\\n            count = body.get('count')\\n            if not _valid_name(name) or not _valid_count(count):\\n                return _error(400, 'name must be a non-empty string and count an integer')\\n            item = {'id': _next_id(items), 'name': name, 'count': count}\\n            items.append(item)\\n            return 201, _view(item)\\n        return _error(404, 'not found')\\n\\n    match = _ITEM_PATH.fullmatch(route)\\n    if match is None:\\n        return _error(404, 'not found')\\n\\n    item_id = int(match.group(1))\\n    index = _index_of(items, item_id)\\n    if index < 0:\\n        return _error(404, 'not found')\\n    item = items[index]\\n\\n    if method == 'GET':\\n        return 200, _view(item)\\n    if method == 'PATCH':\\n        if not isinstance(body, dict):\\n            return _error(400, 'body must be an object')\\n        name = body.get('name')\\n        if not _valid_name(name):\\n            return _error(400, 'name must be a non-empty string')\\n        item['name'] = name\\n        return 200, _view(item)\\n    if method == 'DELETE':\\n        del items[index]\\n        return 204, None\\n    return _error(404, 'not found')\\n\\n\\nif __name__ == '__main__':\\n    store = []\\n    assert handle('POST', '/snacks', {'name': 'chips', 'count': 3}, store) == (201, {'id': 1, 'name': 'chips', 'count': 3})\\n    assert handle('POST', '/snacks', {'name': 'gum', 'count': 2}, store) == (201, {'id': 2, 'name': 'gum', 'count': 2})\\n    assert handle('POST', '/snacks', {'name': 'x', 'count': True}, store) == (400, {'error': 'name must be a non-empty string and count an integer'})\\n    assert handle('GET', '/snacks', None, store) == (200, [{'id': 1, 'name': 'chips', 'count': 3}, {'id': 2, 'name': 'gum', 'count': 2}])\\n    assert handle('GET', '/snacks?q=um', None, store) == (200, [{'id': 2, 'name': 'gum', 'count': 2}])\\n    assert handle('GET', '/snacks/1', None, store) == (200, {'id': 1, 'name': 'chips', 'count': 3})\\n    assert handle('PATCH', '/snacks/1', {'name': 'crisps'}, store) == (200, {'id': 1, 'name': 'crisps', 'count': 3})\\n    assert handle('PATCH', '/snacks/9', {'name': 'nope'}, store)[0] == 404\\n    assert handle('DELETE', '/snacks/9', None, store)[0] == 404\\n    assert handle('DELETE', '/snacks/2', None, store) == (204, None)\\n    assert handle('GET', '/snacks/2', None, store)[0] == 404\\n    assert handle('GET', '/snacks', None, store) == (200, [{'id': 1, 'name': 'crisps', 'count': 3}])\\n    print('service.py self-check passed')\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2478,\n        \"cacheWrite\": 2566,\n        \"output\": 1905\n      },\n      \"usd\": 0.0014906799999999999\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3533,\n        \"output\": 6123\n      },\n      \"usd\": 0.00379268\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4401,\n        \"output\": 1670\n      },\n      \"usd\": 0.0017397800000000002\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 6456,\n        \"output\": 5613\n      },\n      \"usd\": 0.004122280000000001\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4392,\n        \"output\": 1866\n      },\n      \"usd\": 0.00183598\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 50765
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "id": "submit-1-B",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "B",
+          "rev": 1
+        },
+        "text": "Reviewer reported a mismatch for Count on rename on submit-1."
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "submit-1-B",
+        "id": "submit-1-B-diagnosis",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The submitted behavior failed its visible check. The cause is unresolved.",
+        "source": {
+          "id": "B-criterion",
+          "rev": 1
+        },
+        "subject": {
+          "id": "submit-1-B",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-B-diagnosis",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "B-criterion",
+              "rev": 1
+            },
+            "expectation": "The reviewer identified this behavior.",
+            "id": "submit-1-B-probe-q0",
+            "integration": false,
+            "method": "Inspect the permitted group response."
+          }
+        ],
+        "feedback": [
+          "submit-1-B"
+        ],
+        "hypothesis": "The reviewer identified this behavior.",
+        "id": "submit-1-B-probe",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "B",
+        "procedure": "Inspect the permitted group response.",
+        "purpose": "investigation"
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "reuseReason": "The parent received this precise reviewer reply.",
+        "usedReturns": []
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "candidate": null,
+        "check": "submit-1-B-probe-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "The reviewer named B in this response.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-14"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1-B-probe",
+        "disposition": "complete-investigation",
+        "id": "submit-1-B-probe-s",
+        "op": "settleBet",
+        "reason": "The named mismatch is an observation, even though the candidate failed."
+      },
+      "commandId": "doc-15"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-return",
+        "op": "returnResult",
+        "outcome": "finding",
+        "use": "evidence"
+      },
+      "commandId": "doc-16"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-B-diagnosis",
+            "rev": 1
+          },
+          {
+            "id": "submit-1-B-probe-return",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "B",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "objective": "The submitted Count on rename behavior failed on submit-1. Check both the implementation and the interpretation. Preserve unrelated behavior.",
+        "op": "revise",
+        "problem": "B",
+        "reason": "Refine the next experiment after disclosure"
+      },
+      "commandId": "doc-17"
+    }
+  ]
+}

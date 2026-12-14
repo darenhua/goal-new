@@ -1,0 +1,29 @@
+{
+  "name": "realizing-intent",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Local intent workspace with one shared deterministic reducer",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "examples": "node tools/examples.mjs",
+    "portable": "node tools/bundle.mjs",
+    "browser": "node test/browser.mjs",
+    "start": "node cli.mjs serve",
+    "screens": "node tools/screens.mjs",
+    "regrade": "python3 -B eval/report.py",
+    "offline-tests": "python3 -B test/test_eval.py -v && PORTABLE=1 node test/browser.mjs && node test/workflows.mjs && node test/chat-browser.mjs && node test/adaptive-browser.mjs && node test/lab-browser.mjs && node test/veil-viewer.mjs",
+    "verify": "npm run regrade && npm run portable && npm test && npm run offline-tests",
+    "kit": "python3 -B tools/kit.py"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}

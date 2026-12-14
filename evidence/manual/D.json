@@ -1,0 +1,317 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Evidence design",
+  "description": "",
+  "marks": [],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "criterion-5909d82785338fb386",
+            "text": "Name the action and count for every step."
+          }
+        ],
+        "id": "root",
+        "idea": {
+          "hypothesis": "Log the observed result.",
+          "id": "idea-e92053a4ea19ef778f"
+        },
+        "objective": "Make count mismatches reproducible.",
+        "op": "init",
+        "title": "Evidence design"
+      },
+      "commandId": "cmd-ee79ea1943f615e88c"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "design-3384e3555e4dbf61ae",
+            "text": "Integrate compatible results into Evidence design."
+          }
+        ],
+        "content": {
+          "text": "Make count mismatches reproducible."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "root",
+        "reason": "Declare the destination for child results."
+      },
+      "commandId": "cmd-dcaec1405d20d6c320"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "criterion-4dbc4e3b9ac3d3aabf",
+            "text": "Include the action, previous count and result."
+          }
+        ],
+        "expected": {
+          "id": "idea-e92053a4ea19ef778f",
+          "rev": 1
+        },
+        "id": "problem-7d3ecb5e627851d654",
+        "idea": {
+          "hypothesis": "Compare two records of a tap.",
+          "id": "idea-0f02a1ab5931d6fcea"
+        },
+        "objective": "Choose between screenshots and event rows.",
+        "op": "decompose",
+        "parent": "root",
+        "reason": "Give this obligation its own checks and history.",
+        "retention": "trial",
+        "returnTo": {
+          "anchor": "design-3384e3555e4dbf61ae",
+          "kind": "design"
+        },
+        "title": "Evidence format",
+        "use": "evidence"
+      },
+      "commandId": "cmd-072d354e619a55d1e5"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-4dbc4e3b9ac3d3aabf",
+              "rev": 1
+            },
+            "expectation": "Include the action, previous count and result.",
+            "id": "check-cb39eb880a4ae16611",
+            "method": "Compare an image of the final count with an event row."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "Compare two records of a tap.",
+        "id": "bet-38040adbed3ac8594c",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "problem-7d3ecb5e627851d654",
+        "procedure": "Compare an image of the final count with an event row.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-78572a764fbbabbdca"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-38040adbed3ac8594c",
+        "candidate": {
+          "content": {
+            "text": "export const row=(action,before,after)=>[action,before,after].join(\" | \")"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "tap | 0 | 1"
+            },
+            "description": "The image showed one. The row also gave the action and the previous count.",
+            "id": "evidence-55ff1780df738af699"
+          }
+        ],
+        "id": "outcome-90b28e549195ca591b",
+        "observation": "The image showed one. The row also gave the action and the previous count.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-87d4331bf74f5c1841"
+    },
+    {
+      "command": {
+        "bet": "bet-38040adbed3ac8594c",
+        "candidate": {
+          "id": "problem-7d3ecb5e627851d654-output",
+          "rev": 1
+        },
+        "check": "check-cb39eb880a4ae16611",
+        "evidence": [
+          "evidence-55ff1780df738af699"
+        ],
+        "id": "judgment-6f36f4863d330ec642",
+        "kind": "check",
+        "op": "review",
+        "reason": "The image showed one. The row also gave the action and the previous count.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-9729a2087743090d6a"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-38040adbed3ac8594c",
+        "disposition": "accept",
+        "id": "settlement-268af9746caff02096",
+        "op": "settleBet",
+        "reason": "The image showed one. The row also gave the action and the previous count."
+      },
+      "commandId": "cmd-7381268e8ae06bb4c6"
+    },
+    {
+      "command": {
+        "bet": "bet-38040adbed3ac8594c",
+        "destination": {
+          "id": "design-3384e3555e4dbf61ae",
+          "rev": 1
+        },
+        "evidence": [
+          "evidence-55ff1780df738af699"
+        ],
+        "id": "return-f1c5061ce0e1c76a19",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "problem-7d3ecb5e627851d654-output",
+          "rev": 1
+        },
+        "use": "evidence"
+      },
+      "commandId": "cmd-7ae115c41db087edad"
+    },
+    {
+      "command": {
+        "basis": [],
+        "expected": {
+          "id": "problem-7d3ecb5e627851d654",
+          "rev": 1
+        },
+        "kind": "retention",
+        "op": "revise",
+        "problem": "problem-7d3ecb5e627851d654",
+        "reason": "Keep the comparison available for future work.",
+        "retention": "retained"
+      },
+      "commandId": "cmd-e2467b4d72e71d9aa0"
+    },
+    {
+      "command": {
+        "anchors": [
+          "design-3384e3555e4dbf61ae"
+        ],
+        "basis": [
+          {
+            "id": "return-f1c5061ce0e1c76a19",
+            "rev": 1
+          }
+        ],
+        "content": {
+          "text": "For every tap, show action, previous count and resulting count."
+        },
+        "expected": {
+          "id": "root-spec",
+          "rev": 1
+        },
+        "kind": "spec",
+        "needs": [],
+        "op": "revise",
+        "problem": "root",
+        "reason": "The comparison showed which user action caused the change."
+      },
+      "commandId": "cmd-cafa817bbe09a854b1"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "return-f1c5061ce0e1c76a19",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-5909d82785338fb386",
+              "rev": 1
+            },
+            "expectation": "Name the action and count for every step.",
+            "id": "check-d850ab674e697ce979",
+            "method": "Read two tap events in sequence."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "Log the observed result.",
+        "id": "bet-c8f8eff0e25990663a",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "root",
+        "procedure": "Read two tap events in sequence.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-a91c9a8d2192204bc7"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-c8f8eff0e25990663a",
+        "candidate": {
+          "content": {
+            "text": "export const row=(action,before,after)=>[action,before,after].join(\" | \")\nexport const increment = n => n + 1\nexport const record=(n)=>row(\"tap\",n,increment(n))"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "tap | 0 | 1\ntap | 1 | 2"
+            },
+            "description": "Every tap has a distinct transition in order.",
+            "id": "evidence-6328b73bc44e27742c"
+          }
+        ],
+        "id": "outcome-6594470d32324b2801",
+        "observation": "Every tap has a distinct transition in order.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "return-f1c5061ce0e1c76a19"
+        ]
+      },
+      "commandId": "cmd-a2f0041dcffe9cf5d2"
+    },
+    {
+      "command": {
+        "bet": "bet-c8f8eff0e25990663a",
+        "candidate": {
+          "id": "root-output",
+          "rev": 1
+        },
+        "check": "check-d850ab674e697ce979",
+        "evidence": [
+          "evidence-6328b73bc44e27742c"
+        ],
+        "id": "judgment-2cfd27f3f5f7a506b3",
+        "kind": "check",
+        "op": "review",
+        "reason": "Every tap has a distinct transition in order.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-3fe824e1ad4e0f5001"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-c8f8eff0e25990663a",
+        "disposition": "accept",
+        "id": "settlement-8df6dc5e45d05fd518",
+        "op": "settleBet",
+        "reason": "Every tap has a distinct transition in order."
+      },
+      "commandId": "cmd-19e4193856f71b01d7"
+    }
+  ]
+}

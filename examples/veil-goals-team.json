@@ -1,0 +1,255 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · goals · alternatives",
+  "description": "One coding agent implemented alternate interpretations. A second submission, when made, changes only the disclosed flags. Review the recorded switches and the complete files.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at A, C. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 10,
+      "title": "Submission 2 rejected",
+      "note": "Review 2 disclosed a mismatch at A. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for goals. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /goals accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /goals returns a JSON array, optionally filtered by ?q=substring on name.\nGET /goals/<id> returns one item or 404. Successful reads use status 200.\nPATCH /goals/<id> accepts {name: str} and renames. DELETE /goals/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Goals API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:17fe4fc661a2e52e992e91ad79cc3031694afeb384e771e89cb2356f88e06505",
+            "text": "{\"files\":{\"service.py\":\"INTENT_ALT = {\\\"A\\\": False, \\\"C\\\": False, \\\"D\\\": False}\\nfrom urllib.parse import urlsplit, parse_qs\\n\\n\\ndef _find_index(items, item_id):\\n    for index, item in enumerate(items):\\n        if item['id'] == item_id:\\n            return index\\n    return -1\\n\\n\\ndef _parse_id(segment):\\n    if not (segment.isascii() and segment.isdigit()):\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n        return 400, None\\n    next_id = max((item['id'] for item in items), default=0) + 1\\n    item = {'id': next_id, 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    needle = parse_qs(query).get('q', [None])[0]\\n    result = [dict(item) for item in items if needle is None or needle in item['name']]\\n    if INTENT_ALT['A']:\\n        result.reverse()\\n    return 200, result\\n\\n\\ndef _rename(index, body, items):\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    items[index]['name'] = body['name']\\n    if INTENT_ALT['D']:\\n        return 204, None\\n    return 200, dict(items[index])\\n\\n\\ndef handle(method, path, body, items):\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split('/') if s]\\n    if not segments or segments[0] != 'goals' or len(segments) > 2:\\n        return 404, None\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(parts.query, items)\\n        return 405, None\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    if method not in ('GET', 'PATCH', 'DELETE'):\\n        return 405, None\\n    index = _find_index(items, item_id)\\n    if index < 0:\\n        if method == 'DELETE' and INTENT_ALT['C']:\\n            return 204, None\\n        return 404, None\\n    if method == 'GET':\\n        return 200, dict(items[index])\\n    if method == 'PATCH':\\n        return _rename(index, body, items)\\n    del items[index]\\n    return 204, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"A\",\n      \"C\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2772,\n        \"output\": 5359\n      },\n      \"usd\": 0.0032584800000000002\n    }\n  ],\n  \"alternatives\": {\n    \"flags\": {\n      \"A\": false,\n      \"C\": false,\n      \"D\": false\n    },\n    \"changed\": [],\n    \"bodyHash\": \"sha256:c6c794e0122801c670d23f760c55415c7ec5be214c25584efe7d9c740843e052\",\n    \"summary\": \"Implements handle(method, path, body, items) for the Goals API using only the standard library. The file does not define INTENT_ALT; the controller's prepended line supplies it. Each choice is referenced in its code path. A (List order): False = stored insertion order, the best interpretation; True = newest first, the list reversed. C (Delete absent item): False = 404 for an unknown id, the best interpretation; True = 204, an idempotent delete. D (Rename response): False = 200 with the updated item, the best interpretation; True = 204 with no body. Unrecognized routes return 404, and unsupported methods return 405. Invalid bodies return 400. Ids are positive integers equal to the current maximum id plus one, starting at 1. Query filtering is a case-sensitive substring match on name via ?q=.\"\n  }\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at A, C. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 10571
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at A, C. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "id": "submit-1-reply",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "submit-1",
+          "rev": 1
+        },
+        "text": "Review 1 disclosed a mismatch at A, C. Other groups may still contain errors."
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The alternate readings of the disclosed choices repair the rejected handler.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under AC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [
+          "submit-1-reply"
+        ],
+        "hypothesis": "The alternate readings of the disclosed choices repair the rejected handler.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:1776e55f2eda0097b4a07594ed362a8cadd59fef8934275bc22509d69699103f",
+            "text": "{\"files\":{\"service.py\":\"INTENT_ALT = {\\\"A\\\": True, \\\"C\\\": True, \\\"D\\\": False}\\nfrom urllib.parse import urlsplit, parse_qs\\n\\n\\ndef _find_index(items, item_id):\\n    for index, item in enumerate(items):\\n        if item['id'] == item_id:\\n            return index\\n    return -1\\n\\n\\ndef _parse_id(segment):\\n    if not (segment.isascii() and segment.isdigit()):\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n        return 400, None\\n    next_id = max((item['id'] for item in items), default=0) + 1\\n    item = {'id': next_id, 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    needle = parse_qs(query).get('q', [None])[0]\\n    result = [dict(item) for item in items if needle is None or needle in item['name']]\\n    if INTENT_ALT['A']:\\n        result.reverse()\\n    return 200, result\\n\\n\\ndef _rename(index, body, items):\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    items[index]['name'] = body['name']\\n    if INTENT_ALT['D']:\\n        return 204, None\\n    return 200, dict(items[index])\\n\\n\\ndef handle(method, path, body, items):\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split('/') if s]\\n    if not segments or segments[0] != 'goals' or len(segments) > 2:\\n        return 404, None\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(parts.query, items)\\n        return 405, None\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    if method not in ('GET', 'PATCH', 'DELETE'):\\n        return 405, None\\n    index = _find_index(items, item_id)\\n    if index < 0:\\n        if method == 'DELETE' and INTENT_ALT['C']:\\n            return 204, None\\n        return 404, None\\n    if method == 'GET':\\n        return 200, dict(items[index])\\n    if method == 'PATCH':\\n        return _rename(index, body, items)\\n    del items[index]\\n    return 204, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"A\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"Apply disclosed flags\",\n      \"client\": \"local\",\n      \"model\": \"Deterministic\",\n      \"usage\": {},\n      \"usd\": 0\n    }\n  ],\n  \"alternatives\": {\n    \"flags\": {\n      \"A\": true,\n      \"C\": true,\n      \"D\": false\n    },\n    \"changed\": [\n      \"A\",\n      \"C\"\n    ],\n    \"bodyHash\": \"sha256:c6c794e0122801c670d23f760c55415c7ec5be214c25584efe7d9c740843e052\",\n    \"summary\": null\n  }\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "Review 2 disclosed a mismatch at A. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 0
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "submit-2-q0",
+        "evidence": [
+          "submit-2-e"
+        ],
+        "id": "submit-2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 2 disclosed a mismatch at A. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-2",
+        "disposition": "reject",
+        "id": "submit-2-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "id": "submit-2-reply",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "submit-2",
+          "rev": 1
+        },
+        "text": "Review 2 disclosed a mismatch at A. Other groups may still contain errors."
+      },
+      "commandId": "doc-11"
+    }
+  ]
+}

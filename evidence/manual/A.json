@@ -1,0 +1,248 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Tap counter",
+  "description": "",
+  "marks": [],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "criterion-57a9679bb999f774d5",
+            "text": "One tap adds one."
+          }
+        ],
+        "id": "root",
+        "idea": {
+          "hypothesis": "Increment from zero.",
+          "id": "idea-cc55ab77b0ec7d3fad"
+        },
+        "objective": "Track cup orders.",
+        "op": "init",
+        "title": "Tap counter"
+      },
+      "commandId": "cmd-29132c3a3c5dff558f"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-57a9679bb999f774d5",
+              "rev": 1
+            },
+            "expectation": "One tap adds one.",
+            "id": "check-d5525237daf09831c6",
+            "method": "Execute increment on zero and three."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "Increment from zero.",
+        "id": "bet-1682bf3d227ae65c42",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "root",
+        "procedure": "Execute increment on zero and three.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-9985cda90b66ba17ba"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-1682bf3d227ae65c42",
+        "candidate": {
+          "content": {
+            "text": "export const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "1 4"
+            },
+            "description": "Both inputs advanced by one.",
+            "id": "evidence-674d5634745a969c1e"
+          }
+        ],
+        "id": "outcome-cd6ca5fdb9de9c4c27",
+        "observation": "Both inputs advanced by one.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-1afabe24fb4c358907"
+    },
+    {
+      "command": {
+        "bet": "bet-1682bf3d227ae65c42",
+        "candidate": {
+          "id": "root-output",
+          "rev": 1
+        },
+        "check": "check-d5525237daf09831c6",
+        "evidence": [
+          "evidence-674d5634745a969c1e"
+        ],
+        "id": "judgment-53639b77e2c2fd2d8d",
+        "kind": "check",
+        "op": "review",
+        "reason": "Both inputs advanced by one.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-8cc16583723b03c348"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-1682bf3d227ae65c42",
+        "disposition": "accept",
+        "id": "settlement-176d4acbd994f2b718",
+        "op": "settleBet",
+        "reason": "Both inputs advanced by one."
+      },
+      "commandId": "cmd-cd16118279f7528804"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          "criterion-57a9679bb999f774d5",
+          {
+            "id": "intent-4028b36e5c69614ad6",
+            "text": "Reset returns any count to zero."
+          }
+        ],
+        "expected": {
+          "id": "root",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "op": "revise",
+        "problem": "root",
+        "reason": "Clear the orders between shifts."
+      },
+      "commandId": "cmd-197332ee923b33d096"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-57a9679bb999f774d5",
+              "rev": 1
+            },
+            "expectation": "One tap adds one.",
+            "id": "check-1ab9acdb7fe684fadf",
+            "method": "Increment twice, reset and tap once more."
+          },
+          {
+            "criterion": {
+              "id": "intent-4028b36e5c69614ad6",
+              "rev": 1
+            },
+            "expectation": "Reset returns any count to zero.",
+            "id": "check-451381b14b9eb0ee82",
+            "method": "Increment twice, reset and tap once more."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "Increment from zero.",
+        "id": "bet-060149059e2bd86148",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "bet-1682bf3d227ae65c42",
+          "reason": "A new shift should start empty."
+        },
+        "plannedSteps": [],
+        "problem": "root",
+        "procedure": "Increment twice, reset and tap once more.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-0b66f2a4d6f788d572"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-060149059e2bd86148",
+        "candidate": {
+          "content": {
+            "text": "export const increment = n => n + 1\nexport const reset = n => 0"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "2 0 1"
+            },
+            "description": "Two taps produced two orders. Reset cleared both and the next tap made one.",
+            "id": "evidence-9ee114d0f1676d3daf"
+          }
+        ],
+        "id": "outcome-946fe36ddc7dedad34",
+        "observation": "Two taps produced two orders. Reset cleared both and the next tap made one.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-d4c5fbb0c512113a26"
+    },
+    {
+      "command": {
+        "bet": "bet-060149059e2bd86148",
+        "candidate": {
+          "id": "root-output",
+          "rev": 2
+        },
+        "check": "check-1ab9acdb7fe684fadf",
+        "evidence": [
+          "evidence-9ee114d0f1676d3daf"
+        ],
+        "id": "judgment-073c95706473c79026",
+        "kind": "check",
+        "op": "review",
+        "reason": "Two taps produced two orders. Reset cleared both and the next tap made one.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-249d28f1e3202b4ab8"
+    },
+    {
+      "command": {
+        "bet": "bet-060149059e2bd86148",
+        "candidate": {
+          "id": "root-output",
+          "rev": 2
+        },
+        "check": "check-451381b14b9eb0ee82",
+        "evidence": [
+          "evidence-9ee114d0f1676d3daf"
+        ],
+        "id": "judgment-f8cdc2b41efd4e6b96",
+        "kind": "check",
+        "op": "review",
+        "reason": "Two taps produced two orders. Reset cleared both and the next tap made one.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-4df11d3eaf439317cd"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-060149059e2bd86148",
+        "disposition": "accept",
+        "id": "settlement-76ac910aaa5b02389b",
+        "op": "settleBet",
+        "reason": "Two taps produced two orders. Reset cleared both and the next tap made one."
+      },
+      "commandId": "cmd-950c4f5cfcf4fc0156"
+    }
+  ]
+}

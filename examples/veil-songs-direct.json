@@ -1,0 +1,197 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · songs · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at E. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 7,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for songs. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /songs accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /songs returns a JSON array, optionally filtered by ?q=substring on name.\nGET /songs/<id> returns one item or 404. Successful reads use status 200.\nPATCH /songs/<id> accepts {name: str} and renames. DELETE /songs/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Songs API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under BD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:c000d0b4b1ba35c3c41862a229b1c2c0ac70ea0c09167de726c735ef44cbfa19",
+            "text": "{\"files\":{\"service.py\":\"import re\\nfrom urllib.parse import parse_qs\\n\\n_ID_RE = re.compile(r\\\"[0-9]+\\\")\\n\\n\\ndef _is_int(v):\\n    return isinstance(v, int) and not isinstance(v, bool)\\n\\n\\ndef _public(item):\\n    return {\\\"id\\\": item[\\\"id\\\"], \\\"name\\\": item[\\\"name\\\"], \\\"count\\\": item[\\\"count\\\"]}\\n\\n\\ndef _find(items, sid):\\n    for i, item in enumerate(items):\\n        if item[\\\"id\\\"] == sid:\\n            return i\\n    return -1\\n\\n\\ndef _list(items, query):\\n    q = parse_qs(query, keep_blank_values=True).get(\\\"q\\\", [None])[0]\\n    out = [_public(it) for it in items if q is None or q in it[\\\"name\\\"]]\\n    return 200, out\\n\\n\\ndef _create(items, body):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get(\\\"name\\\")\\n    count = body.get(\\\"count\\\")\\n    if not isinstance(name, str) or not _is_int(count):\\n        return 400, None\\n    new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n    item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n    items.append(item)\\n    return 201, _public(item)\\n\\n\\ndef _rename(items, sid, body):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get(\\\"name\\\"), str):\\n        return 400, None\\n    # Count is preserved on rename; any other body fields are ignored.\\n    items[i][\\\"name\\\"] = body[\\\"name\\\"]\\n    return 200, _public(items[i])\\n\\n\\ndef _get(items, sid):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    return 200, _public(items[i])\\n\\n\\ndef _delete(items, sid):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    del items[i]\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    raw_path, _, query = path.partition(\\\"?\\\")\\n    segs = raw_path.split(\\\"/\\\")\\n    if len(segs) < 2 or segs[0] != \\\"\\\" or segs[1] != \\\"songs\\\" or len(segs) > 3:\\n        return 404, None\\n\\n    if len(segs) == 2:\\n        if method == \\\"GET\\\":\\n            return _list(items, query)\\n        if method == \\\"POST\\\":\\n            return _create(items, body)\\n        return 405, None\\n\\n    sid_s = segs[2]\\n    if not _ID_RE.fullmatch(sid_s):\\n        return 404, None\\n    sid = int(sid_s)\\n\\n    if method == \\\"GET\\\":\\n        return _get(items, sid)\\n    if method == \\\"PATCH\\\":\\n        return _rename(items, sid, body)\\n    if method == \\\"DELETE\\\":\\n        return _delete(items, sid)\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"E\"\n    ],\n    \"group\": 2\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 4082,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1085\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at E. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 8089
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at E. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under BD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:ad98e9bf6b8e7ad9c71a56c7914ceae37e878450cb1fc3e53b48f47e315eb800",
+            "text": "{\"files\":{\"service.py\":\"import re\\nfrom urllib.parse import parse_qs\\n\\n_ID_RE = re.compile(r\\\"[0-9]+\\\")\\n\\n\\ndef _is_int(v):\\n    return isinstance(v, int) and not isinstance(v, bool)\\n\\n\\ndef _public(item):\\n    return {\\\"id\\\": item[\\\"id\\\"], \\\"name\\\": item[\\\"name\\\"], \\\"count\\\": item[\\\"count\\\"]}\\n\\n\\ndef _find(items, sid):\\n    for i, item in enumerate(items):\\n        if item[\\\"id\\\"] == sid:\\n            return i\\n    return -1\\n\\n\\ndef _list(items, query):\\n    q = parse_qs(query, keep_blank_values=True).get(\\\"q\\\", [None])[0]\\n    if q is None:\\n        return 200, [_public(it) for it in items]\\n    needle = q.casefold()\\n    out = [_public(it) for it in items if needle in it[\\\"name\\\"].casefold()]\\n    return 200, out\\n\\n\\ndef _create(items, body):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get(\\\"name\\\")\\n    count = body.get(\\\"count\\\")\\n    if not isinstance(name, str) or not _is_int(count):\\n        return 400, None\\n    new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n    item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n    items.append(item)\\n    return 201, _public(item)\\n\\n\\ndef _rename(items, sid, body):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get(\\\"name\\\"), str):\\n        return 400, None\\n    # Count is preserved on rename; any other body fields are ignored.\\n    items[i][\\\"name\\\"] = body[\\\"name\\\"]\\n    return 200, _public(items[i])\\n\\n\\ndef _get(items, sid):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    return 200, _public(items[i])\\n\\n\\ndef _delete(items, sid):\\n    i = _find(items, sid)\\n    if i < 0:\\n        return 404, None\\n    del items[i]\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    raw_path, _, query = path.partition(\\\"?\\\")\\n    segs = raw_path.split(\\\"/\\\")\\n    if len(segs) < 2 or segs[0] != \\\"\\\" or segs[1] != \\\"songs\\\" or len(segs) > 3:\\n        return 404, None\\n\\n    if len(segs) == 2:\\n        if method == \\\"GET\\\":\\n            return _list(items, query)\\n        if method == \\\"POST\\\":\\n            return _create(items, body)\\n        return 405, None\\n\\n    sid_s = segs[2]\\n    if not _ID_RE.fullmatch(sid_s):\\n        return 404, None\\n    sid = int(sid_s)\\n\\n    if method == \\\"GET\\\":\\n        return _get(items, sid)\\n    if method == \\\"PATCH\\\":\\n        return _rename(items, sid, body)\\n    if method == \\\"DELETE\\\":\\n        return _delete(items, sid)\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 1148,\n        \"cacheRead\": 4005,\n        \"cacheWrite\": 4162\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 9317
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    }
+  ]
+}

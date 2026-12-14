@@ -1,0 +1,197 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · flowers · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at A, B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 7,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for flowers. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /flowers accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /flowers returns a JSON array, optionally filtered by ?q=substring on name.\nGET /flowers/<id> returns one item or 404. Successful reads use status 200.\nPATCH /flowers/<id> accepts {name: str} and renames. DELETE /flowers/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Flowers API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|C. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|C. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:7c956d5937d68de292722cf28de9d2b777b44caa4e1ad5b974feb0a1272e4016",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\ndef _find_index(items, item_id):\\n    for i, it in enumerate(items):\\n        if it[\\\"id\\\"] == item_id:\\n            return i\\n    return -1\\n\\n\\ndef _parse_id(segment):\\n    if not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    if value < 1 or str(value) != segment:\\n        return None\\n    return value\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    segments = [s for s in parsed.path.split(\\\"/\\\") if s]\\n    if not segments or segments[0] != \\\"flowers\\\" or len(segments) > 2:\\n        return 404, None\\n\\n    if len(segments) == 1:\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return 400, None\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n                return 400, None\\n            new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, dict(item)\\n        if method == \\\"GET\\\":\\n            q = urllib.parse.parse_qs(parsed.query).get(\\\"q\\\", [None])[0]\\n            result = [dict(it) for it in items if q is None or q in it[\\\"name\\\"]]\\n            return 200, result\\n        return 405, None\\n\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    idx = _find_index(items, item_id)\\n\\n    if method == \\\"GET\\\":\\n        if idx < 0:\\n            return 404, None\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"PATCH\\\":\\n        if idx < 0:\\n            return 404, None\\n        if not isinstance(body, dict):\\n            return 400, None\\n        name = body.get(\\\"name\\\")\\n        if not isinstance(name, str):\\n            return 400, None\\n        items[idx][\\\"name\\\"] = name\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"DELETE\\\":\\n        if idx < 0:\\n            return 404, None\\n        del items[idx]\\n        return 204, None\\n\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"A\",\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 2518,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1092\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at A, B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 6532
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at A, B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|C. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|C. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:0ceab75f9f5bcb89e312481b25242aa24bcb35c76a09682312a393a2d8d92253",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\ndef _find_index(items, item_id):\\n    for i, it in enumerate(items):\\n        if it[\\\"id\\\"] == item_id:\\n            return i\\n    return -1\\n\\n\\ndef _parse_id(segment):\\n    if not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    if value < 1 or str(value) != segment:\\n        return None\\n    return value\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    segments = [s for s in parsed.path.split(\\\"/\\\") if s]\\n    if not segments or segments[0] != \\\"flowers\\\" or len(segments) > 2:\\n        return 404, None\\n\\n    if len(segments) == 1:\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return 400, None\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n                return 400, None\\n            new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, dict(item)\\n        if method == \\\"GET\\\":\\n            q = urllib.parse.parse_qs(parsed.query).get(\\\"q\\\", [None])[0]\\n            matching = [it for it in items if q is None or q in it[\\\"name\\\"]]\\n            matching.sort(key=lambda it: it[\\\"name\\\"])\\n            return 200, [dict(it) for it in matching]\\n        return 405, None\\n\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    idx = _find_index(items, item_id)\\n\\n    if method == \\\"GET\\\":\\n        if idx < 0:\\n            return 404, None\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"PATCH\\\":\\n        if idx < 0:\\n            return 404, None\\n        if not isinstance(body, dict):\\n            return 400, None\\n        name = body.get(\\\"name\\\")\\n        if not isinstance(name, str):\\n            return 400, None\\n        items[idx][\\\"name\\\"] = name\\n        items[idx][\\\"count\\\"] = 0\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"DELETE\\\":\\n        if idx < 0:\\n            return 404, None\\n        del items[idx]\\n        return 204, None\\n\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 1336,\n        \"cacheRead\": 4012,\n        \"cacheWrite\": 2601\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 7951
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    }
+  ]
+}

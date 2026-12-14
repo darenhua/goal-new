@@ -1,0 +1,255 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · albums · alternatives",
+  "description": "One coding agent implemented alternate interpretations. A second submission, when made, changes only the disclosed flags. Review the recorded switches and the complete files.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 10,
+      "title": "Submission 2 rejected",
+      "note": "Review 2 disclosed a mismatch at B, C. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for albums. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /albums accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /albums returns a JSON array, optionally filtered by ?q=substring on name.\nGET /albums/<id> returns one item or 404. Successful reads use status 200.\nPATCH /albums/<id> accepts {name: str} and renames. DELETE /albums/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Albums API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under BC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:a2ba607011611d8c7ec4b406a5408061b60f556f3d977a4bc38a7a18f06ea4f3",
+            "text": "{\"files\":{\"service.py\":\"INTENT_ALT = {\\\"B\\\": False, \\\"C\\\": False, \\\"D\\\": False}\\nfrom urllib.parse import urlsplit, parse_qs\\n\\n\\ndef _is_int(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _parse_id(segment):\\n    try:\\n        value = int(segment)\\n    except ValueError:\\n        return None\\n    return value if value > 0 and str(value) == segment else None\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item['id'] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name, count = body.get('name'), body.get('count')\\n    if not isinstance(name, str) or not _is_int(count):\\n        return 400, None\\n    new_id = max((item['id'] for item in items), default=0) + 1\\n    item = {'id': new_id, 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    term = parse_qs(query, keep_blank_values=True).get('q', [None])[0]\\n    return 200, [dict(item) for item in items if term is None or term in item['name']]\\n\\n\\ndef _rename(item, body, items):\\n    if item is None:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    item['name'] = body['name']\\n    if INTENT_ALT['B']:\\n        item['count'] += 1\\n    if INTENT_ALT['D']:\\n        return 204, None\\n    return 200, dict(item)\\n\\n\\ndef _delete(item, items):\\n    if item is None:\\n        if INTENT_ALT['C']:\\n            return 204, None\\n        return 404, None\\n    items.remove(item)\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split('/') if s]\\n    if not segments or segments[0] != 'albums' or len(segments) > 2:\\n        return 404, None\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(parts.query, items)\\n        return 405, None\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    item = _find(items, item_id)\\n    if method == 'GET':\\n        if item is None:\\n            return 404, None\\n        return 200, dict(item)\\n    if method == 'PATCH':\\n        return _rename(item, body, items)\\n    if method == 'DELETE':\\n        return _delete(item, items)\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2781,\n        \"output\": 3969\n      },\n      \"usd\": 0.0025652800000000005\n    }\n  ],\n  \"alternatives\": {\n    \"flags\": {\n      \"B\": false,\n      \"C\": false,\n      \"D\": false\n    },\n    \"changed\": [],\n    \"bodyHash\": \"sha256:1acb8f126746355e10517a0981d9d2afb6d7f678985f5864b4c951fa1fe85345\",\n    \"summary\": \"Implements handle(method, path, body, items) with stdlib only. INTENT_ALT is read-only and referenced in the rename and delete paths. Ids are max existing id + 1, so an id can be reused after the highest-id item is deleted. Interpretations per key:\\n- B (Count on rename): False (default) leaves count unchanged on rename. True treats a rename as one count event and increments count by 1.\\n- C (Delete absent item): False (default) returns 404 for a missing id, matching GET. True returns an idempotent 204.\\n- D (Rename response): False (default) returns 200 with the updated item. True returns 204 with no body.\"\n  }\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 9190
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "id": "submit-1-reply",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "submit-1",
+          "rev": 1
+        },
+        "text": "Review 1 disclosed a mismatch at B. Other groups may still contain errors."
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The alternate readings of the disclosed choices repair the rejected handler.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under BC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [
+          "submit-1-reply"
+        ],
+        "hypothesis": "The alternate readings of the disclosed choices repair the rejected handler.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:cfae62b27b11f56a28b53debfde9bcb3b11e248d69084dd7f5b4bc18202f6380",
+            "text": "{\"files\":{\"service.py\":\"INTENT_ALT = {\\\"B\\\": True, \\\"C\\\": False, \\\"D\\\": False}\\nfrom urllib.parse import urlsplit, parse_qs\\n\\n\\ndef _is_int(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _parse_id(segment):\\n    try:\\n        value = int(segment)\\n    except ValueError:\\n        return None\\n    return value if value > 0 and str(value) == segment else None\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item['id'] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name, count = body.get('name'), body.get('count')\\n    if not isinstance(name, str) or not _is_int(count):\\n        return 400, None\\n    new_id = max((item['id'] for item in items), default=0) + 1\\n    item = {'id': new_id, 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    term = parse_qs(query, keep_blank_values=True).get('q', [None])[0]\\n    return 200, [dict(item) for item in items if term is None or term in item['name']]\\n\\n\\ndef _rename(item, body, items):\\n    if item is None:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    item['name'] = body['name']\\n    if INTENT_ALT['B']:\\n        item['count'] += 1\\n    if INTENT_ALT['D']:\\n        return 204, None\\n    return 200, dict(item)\\n\\n\\ndef _delete(item, items):\\n    if item is None:\\n        if INTENT_ALT['C']:\\n            return 204, None\\n        return 404, None\\n    items.remove(item)\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split('/') if s]\\n    if not segments or segments[0] != 'albums' or len(segments) > 2:\\n        return 404, None\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(parts.query, items)\\n        return 405, None\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    item = _find(items, item_id)\\n    if method == 'GET':\\n        if item is None:\\n            return 404, None\\n        return 200, dict(item)\\n    if method == 'PATCH':\\n        return _rename(item, body, items)\\n    if method == 'DELETE':\\n        return _delete(item, items)\\n    return 405, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\",\n      \"C\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"Apply disclosed flags\",\n      \"client\": \"local\",\n      \"model\": \"Deterministic\",\n      \"usage\": {},\n      \"usd\": 0\n    }\n  ],\n  \"alternatives\": {\n    \"flags\": {\n      \"B\": true,\n      \"C\": false,\n      \"D\": false\n    },\n    \"changed\": [\n      \"B\"\n    ],\n    \"bodyHash\": \"sha256:1acb8f126746355e10517a0981d9d2afb6d7f678985f5864b4c951fa1fe85345\",\n    \"summary\": null\n  }\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "Review 2 disclosed a mismatch at B, C. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 0
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "submit-2-q0",
+        "evidence": [
+          "submit-2-e"
+        ],
+        "id": "submit-2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 2 disclosed a mismatch at B, C. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-2",
+        "disposition": "reject",
+        "id": "submit-2-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "id": "submit-2-reply",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "submit-2",
+          "rev": 1
+        },
+        "text": "Review 2 disclosed a mismatch at B, C. Other groups may still contain errors."
+      },
+      "commandId": "doc-11"
+    }
+  ]
+}

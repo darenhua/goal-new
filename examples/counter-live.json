@@ -1,0 +1,99 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Live coding · counter",
+  "description": "A model-written Python candidate, isolated checks and an independent reviewer turn. Human acceptance remains open.",
+  "marks": [
+    {
+      "version": 3,
+      "title": "Inspect the worker and reviewer",
+      "note": "The outcome is recorded. Judge the evidence before deciding whether to accept.",
+      "problem": "app",
+      "bet": "counter-b1"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "After the swap and rename, Chai has 3 and Coffee has 1."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Use a store keyed by stable IDs.",
+          "id": "app-design"
+        },
+        "objective": "Make a counter keep orders attached to a drink through reordering and renaming.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Counter implementation"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "Order counts follow drink IDs.",
+            "id": "counter-b1-q0",
+            "integration": false,
+            "method": "Place four orders, swap rows and rename Tea to Chai. Check both counts."
+          }
+        ],
+        "hypothesis": "Order counts follow drink IDs.",
+        "id": "counter-b1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Place four orders, swap rows and rename Tea to Chai. Check both counts.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "counter-b1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:8c8348ea8c201d070272921773181a93f38ab96ad4e2fbe45f2030c4e9b16d2f",
+            "text": "{\"files\":{\"counter.py\":\"class Counter:\\n    def __init__(self, drinks):\\n        self._rows = []\\n        self._by_id = {}\\n        for drink_id, name in drinks:\\n            if drink_id in self._by_id:\\n                raise ValueError('duplicate id: %r' % (drink_id,))\\n            row = [drink_id, name, 0]\\n            self._rows.append(row)\\n            self._by_id[drink_id] = row\\n\\n    def order(self, drink_id):\\n        self._by_id[drink_id][2] += 1\\n\\n    def swap(self, i, j):\\n        n = len(self._rows)\\n        for k in (i, j):\\n            if not (0 <= k < n):\\n                raise IndexError('row index out of range: %r' % (k,))\\n        self._rows[i], self._rows[j] = self._rows[j], self._rows[i]\\n\\n    def rename(self, drink_id, name):\\n        self._by_id[drink_id][1] = name\\n\\n    def rows(self):\\n        return [(row[1], row[2]) for row in self._rows]\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:8c8348ea8c201d070272921773181a93f38ab96ad4e2fbe45f2030c4e9b16d2f\",\n  \"source\": {\n    \"run\": \"live-counter\",\n    \"version\": 2,\n    \"turn\": 2,\n    \"context\": \"sha256:de13cce77f992f0fa40219a172d869312a25f3a1c37251baf89a935cdc07d8ee\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"app\",\n      \"rev\": 1\n    },\n    \"idea\": {\n      \"id\": \"app-design\",\n      \"rev\": 1\n    },\n    \"baseline\": null,\n    \"criteria\": [\n      {\n        \"id\": \"contract\",\n        \"rev\": 1\n      }\n    ],\n    \"returns\": []\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:8c8348ea8c201d070272921773181a93f38ab96ad4e2fbe45f2030c4e9b16d2f\",\n  \"readFiles\": {},\n  \"proposedPaths\": [\n    \"counter.py\"\n  ],\n  \"requestedPaths\": [\n    \"counter.py\"\n  ],\n  \"checkSource\": \"from counter import Counter\\nc=Counter([(7,'Tea'),(8,'Coffee')])\\nfor i in [7,7,7,8]: c.order(i)\\nassert c.rows()==[('Tea',3),('Coffee',1)]\\nc.swap(0,1)\\nc.rename(7,'Chai')\\nprint(c.rows())\\nassert c.rows()==[('Coffee',1),('Chai',3)]\\nc.order(7)\\nassert c.rows()==[('Coffee',1),('Chai',4)]\\nprint(c.rows())\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"[('Coffee', 1), ('Chai', 3)]\\n[('Coffee', 1), ('Chai', 4)]\\n\"\n  },\n  \"review\": {\n    \"verdict\": \"pass\",\n    \"reason\": \"The recorded check passed on the candidate snapshot. After the swap and rename, Coffee had 1 and Chai had 3. A subsequent order for ID 7 incremented Chai to 4. The ID lookup and row list reference the same records, so swapping rows and changing names preserve each drink’s count.\",\n    \"next\": \"No repair is needed for the pinned criterion. If Python-style negative indices are intended, check swap(-1, 0), which the candidate currently rejects.\"\n  },\n  \"usage\": {\n    \"tokens\": 25938,\n    \"claudeUSD\": 0.00209462\n  },\n  \"turns\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 3624,\n        \"cacheWrite\": 385,\n        \"output\": 1117\n      }\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2138,\n        \"output\": 1941\n      }\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"codex\",\n      \"model\": \"Codex default\",\n      \"usage\": {\n        \"input\": 3813,\n        \"cacheRead\": 10368,\n        \"cacheWrite\": 0,\n        \"output\": 110\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run live-counter · sha256:8c8348ea8c2",
+            "id": "live-counter-record"
+          }
+        ],
+        "id": "live-counter-outcome",
+        "observation": "Implemented Counter in counter.py with stable-id row references. Rows are [id, name, count] lists in display order, and a dict maps each id to its row list, so swap moves references without changing ids or counts. order and rename raise KeyError for unknown ids. swap raises IndexError for out-of-range indices, including negative ones. The constructor raises ValueError on duplicate ids. rows() returns (name, count) tuples in current order. Standard library only, no other files written.\nLocal Python check passed\nReviewer suggested pass. The recorded check passed on the candidate snapshot. After the swap and rename, Coffee had 1 and Chai had 3. A subsequent order for ID 7 incremented Chai to 4. The ID lookup and row list reference the same records, so swapping rows and changing names preserve each drink’s count.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:de13cce77f992f0fa40219a172d869312a25f3a1c37251baf89a935cdc07d8ee",
+          "late": false,
+          "run": "live-counter",
+          "status": "ready",
+          "turn": 2,
+          "version": 2
+        },
+        "spent": {
+          "reviews": 1,
+          "work": 25938
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    }
+  ]
+}

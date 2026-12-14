@@ -1,0 +1,481 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · games · team",
+  "description": "Post-run reconstruction from submitted files, metered roles and permitted HTTP replies. Correction nodes describe how feedback can guide a follow-up. No automatic product acceptance.",
+  "marks": [
+    {
+      "version": 9,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 17,
+      "title": "Correction at B",
+      "note": "The next submission can use this observation. Inspect both files to check what changed.",
+      "problem": "B",
+      "bet": "submit-1-B-probe"
+    },
+    {
+      "version": 19,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for games. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /games accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /games returns a JSON array, optionally filtered by ?q=substring on name.\nGET /games/<id> returns one item or 404. Successful reads use status 200.\nPATCH /games/<id> accepts {name: str} and renames. DELETE /games/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Games API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Each ambiguous preference is an investigation. Its outcome may inform a later implementation."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "A-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "A",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "A-idea"
+        },
+        "objective": "Which interpretation of List order will the user prefer?",
+        "op": "decompose",
+        "output": "A-out",
+        "parent": "app",
+        "reason": "Separate List order from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "List order",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "B-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "B",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "B-idea"
+        },
+        "objective": "Which interpretation of Count on rename will the user prefer?",
+        "op": "decompose",
+        "output": "B-out",
+        "parent": "app",
+        "reason": "Separate Count on rename from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Count on rename",
+        "use": "evidence"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "E-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "E",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "E-idea"
+        },
+        "objective": "Which interpretation of Search case will the user prefer?",
+        "op": "decompose",
+        "output": "E-out",
+        "parent": "app",
+        "reason": "Separate Search case from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Search case",
+        "use": "evidence"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:ce6a413c2ad9a6e735884818fd1f4531474685098edcc09ef8eddae84bb05456",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs, unquote\\n\\n_counters = {}\\n\\n\\ndef _next_id(items):\\n    key = id(items)\\n    entry = _counters.get(key)\\n    if entry is None:\\n        entry = [items, 0]\\n        _counters[key] = entry\\n    highest = max([entry[1]] + [i['id'] for i in items])\\n    entry[1] = highest + 1\\n    return entry[1]\\n\\n\\ndef _error(status, message):\\n    return status, {'error': message}\\n\\n\\ndef _parse_id(segment):\\n    if not (segment.isascii() and segment.isdigit()):\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item['id'] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _public(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _valid_name(value):\\n    return isinstance(value, str) and value.strip() != ''\\n\\n\\ndef _valid_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef handle(method, path, body, items):\\n    '''Handle one request against the caller-owned items list.\\n\\n    Returns (status_code, json_value_or_None).\\n    '''\\n    method = (method or '').upper()\\n    parts = urlsplit(path or '')\\n    segments = [unquote(s) for s in parts.path.split('/') if s != '']\\n    query = parse_qs(parts.query)\\n\\n    if not segments or segments[0] != 'games':\\n        return _error(404, 'not found')\\n\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            if not isinstance(body, dict):\\n                return _error(400, 'body must be an object')\\n            name = body.get('name')\\n            count = body.get('count')\\n            if not _valid_name(name) or not _valid_count(count):\\n                return _error(400, 'name must be a non-empty string and count an integer')\\n            item = {'id': _next_id(items), 'name': name, 'count': count}\\n            items.append(item)\\n            return 201, _public(item)\\n\\n        if method == 'GET':\\n            needle = query.get('q', [None])[0]\\n            result = items\\n            if needle is not None:\\n                folded = needle.casefold()\\n                result = [i for i in items if folded in i['name'].casefold()]\\n            return 200, [_public(i) for i in result]\\n\\n        return _error(405, 'method not allowed')\\n\\n    if len(segments) == 2:\\n        item_id = _parse_id(segments[1])\\n        if item_id is None:\\n            return _error(404, 'not found')\\n\\n        if method == 'GET':\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            return 200, _public(item)\\n\\n        if method == 'PATCH':\\n            if not isinstance(body, dict):\\n                return _error(400, 'body must be an object')\\n            if 'name' not in body or not _valid_name(body['name']):\\n                return _error(400, 'name must be a non-empty string')\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            item['name'] = body['name']\\n            return 200, _public(item)\\n\\n        if method == 'DELETE':\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            items.remove(item)\\n            return 204, None\\n\\n        return _error(405, 'method not allowed')\\n\\n    return _error(404, 'not found')\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2062,\n        \"output\": 1766\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2932,\n        \"output\": 1457\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3624,\n        \"output\": 1686\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4766,\n        \"output\": 4924\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3700,\n        \"output\": 1455\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 40572
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "id": "submit-1-B",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "B",
+          "rev": 1
+        },
+        "text": "Reviewer reported a mismatch for Count on rename on submit-1."
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "submit-1-B",
+        "id": "submit-1-B-diagnosis",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The submitted behavior failed its visible check. The cause is unresolved.",
+        "source": {
+          "id": "B-criterion",
+          "rev": 1
+        },
+        "subject": {
+          "id": "submit-1-B",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-B-diagnosis",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "B-criterion",
+              "rev": 1
+            },
+            "expectation": "The reviewer identified this behavior.",
+            "id": "submit-1-B-probe-q0",
+            "integration": false,
+            "method": "Inspect the permitted group response."
+          }
+        ],
+        "feedback": [
+          "submit-1-B"
+        ],
+        "hypothesis": "The reviewer identified this behavior.",
+        "id": "submit-1-B-probe",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "B",
+        "procedure": "Inspect the permitted group response.",
+        "purpose": "investigation"
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "reuseReason": "The parent received this precise reviewer reply.",
+        "usedReturns": []
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "candidate": null,
+        "check": "submit-1-B-probe-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "The reviewer named B in this response.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-14"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1-B-probe",
+        "disposition": "complete-investigation",
+        "id": "submit-1-B-probe-s",
+        "op": "settleBet",
+        "reason": "The named mismatch is an observation, even though the candidate failed."
+      },
+      "commandId": "doc-15"
+    },
+    {
+      "command": {
+        "bet": "submit-1-B-probe",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-B-probe-return",
+        "op": "returnResult",
+        "outcome": "finding",
+        "use": "evidence"
+      },
+      "commandId": "doc-16"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-B-diagnosis",
+            "rev": 1
+          },
+          {
+            "id": "submit-1-B-probe-return",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "B",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "objective": "The submitted Count on rename behavior failed on submit-1. Check both the implementation and the interpretation. Preserve unrelated behavior.",
+        "op": "revise",
+        "problem": "B",
+        "reason": "Refine the next experiment after disclosure"
+      },
+      "commandId": "doc-17"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [
+          {
+            "id": "submit-1-B-probe-return",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [
+          "submit-1-B"
+        ],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-18"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:4e0f7ef786ba2bcd91e3b615e84334d32c8ddb2b441920895e882506b508af29",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs, unquote\\n\\n_counters = {}\\n\\n\\ndef _next_id(items):\\n    key = id(items)\\n    entry = _counters.get(key)\\n    if entry is None:\\n        entry = [items, 0]\\n        _counters[key] = entry\\n    highest = max([entry[1]] + [i['id'] for i in items])\\n    entry[1] = highest + 1\\n    return entry[1]\\n\\n\\ndef _error(status, message):\\n    return status, {'error': message}\\n\\n\\ndef _parse_id(segment):\\n    if not (segment.isascii() and segment.isdigit()):\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item['id'] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _public(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _valid_name(value):\\n    return isinstance(value, str) and value.strip() != ''\\n\\n\\ndef _valid_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef handle(method, path, body, items):\\n    '''Handle one request against the caller-owned items list.\\n\\n    Returns (status_code, json_value_or_None).\\n    '''\\n    method = (method or '').upper()\\n    parts = urlsplit(path or '')\\n    segments = [unquote(s) for s in parts.path.split('/') if s != '']\\n    query = parse_qs(parts.query)\\n\\n    if not segments or segments[0] != 'games':\\n        return _error(404, 'not found')\\n\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            if not isinstance(body, dict):\\n                return _error(400, 'body must be an object')\\n            name = body.get('name')\\n            count = body.get('count')\\n            if not _valid_name(name) or not _valid_count(count):\\n                return _error(400, 'name must be a non-empty string and count an integer')\\n            item = {'id': _next_id(items), 'name': name, 'count': count}\\n            items.append(item)\\n            return 201, _public(item)\\n\\n        if method == 'GET':\\n            needle = query.get('q', [None])[0]\\n            result = items\\n            if needle is not None:\\n                folded = needle.casefold()\\n                result = [i for i in items if folded in i['name'].casefold()]\\n            return 200, [_public(i) for i in result]\\n\\n        return _error(405, 'method not allowed')\\n\\n    if len(segments) == 2:\\n        item_id = _parse_id(segments[1])\\n        if item_id is None:\\n            return _error(404, 'not found')\\n\\n        if method == 'GET':\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            return 200, _public(item)\\n\\n        if method == 'PATCH':\\n            if not isinstance(body, dict):\\n                return _error(400, 'body must be an object')\\n            if 'name' not in body or not _valid_name(body['name']):\\n                return _error(400, 'name must be a non-empty string')\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            item['name'] = body['name']\\n            item['count'] = 0\\n            return 200, _public(item)\\n\\n        if method == 'DELETE':\\n            item = _find(items, item_id)\\n            if item is None:\\n                return _error(404, 'not found')\\n            items.remove(item)\\n            return 204, None\\n\\n        return _error(405, 'method not allowed')\\n\\n    return _error(404, 'not found')\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4673,\n        \"output\": 2290\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 9403
+        },
+        "usedReturns": [
+          "submit-1-B-probe-return"
+        ]
+      },
+      "commandId": "doc-19"
+    }
+  ]
+}

@@ -1,0 +1,1055 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Live coding · two shifts",
+  "description": "An example operator uses a real planner, two workers in parallel and an independent reviewer. Scripted judgments here are for this demonstration only. A change to identity leaves increment intact.",
+  "marks": [
+    {
+      "title": "Two assignments",
+      "note": "The planner proposed two required modules. The operator supplied menu examples and opened linked Bets.",
+      "problem": "app",
+      "bet": "menu-parent-bet",
+      "version": 11
+    },
+    {
+      "title": "Both parts returned",
+      "note": "The isolated checks passed. The parent still has no acceptance.",
+      "problem": "app",
+      "bet": "menu-parent-bet",
+      "version": 19
+    },
+    {
+      "title": "Fixed names",
+      "note": "Three Tea orders and one Coffee. The integrated candidate passed its own check and a fresh Codex review.",
+      "problem": "app",
+      "bet": "menu-parent-bet",
+      "version": 23
+    },
+    {
+      "title": "A deeper requirement",
+      "note": "Tea became Chai. The name-based identity and parent need new proof. Increment still applies.",
+      "problem": "menu-child0",
+      "bet": "renamed-key",
+      "version": 31
+    },
+    {
+      "title": "One new module",
+      "note": "A worker changed identity alone. The revised module and original increment Return now await integration.",
+      "problem": "menu-child0",
+      "bet": "renamed-key",
+      "version": 35
+    },
+    {
+      "title": "Second integration",
+      "note": "The counter kept all three orders for drink 7. Compare the contributions to find the unchanged increment.",
+      "problem": "app",
+      "bet": "new-menu",
+      "version": 39
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "Three orders of one drink and one of another produce the same two totals in either sequence."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "For each event compute a key, then increment the associated count.",
+          "id": "app-design"
+        },
+        "objective": "Count each order exactly once under a drink key. Totals should be independent of event order.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Count drink orders"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "id": "menu-decision",
+        "kind": "decision",
+        "op": "review",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic. · Plan menu-planning · sha256:fd62935b07134369ede74a6534045c588cc90aa399b7146a4c4a2c990f66b236",
+        "source": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "subject": {
+          "id": "app",
+          "rev": 1
+        }
+      },
+      "commandId": "menu-op1"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "hypothesis": "Composing a per-event key function with a counting loop yields Map totals that depend only on the multiset of drinks, not on event order, and the increment part stays independent of drink identity.",
+        "id": "menu-idea",
+        "investigations": [],
+        "op": "addIdea",
+        "parts": [],
+        "problem": "app"
+      },
+      "commandId": "menu-op2"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "idea": {
+          "id": "menu-idea",
+          "rev": 1
+        },
+        "kind": "selection",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic."
+      },
+      "commandId": "menu-op3"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "menu-slot0",
+            "kind": "design",
+            "text": "Identity key · key(d) returns the exact menu name string for every drink d on the fixed menu."
+          },
+          {
+            "id": "menu-slot1",
+            "kind": "design",
+            "text": "Increment function · add(n) equals n+1 for every test input n, and increment.mjs has no import of identity.mjs and no drink-related identifier."
+          }
+        ],
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "content": {
+          "text": "Count each order exactly once under a drink key. Totals should be independent of event order."
+        },
+        "expected": null,
+        "id": "menu-spec",
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic."
+      },
+      "commandId": "menu-op4"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "after": [],
+            "id": "menu-step0",
+            "kind": "step",
+            "text": "Write identity part",
+            "unit": "other"
+          },
+          {
+            "after": [
+              "menu-step0"
+            ],
+            "id": "menu-step1",
+            "kind": "step",
+            "text": "Write increment part",
+            "unit": "other"
+          },
+          {
+            "after": [
+              "menu-step1"
+            ],
+            "id": "menu-step2",
+            "kind": "step",
+            "text": "Integrate counter module",
+            "unit": "other"
+          }
+        ],
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "content": {
+          "text": "Each event is {drink:{id:number,name:string}}. The menu is Tea (7) and Coffee (8). Count three Tea orders and one Coffee in both directions. Verify a fresh Map each time."
+        },
+        "expected": null,
+        "id": "menu-dag",
+        "kind": "dag",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic."
+      },
+      "commandId": "menu-op5"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "criteria": [
+          {
+            "id": "menu-criterion0",
+            "text": "key(d) returns the exact menu name string for every drink d on the fixed menu."
+          }
+        ],
+        "expected": {
+          "id": "menu-idea",
+          "rev": 1
+        },
+        "id": "menu-child0",
+        "idea": {
+          "hypothesis": "A lookup from each drink to its menu name string covers every menu entry.",
+          "id": "menu-idea0"
+        },
+        "objective": "Export key(drink) returning the menu name string in identity.mjs.",
+        "op": "decompose",
+        "parent": "app",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic.",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "menu-slot0",
+          "kind": "design"
+        },
+        "title": "Identity key",
+        "use": "part"
+      },
+      "commandId": "menu-op6"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "criteria": [
+          {
+            "id": "menu-criterion1",
+            "text": "add(n) equals n+1 for every test input n, and increment.mjs has no import of identity.mjs and no drink-related identifier."
+          }
+        ],
+        "expected": {
+          "id": "menu-idea",
+          "rev": 2
+        },
+        "id": "menu-child1",
+        "idea": {
+          "hypothesis": "A single-expression arithmetic module is independent of the identity part.",
+          "id": "menu-idea1"
+        },
+        "objective": "Export add(n) returning n+1 in increment.mjs with no drink knowledge.",
+        "op": "decompose",
+        "parent": "app",
+        "reason": "Example operator · use separate modules so a later change of identity can preserve arithmetic.",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "menu-slot1",
+          "kind": "design"
+        },
+        "title": "Increment function",
+        "use": "part"
+      },
+      "commandId": "menu-op7"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "Three orders of one drink and one of another produce the same two totals in either sequence.",
+            "id": "menu-parent-bet-q0",
+            "method": "Each event is {drink:{id:number,name:string}}. The menu is Tea (7) and Coffee (8). Count three Tea orders and one Coffee in both directions. Verify a fresh Map each time."
+          },
+          {
+            "expectation": "The counter imports both exact modules, producing the same Tea and Coffee totals for both event orders.",
+            "id": "menu-parent-bet-integration",
+            "integration": true,
+            "method": "Each event is {drink:{id:number,name:string}}. The menu is Tea (7) and Coffee (8). Count three Tea orders and one Coffee in both directions. Verify a fresh Map each time."
+          }
+        ],
+        "hypothesis": "Composing a per-event key function with a counting loop yields Map totals that depend only on the multiset of drinks, not on event order, and the increment part stays independent of drink identity.",
+        "id": "menu-parent-bet",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [
+          {
+            "id": "menu-step0",
+            "rev": 1
+          },
+          {
+            "id": "menu-step1",
+            "rev": 1
+          },
+          {
+            "id": "menu-step2",
+            "rev": 1
+          }
+        ],
+        "problem": "app",
+        "procedure": "Each event is {drink:{id:number,name:string}}. The menu is Tea (7) and Coffee (8). Count three Tea orders and one Coffee in both directions. Verify a fresh Map each time.",
+        "purpose": "improvement"
+      },
+      "commandId": "menu-op8"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "menu-criterion0",
+              "rev": 1
+            },
+            "expectation": "key(d) returns the exact menu name string for every drink d on the fixed menu.",
+            "id": "menu-bet0-q0",
+            "method": "Pass the two fixed drink objects to key and compare with their exact menu names."
+          }
+        ],
+        "forParentBet": "menu-parent-bet",
+        "hypothesis": "A lookup from each drink to its menu name string covers every menu entry.",
+        "id": "menu-bet0",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "menu-child0",
+        "procedure": "Pass the two fixed drink objects to key and compare with their exact menu names.",
+        "purpose": "improvement"
+      },
+      "commandId": "menu-op9"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "menu-decision",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "menu-criterion1",
+              "rev": 1
+            },
+            "expectation": "add(n) equals n+1 for every test input n, and increment.mjs has no import of identity.mjs and no drink-related identifier.",
+            "id": "menu-bet1-q0",
+            "method": "Test zero and positive counts and inspect that the function adds one without drink state."
+          }
+        ],
+        "forParentBet": "menu-parent-bet",
+        "hypothesis": "A single-expression arithmetic module is independent of the identity part.",
+        "id": "menu-bet1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "menu-child1",
+        "procedure": "Test zero and positive counts and inspect that the function adds one without drink state.",
+        "purpose": "improvement"
+      },
+      "commandId": "menu-op10"
+    },
+    {
+      "command": {
+        "bet": "menu-bet0",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:a9bec002ecf5b93ea3eed82802da556e45ac9371f618ccf75c3ebca964fc7a55",
+            "text": "{\"files\":{\"identity.mjs\":\"export function key(drink) {\\n  return drink.name;\\n}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:a9bec002ecf5b93ea3eed82802da556e45ac9371f618ccf75c3ebca964fc7a55\",\n  \"source\": {\n    \"run\": \"modules-r1\",\n    \"version\": 11,\n    \"turn\": 1,\n    \"context\": \"sha256:f3aeed24a79427bdafa399737f1bd3bc67ef3d49d3700b758a39768cd3b3d8e2\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"menu-child0\",\n      \"rev\": 1\n    },\n    \"idea\": {\n      \"id\": \"menu-idea0\",\n      \"rev\": 1\n    },\n    \"baseline\": null,\n    \"criteria\": [\n      {\n        \"id\": \"menu-criterion0\",\n        \"rev\": 1\n      }\n    ],\n    \"returns\": []\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:a9bec002ecf5b93ea3eed82802da556e45ac9371f618ccf75c3ebca964fc7a55\",\n  \"readFiles\": {},\n  \"proposedPaths\": [\n    \"identity.mjs\"\n  ],\n  \"requestedPaths\": [\n    \"identity.mjs\"\n  ],\n  \"checkSource\": \"import assert from 'node:assert/strict'\\nimport {key} from './identity.mjs'\\nfor(const drink of [{id:7,name:'Tea'},{id:8,name:'Coffee'}]){\\n  assert.equal(key(drink),drink.name)\\n  console.log(drink.name,key(drink))\\n}\",\n  \"runtime\": \"node\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"Tea Tea\\nCoffee Coffee\\n\"\n  },\n  \"review\": null,\n  \"usage\": {\n    \"tokens\": 4577,\n    \"claudeUSD\": 0.0005668800000000001\n  },\n  \"turns\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 1754,\n        \"output\": 383\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run modules-r1 · sha256:a9bec002ecf",
+            "id": "modules-r1-record"
+          }
+        ],
+        "id": "modules-r1-outcome",
+        "observation": "Added identity.mjs exporting key(drink), which returns drink.name. For the fixed menu drinks this yields the exact menu name strings. No networking, dependencies, or tests were added.\nLocal Node check passed\nNo completed reviewer assessment.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:f3aeed24a79427bdafa399737f1bd3bc67ef3d49d3700b758a39768cd3b3d8e2",
+          "late": false,
+          "run": "modules-r1",
+          "status": "ready",
+          "turn": 1,
+          "version": 11
+        },
+        "spent": {
+          "reviews": 0,
+          "work": 4577
+        },
+        "usedReturns": []
+      },
+      "commandId": "record-modules-r1"
+    },
+    {
+      "command": {
+        "bet": "menu-bet0",
+        "candidate": {
+          "id": "menu-child0-output",
+          "rev": 1
+        },
+        "check": "menu-bet0-q0",
+        "evidence": [
+          "modules-r1-record"
+        ],
+        "id": "menu-bet0-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. Tea Tea\nCoffee Coffee",
+        "verdict": "pass"
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "menu-bet0",
+        "disposition": "accept",
+        "id": "menu-bet0-s",
+        "op": "settleBet",
+        "reason": "Scripted operator in this demonstration. The exact candidate passed the assigned checks."
+      },
+      "commandId": "doc-14"
+    },
+    {
+      "command": {
+        "bet": "menu-bet0",
+        "destination": {
+          "id": "menu-slot0",
+          "rev": 1
+        },
+        "evidence": [
+          "modules-r1-record"
+        ],
+        "id": "menu-bet0-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "menu-child0-output",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-15"
+    },
+    {
+      "command": {
+        "bet": "menu-bet1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:2f2806833bd3a490b667b6b8e73081a3a4efc7377d50d8314e440d5ac20a2252",
+            "text": "{\"files\":{\"increment.mjs\":\"export function add(n) {\\n  return n + 1;\\n}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:2f2806833bd3a490b667b6b8e73081a3a4efc7377d50d8314e440d5ac20a2252\",\n  \"source\": {\n    \"run\": \"modules-r2\",\n    \"version\": 11,\n    \"turn\": 1,\n    \"context\": \"sha256:5d4429a93617709f52a784b29da5a5854c6cca5d95dc8a5b1ae6544632257aeb\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"menu-child1\",\n      \"rev\": 1\n    },\n    \"idea\": {\n      \"id\": \"menu-idea1\",\n      \"rev\": 1\n    },\n    \"baseline\": null,\n    \"criteria\": [\n      {\n        \"id\": \"menu-criterion1\",\n        \"rev\": 1\n      }\n    ],\n    \"returns\": []\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:2f2806833bd3a490b667b6b8e73081a3a4efc7377d50d8314e440d5ac20a2252\",\n  \"readFiles\": {},\n  \"proposedPaths\": [\n    \"increment.mjs\"\n  ],\n  \"requestedPaths\": [\n    \"increment.mjs\"\n  ],\n  \"checkSource\": \"import assert from 'node:assert/strict'\\nimport {add} from './increment.mjs'\\nimport {readFileSync} from 'node:fs'\\nassert.doesNotMatch(readFileSync('increment.mjs','utf8'),/identity|drink/i)\\nfor(const x of [0,1,3,99]) {\\n  assert.equal(add(x),x+1)\\n  console.log(x,add(x))\\n}\",\n  \"runtime\": \"node\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"0 1\\n1 2\\n3 4\\n99 100\\n\"\n  },\n  \"review\": null,\n  \"usage\": {\n    \"tokens\": 4522,\n    \"claudeUSD\": 0.00052978\n  },\n  \"turns\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 1786,\n        \"output\": 296\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run modules-r2 · sha256:2f2806833bd",
+            "id": "modules-r2-record"
+          }
+        ],
+        "id": "modules-r2-outcome",
+        "observation": "Created increment.mjs exporting add(n), which returns n + 1 for numeric input. The module has no imports and no identity or drink references, so it satisfies the publicCheck regex. Tests were not written, per the instruction.\nLocal Node check passed\nNo completed reviewer assessment.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:5d4429a93617709f52a784b29da5a5854c6cca5d95dc8a5b1ae6544632257aeb",
+          "late": false,
+          "run": "modules-r2",
+          "status": "ready",
+          "turn": 1,
+          "version": 11
+        },
+        "spent": {
+          "reviews": 0,
+          "work": 4522
+        },
+        "usedReturns": []
+      },
+      "commandId": "record-modules-r2"
+    },
+    {
+      "command": {
+        "bet": "menu-bet1",
+        "candidate": {
+          "id": "menu-child1-output",
+          "rev": 1
+        },
+        "check": "menu-bet1-q0",
+        "evidence": [
+          "modules-r2-record"
+        ],
+        "id": "menu-bet1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. 0 1\n1 2\n3 4\n99 100",
+        "verdict": "pass"
+      },
+      "commandId": "doc-17"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "menu-bet1",
+        "disposition": "accept",
+        "id": "menu-bet1-s",
+        "op": "settleBet",
+        "reason": "Scripted operator in this demonstration. The exact candidate passed the assigned checks."
+      },
+      "commandId": "doc-18"
+    },
+    {
+      "command": {
+        "bet": "menu-bet1",
+        "destination": {
+          "id": "menu-slot1",
+          "rev": 1
+        },
+        "evidence": [
+          "modules-r2-record"
+        ],
+        "id": "menu-bet1-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "menu-child1-output",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-19"
+    },
+    {
+      "command": {
+        "bet": "menu-parent-bet",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:9d1d8947174abfdb9d527c562aacbeb2ea2f6962fcdfca32504bd1ddf9dc9e6e",
+            "text": "{\"files\":{\"counter.mjs\":\"import {key} from './identity.mjs';\\nimport {add} from './increment.mjs';\\n\\nexport function count(events) {\\n  const totals = new Map();\\n  for (const event of events) {\\n    const k = key(event.drink);\\n    totals.set(k, add(totals.get(k) ?? 0));\\n  }\\n  return totals;\\n}\\n\",\"identity.mjs\":\"export function key(drink) {\\n  return drink.name;\\n}\\n\",\"increment.mjs\":\"export function add(n) {\\n  return n + 1;\\n}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:9d1d8947174abfdb9d527c562aacbeb2ea2f6962fcdfca32504bd1ddf9dc9e6e\",\n  \"source\": {\n    \"run\": \"fixed-menu-integration\",\n    \"version\": 19,\n    \"turn\": 2,\n    \"context\": \"sha256:b6b8fc15955a7fe88ad51d905fd2b3c1d585fb9d68faa2ac1f4279a9cec1d0e5\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"app\",\n      \"rev\": 1\n    },\n    \"idea\": {\n      \"id\": \"menu-idea\",\n      \"rev\": 3\n    },\n    \"baseline\": null,\n    \"criteria\": [\n      {\n        \"id\": \"contract\",\n        \"rev\": 1\n      }\n    ],\n    \"returns\": [\n      \"menu-bet0-return\",\n      \"menu-bet1-return\"\n    ]\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:9d1d8947174abfdb9d527c562aacbeb2ea2f6962fcdfca32504bd1ddf9dc9e6e\",\n  \"readFiles\": {\n    \"identity.mjs\": \"sha256:615c9485423d4ae92e772919e369f5d11829b2afe721a9222750ed8c95cd7f6b\",\n    \"increment.mjs\": \"sha256:19ff826fe4783f7bfd5070be9b76afe9db6b609be8ae8227e066f5a10030ed91\"\n  },\n  \"proposedPaths\": [\n    \"counter.mjs\"\n  ],\n  \"requestedPaths\": [\n    \"counter.mjs\"\n  ],\n  \"checkSource\": \"import assert from 'node:assert/strict'\\nimport {count} from './counter.mjs'\\nimport {readFileSync} from 'node:fs'\\nconst text=readFileSync('counter.mjs','utf8')\\nassert.match(text,/identity\\\\.mjs/)\\nassert.match(text,/increment\\\\.mjs/)\\nconst tea={drink:{id:7,name:'Tea'}}\\nconst coffee={drink:{id:8,name:'Coffee'}}\\nconst rows=[tea,tea,coffee,tea]\\nconst expected=new Map([['Tea',3],['Coffee',1]])\\nfor(const events of [rows,[...rows].reverse()]){\\n  const old=JSON.stringify(events)\\n  const totals=count(events)\\n  assert.deepEqual(totals,expected)\\n  assert.notEqual(totals,count(events))\\n  assert.equal(JSON.stringify(events),old)\\n  console.log(JSON.stringify([...totals]))\\n}\\nassert.deepEqual(count([]),new Map())\\n\",\n  \"runtime\": \"node\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"[[\\\"Tea\\\",3],[\\\"Coffee\\\",1]]\\n[[\\\"Tea\\\",3],[\\\"Coffee\\\",1]]\\n\"\n  },\n  \"review\": {\n    \"verdict\": \"pass\",\n    \"reason\": \"The candidate imports and calls both supplied functions, increments the total exactly once per event under the menu name, and creates a fresh Map on every call, including for empty input. The recorded checks passed. Both recorded sequences encounter Tea first, but inspection confirms that a Coffee-first sequence changes only Map iteration order and preserves the per-drink totals. The supplied increment module is independent of drink identity.\",\n    \"next\": \"Add a Coffee-first case to the public check and assert Tea has 3 orders and Coffee has 1 by key.\"\n  },\n  \"usage\": {\n    \"tokens\": 30934,\n    \"claudeUSD\": 0.00237796\n  },\n  \"turns\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4258,\n        \"output\": 719\n      }\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 5021,\n        \"output\": 227\n      }\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"codex\",\n      \"model\": \"Codex default\",\n      \"usage\": {\n        \"input\": 5335,\n        \"cacheRead\": 10368,\n        \"cacheWrite\": 0,\n        \"output\": 126\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run fixed-menu-integration · sha256:9d1d8947174",
+            "id": "fixed-menu-integration-record"
+          }
+        ],
+        "id": "fixed-menu-integration-outcome",
+        "observation": "Wrote counter.mjs importing key from identity.mjs and add from increment.mjs. count(events) builds a fresh Map keyed by key(event.drink), incrementing each total via add. Empty input returns an empty Map. Supplied modules left unchanged.\nLocal Node check passed\nReviewer suggested pass. The candidate imports and calls both supplied functions, increments the total exactly once per event under the menu name, and creates a fresh Map on every call, including for empty input. The recorded checks passed. Both recorded sequences encounter Tea first, but inspection confirms that a Coffee-first sequence changes only Map iteration order and preserves the per-drink totals. The supplied increment module is independent of drink identity.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:b6b8fc15955a7fe88ad51d905fd2b3c1d585fb9d68faa2ac1f4279a9cec1d0e5",
+          "late": false,
+          "run": "fixed-menu-integration",
+          "status": "ready",
+          "turn": 2,
+          "version": 19
+        },
+        "spent": {
+          "reviews": 1,
+          "work": 30934
+        },
+        "usedReturns": [
+          "menu-bet0-return",
+          "menu-bet1-return"
+        ]
+      },
+      "commandId": "record-fixed-menu-integration"
+    },
+    {
+      "command": {
+        "bet": "menu-parent-bet",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "menu-parent-bet-q0",
+        "evidence": [
+          "fixed-menu-integration-record"
+        ],
+        "id": "menu-parent-bet-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. [[\"Tea\",3],[\"Coffee\",1]]\n[[\"Tea\",3],[\"Coffee\",1]]",
+        "verdict": "pass"
+      },
+      "commandId": "doc-21"
+    },
+    {
+      "command": {
+        "bet": "menu-parent-bet",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "menu-parent-bet-integration",
+        "evidence": [
+          "fixed-menu-integration-record"
+        ],
+        "id": "menu-parent-bet-j1",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. [[\"Tea\",3],[\"Coffee\",1]]\n[[\"Tea\",3],[\"Coffee\",1]]",
+        "verdict": "pass"
+      },
+      "commandId": "doc-22"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "menu-parent-bet",
+        "disposition": "accept",
+        "id": "menu-parent-bet-s",
+        "op": "settleBet",
+        "reason": "Scripted operator in this demonstration. The exact candidate passed the assigned checks."
+      },
+      "commandId": "doc-23"
+    },
+    {
+      "command": {
+        "challenge": {
+          "id": "menu-criterion0",
+          "rev": 1
+        },
+        "id": "rename",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "menu-criterion0",
+          "rev": 1
+        },
+        "text": "I renamed drink 7 from Tea to Chai. The old counter split three orders into [[\"Tea\",2],[\"Chai\",1]]. Keep all three with drink 7, including when another drink shares its name."
+      },
+      "commandId": "doc-24"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "rename",
+        "id": "why-name",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The mutable name is being used as the identity. Addition has no dependency on identity.",
+        "source": {
+          "id": "menu-criterion0",
+          "rev": 1
+        },
+        "subject": {
+          "id": "rename",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-25"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          },
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "criteria": [
+          {
+            "id": "menu-criterion0",
+            "text": "key(drink) returns its numeric id. A rename preserves the key and shared names do not alias."
+          }
+        ],
+        "expected": {
+          "id": "menu-child0",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "objective": "Identify a drink by its stable numeric ID across renames and reordering.",
+        "op": "revise",
+        "problem": "menu-child0",
+        "reason": "Specify a stable numeric identity."
+      },
+      "commandId": "doc-26"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          },
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "menu-slot0",
+          "rev": 1
+        },
+        "kind": "anchor",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Update the destination for the revised module.",
+        "text": "Use the stable identity module that maps a drink to its numeric id."
+      },
+      "commandId": "doc-27"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          },
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "hypothesis": "Use drink.id without consulting the display name.",
+        "id": "stable-key",
+        "investigations": [],
+        "op": "addIdea",
+        "parts": [],
+        "problem": "menu-child0"
+      },
+      "commandId": "doc-28"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          },
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "menu-idea0",
+          "rev": 1
+        },
+        "idea": {
+          "id": "stable-key",
+          "rev": 1
+        },
+        "kind": "selection",
+        "op": "revise",
+        "problem": "menu-child0",
+        "reason": "Try Use drink.id without consulting the display name."
+      },
+      "commandId": "doc-29"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The integrated count uses the ID across renames.",
+            "id": "new-menu-q0",
+            "integration": true,
+            "method": "Count orders in both directions and also with Coffee first, as the reviewer suggested. Tea becomes Chai before its third order. Confirm totals by ID."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "hypothesis": "The integrated count uses the ID across renames.",
+        "id": "new-menu",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "menu-parent-bet",
+          "reason": "Preserve counts across a rename."
+        },
+        "problem": "app",
+        "procedure": "Count orders in both directions and also with Coffee first, as the reviewer suggested. Tea becomes Chai before its third order. Confirm totals by ID.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-30"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "why-name",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "menu-criterion0",
+              "rev": 2
+            },
+            "expectation": "Key 7 remains 7 after a rename and key 8 stays distinct.",
+            "id": "renamed-key-q0",
+            "integration": false,
+            "method": "Compare before and after, then check a second drink with the same name."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "forParentBet": "new-menu",
+        "hypothesis": "Key 7 remains 7 after a rename and key 8 stays distinct.",
+        "id": "renamed-key",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "menu-bet0",
+          "reason": "Use the ID instead of a mutable label."
+        },
+        "problem": "menu-child0",
+        "procedure": "Compare before and after, then check a second drink with the same name.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-31"
+    },
+    {
+      "command": {
+        "bet": "renamed-key",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:fcde37b961fa9549e7f0a4e63e83b705d5b904d28c04a9a088d7e61c2ee0e3a0",
+            "text": "{\"files\":{\"identity.mjs\":\"export function key(drink) {\\n  return drink.id;\\n}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:fcde37b961fa9549e7f0a4e63e83b705d5b904d28c04a9a088d7e61c2ee0e3a0\",\n  \"source\": {\n    \"run\": \"key-repair\",\n    \"version\": 31,\n    \"turn\": 1,\n    \"context\": \"sha256:dce253feefb36dc8ebcb3b3bc6a9676bc87b4d760875553b4ce5776823a86aec\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"menu-child0\",\n      \"rev\": 2\n    },\n    \"idea\": {\n      \"id\": \"stable-key\",\n      \"rev\": 1\n    },\n    \"baseline\": {\n      \"id\": \"menu-child0-output\",\n      \"rev\": 1\n    },\n    \"criteria\": [\n      {\n        \"id\": \"menu-criterion0\",\n        \"rev\": 2\n      }\n    ],\n    \"returns\": []\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:fcde37b961fa9549e7f0a4e63e83b705d5b904d28c04a9a088d7e61c2ee0e3a0\",\n  \"readFiles\": {\n    \"identity.mjs\": \"sha256:615c9485423d4ae92e772919e369f5d11829b2afe721a9222750ed8c95cd7f6b\"\n  },\n  \"proposedPaths\": [\n    \"identity.mjs\"\n  ],\n  \"requestedPaths\": [\n    \"identity.mjs\"\n  ],\n  \"checkSource\": \"import assert from 'node:assert/strict'\\nimport {key} from './identity.mjs'\\nassert.equal(key({id:7,name:'Tea'}),7)\\nassert.equal(key({id:7,name:'Chai'}),7)\\nassert.equal(key({id:8,name:'Chai'}),8)\\nconsole.log('Tea → Chai kept 7. Other Chai stayed 8.')\",\n  \"runtime\": \"node\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"Tea → Chai kept 7. Other Chai stayed 8.\\n\"\n  },\n  \"review\": null,\n  \"usage\": {\n    \"tokens\": 4883,\n    \"claudeUSD\": 0.0005974800000000001\n  },\n  \"turns\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2162,\n        \"output\": 281\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run key-repair · sha256:fcde37b961f",
+            "id": "key-repair-record"
+          }
+        ],
+        "id": "key-repair-outcome",
+        "observation": "Changed key(drink) to return drink.id instead of drink.name, so the key stays stable across renames and drinks that share a name get distinct keys. key remains the only named export.\nLocal Node check passed\nNo completed reviewer assessment.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:dce253feefb36dc8ebcb3b3bc6a9676bc87b4d760875553b4ce5776823a86aec",
+          "late": false,
+          "run": "key-repair",
+          "status": "ready",
+          "turn": 1,
+          "version": 31
+        },
+        "spent": {
+          "reviews": 0,
+          "work": 4883
+        },
+        "usedReturns": []
+      },
+      "commandId": "record-key-repair"
+    },
+    {
+      "command": {
+        "bet": "renamed-key",
+        "candidate": {
+          "id": "menu-child0-output",
+          "rev": 2
+        },
+        "check": "renamed-key-q0",
+        "evidence": [
+          "key-repair-record"
+        ],
+        "id": "renamed-key-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. Tea → Chai kept 7. Other Chai stayed 8.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-33"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "renamed-key",
+        "disposition": "accept",
+        "id": "renamed-key-s",
+        "op": "settleBet",
+        "reason": "Scripted operator in this demonstration. The exact candidate passed the assigned checks."
+      },
+      "commandId": "doc-34"
+    },
+    {
+      "command": {
+        "bet": "renamed-key",
+        "destination": {
+          "id": "menu-slot0",
+          "rev": 2
+        },
+        "evidence": [
+          "key-repair-record"
+        ],
+        "id": "renamed-key-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "menu-child0-output",
+          "rev": 2
+        },
+        "use": "part"
+      },
+      "commandId": "doc-35"
+    },
+    {
+      "command": {
+        "bet": "new-menu",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:83addb77c4e4d975585f475dee4656b0a0033981693f7654037a7a6807fbc52b",
+            "text": "{\"files\":{\"counter.mjs\":\"import {key} from './identity.mjs';\\nimport {add} from './increment.mjs';\\n\\nexport function count(events) {\\n  const totals = new Map();\\n  if (events == null) return totals;\\n  for (const event of events) {\\n    const k = key(event.drink);\\n    totals.set(k, add(totals.get(k) ?? 0));\\n  }\\n  return totals;\\n}\\n\",\"identity.mjs\":\"export function key(drink) {\\n  return drink.id;\\n}\\n\",\"increment.mjs\":\"export function add(n) {\\n  return n + 1;\\n}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"snapshot\": \"sha256:83addb77c4e4d975585f475dee4656b0a0033981693f7654037a7a6807fbc52b\",\n  \"source\": {\n    \"run\": \"new-identity-integration\",\n    \"version\": 35,\n    \"turn\": 2,\n    \"context\": \"sha256:dd3b8d759da99c01a25af4ad7ad676d2701f46791e56c1ca9c5984c236f9d131\",\n    \"status\": \"ready\",\n    \"late\": false\n  },\n  \"pins\": {\n    \"problem\": {\n      \"id\": \"app\",\n      \"rev\": 1\n    },\n    \"idea\": {\n      \"id\": \"menu-idea\",\n      \"rev\": 3\n    },\n    \"baseline\": {\n      \"id\": \"app-out\",\n      \"rev\": 1\n    },\n    \"criteria\": [\n      {\n        \"id\": \"contract\",\n        \"rev\": 1\n      }\n    ],\n    \"returns\": [\n      \"renamed-key-return\",\n      \"menu-bet1-return\"\n    ]\n  },\n  \"error\": null,\n  \"checkedFiles\": \"sha256:83addb77c4e4d975585f475dee4656b0a0033981693f7654037a7a6807fbc52b\",\n  \"readFiles\": {\n    \"counter.mjs\": \"sha256:43204e2e2e0afcbaf520b01fd058557229df0544145e810dd3ab3188fe614317\",\n    \"identity.mjs\": \"sha256:e555bdae23adc7f136abaf7d768d6844ceaf2c76bc7677f125d9d0d36832417f\",\n    \"increment.mjs\": \"sha256:19ff826fe4783f7bfd5070be9b76afe9db6b609be8ae8227e066f5a10030ed91\"\n  },\n  \"proposedPaths\": [\n    \"counter.mjs\"\n  ],\n  \"requestedPaths\": [\n    \"counter.mjs\"\n  ],\n  \"checkSource\": \"import assert from 'node:assert/strict'\\nimport {count} from './counter.mjs'\\nimport {readFileSync} from 'node:fs'\\nconst text=readFileSync('counter.mjs','utf8')\\nassert.match(text,/identity\\\\.mjs/)\\nassert.match(text,/increment\\\\.mjs/)\\nconst tea={drink:{id:7,name:'Tea'}}\\nconst coffee={drink:{id:8,name:'Coffee'}}\\nconst rows=[tea,tea,coffee,{drink:{id:7,name:'Chai'}}]\\nconst expected=new Map([[7,3],[8,1]])\\nfor(const events of [rows,[...rows].reverse(), [coffee,rows[0],rows[1],rows[3]]]){\\n  const old=JSON.stringify(events)\\n  const totals=count(events)\\n  assert.deepEqual(totals,expected)\\n  assert.notEqual(totals,count(events))\\n  assert.equal(JSON.stringify(events),old)\\n  console.log(JSON.stringify([...totals]))\\n}\\nassert.deepEqual(count([]),new Map())\\n\",\n  \"runtime\": \"node\",\n  \"check\": {\n    \"status\": \"passed\",\n    \"exit\": 0,\n    \"output\": \"[[7,3],[8,1]]\\n[[7,3],[8,1]]\\n[[8,1],[7,3]]\\n\"\n  },\n  \"review\": {\n    \"verdict\": \"pass\",\n    \"reason\": \"The complete module imports and calls both supplied functions, counts each event once under its numeric drink ID, and returns a fresh Map. The recorded check for the candidate snapshot passed with totals of 7 → 3 and 8 → 1 in all three sequences across the Tea-to-Chai rename. Coffee first changed Map iteration order while preserving both totals. The check also covered empty input and fresh Map instances.\",\n    \"next\": \"Add an integration case where IDs 7 and 8 both use the name Chai and assert that their totals remain separate.\"\n  },\n  \"usage\": {\n    \"tokens\": 32906,\n    \"claudeUSD\": 0.00299226\n  },\n  \"turns\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4617,\n        \"output\": 760\n      }\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 5421,\n        \"output\": 1111\n      }\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"codex\",\n      \"model\": \"Codex default\",\n      \"usage\": {\n        \"input\": 5608,\n        \"cacheRead\": 10368,\n        \"cacheWrite\": 0,\n        \"output\": 141\n      }\n    }\n  ]\n}"
+            },
+            "description": "Coding run new-identity-integration · sha256:83addb77c4e",
+            "id": "new-identity-integration-record"
+          }
+        ],
+        "id": "new-identity-integration-outcome",
+        "observation": "Kept counter.mjs composed from the accepted key and add modules, with a fresh Map per call and no mutation of inputs. Added a guard so null or undefined input returns an empty Map. Not executed here, so the public and rename checks are unverified.\nLocal Node check passed\nReviewer suggested pass. The complete module imports and calls both supplied functions, counts each event once under its numeric drink ID, and returns a fresh Map. The recorded check for the candidate snapshot passed with totals of 7 → 3 and 8 → 1 in all three sequences across the Tea-to-Chai rename. Coffee first changed Map iteration order while preserving both totals. The check also covered empty input and fresh Map instances.",
+        "op": "recordOutcome",
+        "source": {
+          "context": "sha256:dd3b8d759da99c01a25af4ad7ad676d2701f46791e56c1ca9c5984c236f9d131",
+          "late": false,
+          "run": "new-identity-integration",
+          "status": "ready",
+          "turn": 2,
+          "version": 35
+        },
+        "spent": {
+          "reviews": 1,
+          "work": 32906
+        },
+        "usedReturns": [
+          "renamed-key-return",
+          "menu-bet1-return"
+        ]
+      },
+      "commandId": "record-new-identity-integration"
+    },
+    {
+      "command": {
+        "bet": "new-menu",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "new-menu-q0",
+        "evidence": [
+          "new-identity-integration-record"
+        ],
+        "id": "new-menu-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Example operator · verified the isolated observation for this source. [[7,3],[8,1]]\n[[7,3],[8,1]]\n[[8,1],[7,3]]",
+        "verdict": "pass"
+      },
+      "commandId": "doc-37"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "new-menu",
+        "disposition": "accept",
+        "id": "new-menu-s",
+        "op": "settleBet",
+        "reason": "Scripted operator in this demonstration. The exact candidate passed the assigned checks."
+      },
+      "commandId": "doc-38"
+    },
+    {
+      "command": {
+        "correctiveBets": [
+          "renamed-key",
+          "new-menu"
+        ],
+        "disposition": "resolved",
+        "feedback": "rename",
+        "id": "rename-resolved",
+        "kind": "decision",
+        "op": "review",
+        "reason": "Example operator · the integrated Map returned 7 → 3 and 8 → 1 for both event orders after Tea became Chai.",
+        "resolution": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "subject": {
+          "id": "rename",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-39"
+    }
+  ]
+}

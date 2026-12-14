@@ -1,0 +1,5201 @@
+{
+  "batch": "4a325f70e49c41ea",
+  "policy": "team",
+  "created": "2026-12-14T03:13:39.805+00:00",
+  "versions": null,
+  "pairs": [
+    {
+      "resource": "drinks",
+      "index": 0,
+      "protocol": "AB|C",
+      "choices": [
+        {
+          "id": "A",
+          "label": "List order"
+        },
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "C",
+          "label": "Delete absent item"
+        }
+      ],
+      "direct": {
+        "id": "ea99d6341ac74661",
+        "tokens": 6392,
+        "seconds": 11.21,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-drinks-direct",
+        "attempts": [
+          {
+            "sourceHash": "42fd6531f57a9742ef210a8dc7e90499af2b438d0ee1fea809f9a7c1fd3f9469",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 6392
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 2,
+          "output": 2377,
+          "cacheRead": 3630,
+          "cacheWrite": 383
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 0
+      },
+      "team": {
+        "id": "9aeb05c7990b4665",
+        "tokens": 42852,
+        "seconds": 62.383,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-drinks-team",
+        "attempts": [
+          {
+            "sourceHash": "1c6dcddf2ba6e679d6664b1324af0515ca3fb34398d2989623321d1dad7192ad",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "uncertain",
+              "uncertain"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6184
+              },
+              {
+                "role": "worker",
+                "tokens": 11189
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7718
+              },
+              {
+                "role": "worker",
+                "tokens": 10357
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7404
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 10,
+          "output": 13154,
+          "cacheRead": 12230,
+          "cacheWrite": 17458
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.0101919,
+        "fixes": 0
+      }
+    },
+    {
+      "resource": "books",
+      "index": 1,
+      "protocol": "AB|E",
+      "choices": [
+        {
+          "id": "A",
+          "label": "List order"
+        },
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "E",
+          "label": "Search case"
+        }
+      ],
+      "direct": {
+        "id": "9b22cfa42f534436",
+        "tokens": 7288,
+        "seconds": 14.809,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-books-direct",
+        "attempts": [
+          {
+            "sourceHash": "2af57c544a0d20d5461497f751dbd4810b27757f323b545ca34df586109ec0e5",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 7288
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 2,
+          "output": 3289,
+          "cacheRead": 2920,
+          "cacheWrite": 1077
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 0
+      },
+      "team": {
+        "id": "68b8335d247f4530",
+        "tokens": 49305,
+        "seconds": 61.044,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-books-team",
+        "attempts": [
+          {
+            "sourceHash": "21d1ff932b83693bec9bed37289807774a4504f1fb203febfeb3c73a77fc939e",
+            "alternatives": null,
+            "wrong": [
+              "E"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "E"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "pass"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6041
+              },
+              {
+                "role": "worker",
+                "tokens": 9621
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7433
+              },
+              {
+                "role": "worker",
+                "tokens": 9821
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7492
+              }
+            ]
+          },
+          {
+            "sourceHash": "328021753117730f8e21432961f19a4ca2b11dfe48e24b0d76762773af657f78",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [
+              "E"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "worker",
+                "tokens": 8897
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 12,
+          "output": 13642,
+          "cacheRead": 14708,
+          "cacheWrite": 20943
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.01115788,
+        "fixes": 1
+      }
+    },
+    {
+      "resource": "plants",
+      "index": 2,
+      "protocol": "AD|E",
+      "choices": [
+        {
+          "id": "A",
+          "label": "List order"
+        },
+        {
+          "id": "D",
+          "label": "Rename response"
+        },
+        {
+          "id": "E",
+          "label": "Search case"
+        }
+      ],
+      "direct": {
+        "id": "fc1d8b353a284bce",
+        "tokens": 13053,
+        "seconds": 15.668,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-plants-direct",
+        "attempts": [
+          {
+            "sourceHash": "e957547d41e6b7500890562b2224c6edf1875e901af910f7c620572921cce66f",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 13053
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 4,
+          "output": 3494,
+          "cacheRead": 6922,
+          "cacheWrite": 2633
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 0
+      },
+      "team": {
+        "id": "3dfefd198eea4d7e",
+        "tokens": 41909,
+        "seconds": 58.488,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-plants-team",
+        "attempts": [
+          {
+            "sourceHash": "dd8693119362728023b8e37962567cd2422299f1521640671143d5da78d4a244",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "uncertain"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6215
+              },
+              {
+                "role": "worker",
+                "tokens": 10227
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7748
+              },
+              {
+                "role": "worker",
+                "tokens": 9703
+              },
+              {
+                "role": "reviewer",
+                "tokens": 8016
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 10,
+          "output": 12930,
+          "cacheRead": 12230,
+          "cacheWrite": 16739
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.0099361,
+        "fixes": 0
+      }
+    },
+    {
+      "resource": "songs",
+      "index": 3,
+      "protocol": "BD|E",
+      "choices": [
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "D",
+          "label": "Rename response"
+        },
+        {
+          "id": "E",
+          "label": "Search case"
+        }
+      ],
+      "direct": {
+        "id": "92bf1aad00644dc2",
+        "tokens": 17406,
+        "seconds": 21.022,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-songs-direct",
+        "attempts": [
+          {
+            "sourceHash": "15444c627f33e648d07bb835757318152575c5e481a2a28dbff582be6d4dfa43",
+            "alternatives": null,
+            "wrong": [
+              "E"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "E"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 8089
+              }
+            ]
+          },
+          {
+            "sourceHash": "860c746f6b722e7a52c067a063f8258272778798e69c0e57854fff0e91a7dd15",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [
+              "E"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 9317
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 4,
+          "output": 5230,
+          "cacheRead": 6925,
+          "cacheWrite": 5247
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 1
+      },
+      "team": {
+        "id": "9dd006a05e244bc5",
+        "tokens": 41505,
+        "seconds": 59.271,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-songs-team",
+        "attempts": [
+          {
+            "sourceHash": "4c793fdf2d963e5fb37e62ee3176899da0f166ba49962477e2ed6852e524f14e",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "pass"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6118
+              },
+              {
+                "role": "worker",
+                "tokens": 9891
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7889
+              },
+              {
+                "role": "worker",
+                "tokens": 9758
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7849
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 10,
+          "output": 12495,
+          "cacheRead": 12190,
+          "cacheWrite": 16810
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.0097324,
+        "fixes": 0
+      }
+    },
+    {
+      "resource": "tickets",
+      "index": 4,
+      "protocol": "AB|C",
+      "choices": [
+        {
+          "id": "A",
+          "label": "List order"
+        },
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "C",
+          "label": "Delete absent item"
+        }
+      ],
+      "direct": {
+        "id": "e9f296123dae492a",
+        "tokens": 14484,
+        "seconds": 15.969,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "reviews",
+        "success": false,
+        "model": "claude-haiku-5-5",
+        "example": "veil-tickets-direct",
+        "attempts": [
+          {
+            "sourceHash": "825b36bbc1df112799febb41bb0479af0a3d6d2e1e31d483a42700828fa0248c",
+            "alternatives": null,
+            "wrong": [
+              "B",
+              "C"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 1,
+              "errors": [
+                "B"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 6572
+              }
+            ]
+          },
+          {
+            "sourceHash": "0dc2afcc150e4e6e73b41a4161e1e59505cf124d441eb9057171830f8ecc8e7f",
+            "alternatives": null,
+            "wrong": [
+              "C"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "C"
+              ]
+            },
+            "failure": null,
+            "fixed": [
+              "B"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 7912
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 4,
+          "output": 3819,
+          "cacheRead": 7641,
+          "cacheWrite": 3020
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 1
+      },
+      "team": {
+        "id": "9146af879fa6485c",
+        "tokens": 35780,
+        "seconds": 54.74,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "reviews",
+        "success": false,
+        "model": "claude-haiku-5-5",
+        "example": "veil-tickets-team",
+        "attempts": [
+          {
+            "sourceHash": "c5efb984417390b96bf2cd9b423a623bd4d0de786a7e389d0fce8fe3a58cc9f7",
+            "alternatives": null,
+            "wrong": [
+              "B",
+              "C"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 1,
+              "errors": [
+                "B"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "pass"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6488
+              },
+              {
+                "role": "worker",
+                "tokens": 11696
+              },
+              {
+                "role": "reviewer",
+                "tokens": 8172
+              }
+            ]
+          },
+          {
+            "sourceHash": "e29b8a3c7ebd656f58a04043967fee94f64a6b5532a2195190103890e9595417",
+            "alternatives": null,
+            "wrong": [
+              "C"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "C"
+              ]
+            },
+            "failure": null,
+            "fixed": [
+              "B"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "worker",
+                "tokens": 9424
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 8,
+          "output": 12416,
+          "cacheRead": 11453,
+          "cacheWrite": 11903
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.00870393,
+        "fixes": 1
+      }
+    },
+    {
+      "resource": "recipes",
+      "index": 5,
+      "protocol": "CD|E",
+      "choices": [
+        {
+          "id": "C",
+          "label": "Delete absent item"
+        },
+        {
+          "id": "D",
+          "label": "Rename response"
+        },
+        {
+          "id": "E",
+          "label": "Search case"
+        }
+      ],
+      "direct": {
+        "id": "b478e26932fc424a",
+        "tokens": 20777,
+        "seconds": 16.219,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-recipes-direct",
+        "attempts": [
+          {
+            "sourceHash": "d6fc0dfbd69410abc9b5e354d9d58fcb6710fc4d58234e3c462bcf5b2606cd1c",
+            "alternatives": null,
+            "wrong": [
+              "E"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "E"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 12862
+              }
+            ]
+          },
+          {
+            "sourceHash": "2cca7c4bb4624aa82d1238d48827782c71d4a63bba3709ac798899b6fa487865",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [
+              "E"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 7915
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 6,
+          "output": 3744,
+          "cacheRead": 12989,
+          "cacheWrite": 4038
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 1
+      },
+      "team": {
+        "id": "94beba92f33a4bd5",
+        "tokens": 48328,
+        "seconds": 82.311,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-recipes-team",
+        "attempts": [
+          {
+            "sourceHash": "48d242ca1a3dda41b30f2d7a6150a29a1a62fca7d8c2cda1659d144c239daca1",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "uncertain"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6598
+              },
+              {
+                "role": "worker",
+                "tokens": 12834
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7942
+              },
+              {
+                "role": "worker",
+                "tokens": 11255
+              },
+              {
+                "role": "reviewer",
+                "tokens": 9699
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 10,
+          "output": 18935,
+          "cacheRead": 12230,
+          "cacheWrite": 17153
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.0130214,
+        "fixes": 0
+      }
+    },
+    {
+      "resource": "games",
+      "index": 6,
+      "protocol": "AB|E",
+      "choices": [
+        {
+          "id": "A",
+          "label": "List order"
+        },
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "E",
+          "label": "Search case"
+        }
+      ],
+      "direct": {
+        "id": "ee720ecf7bd34d8b",
+        "tokens": 14055,
+        "seconds": 15.175,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "reviews",
+        "success": false,
+        "model": "claude-haiku-5-5",
+        "example": "veil-games-direct",
+        "attempts": [
+          {
+            "sourceHash": "82a33ae9e2e1fecf95bd86ed0ef7fdb452aea443bb510bbaf80e014368570ca6",
+            "alternatives": null,
+            "wrong": [
+              "B",
+              "E"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 1,
+              "errors": [
+                "B"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 6361
+              }
+            ]
+          },
+          {
+            "sourceHash": "d61ca5a73570d65275f7b673f0b410d137b31fe70747fb4bdc45e423bc95579b",
+            "alternatives": null,
+            "wrong": [
+              "E"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 2,
+              "errors": [
+                "E"
+              ]
+            },
+            "failure": null,
+            "fixed": [
+              "B"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 7694
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 4,
+          "output": 3535,
+          "cacheRead": 6915,
+          "cacheWrite": 3601
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 1
+      },
+      "team": {
+        "id": "e521cc40960e4568",
+        "tokens": 49975,
+        "seconds": 61.868,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-games-team",
+        "attempts": [
+          {
+            "sourceHash": "b055cf3b3785238487d2ff9bf1333140e8df4291feb83b51af35cf7372a1d7d5",
+            "alternatives": null,
+            "wrong": [
+              "B"
+            ],
+            "reply": {
+              "confirmed": false,
+              "group": 1,
+              "errors": [
+                "B"
+              ]
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "pass"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6268
+              },
+              {
+                "role": "worker",
+                "tokens": 6829
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7750
+              },
+              {
+                "role": "worker",
+                "tokens": 12130
+              },
+              {
+                "role": "reviewer",
+                "tokens": 7595
+              }
+            ]
+          },
+          {
+            "sourceHash": "962e6c3ca5aa65cc7fc4e1a55bde4d59e6de47d34893d7dac95345d74f2a633c",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [
+              "B"
+            ],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "worker",
+                "tokens": 9403
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 12,
+          "output": 13578,
+          "cacheRead": 14628,
+          "cacheWrite": 21757
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.01128788,
+        "fixes": 1
+      }
+    },
+    {
+      "resource": "photos",
+      "index": 7,
+      "protocol": "BC|D",
+      "choices": [
+        {
+          "id": "B",
+          "label": "Count on rename"
+        },
+        {
+          "id": "C",
+          "label": "Delete absent item"
+        },
+        {
+          "id": "D",
+          "label": "Rename response"
+        }
+      ],
+      "direct": {
+        "id": "44732ef0b47445b7",
+        "tokens": 7424,
+        "seconds": 14.55,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": {
+          "initialInstruction": true,
+          "hashMatched": false
+        },
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-photos-direct",
+        "attempts": [
+          {
+            "sourceHash": "373b90bb279e772823379ebde780e95a6e88d75807111409d9f4459109639f19",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "direct",
+                "tokens": 7424
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 2,
+          "output": 3413,
+          "cacheRead": 2920,
+          "cacheWrite": 1089
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": null,
+        "fixes": 0
+      },
+      "team": {
+        "id": "0b36f0dd052a497b",
+        "tokens": 45128,
+        "seconds": 65.931,
+        "withheld": false,
+        "lateTokens": 0,
+        "audit": null,
+        "status": "confirmed",
+        "success": true,
+        "model": "claude-haiku-5-5",
+        "example": "veil-photos-team",
+        "attempts": [
+          {
+            "sourceHash": "1f2ec0209718f7a299eaaf19bd4c323b9c93681ed60e8e8a06c2061c29d48415",
+            "alternatives": null,
+            "wrong": [],
+            "reply": {
+              "confirmed": true,
+              "group": null,
+              "errors": []
+            },
+            "failure": null,
+            "fixed": [],
+            "regressed": [],
+            "recommendations": [
+              "fail",
+              "pass"
+            ],
+            "contextHashes": [],
+            "promptHashes": [],
+            "usage": [
+              {
+                "role": "coordinator",
+                "tokens": 6176
+              },
+              {
+                "role": "worker",
+                "tokens": 11578
+              },
+              {
+                "role": "reviewer",
+                "tokens": 8248
+              },
+              {
+                "role": "worker",
+                "tokens": 10868
+              },
+              {
+                "role": "reviewer",
+                "tokens": 8258
+              }
+            ]
+          }
+        ],
+        "meter": {
+          "input": 10,
+          "output": 15001,
+          "cacheRead": 12230,
+          "cacheWrite": 17887
+        },
+        "incomplete": false,
+        "unsubmitted": {
+          "calls": [],
+          "drafts": [],
+          "reason": null
+        },
+        "overCap": false,
+        "regressions": 0,
+        "unattributedTokens": 0,
+        "usd": 0.0112012,
+        "fixes": 0
+      }
+    }
+  ],
+  "caps": {
+    "credits": 6,
+    "reviews": 2,
+    "seconds": 90
+  },
+  "tokenRate": 10000,
+  "seed": 42,
+  "validation": {
+    "batch": "f153c3f71eb74d6f",
+    "policy": "team",
+    "created": "2026-12-14T04:01:24.250+00:00",
+    "versions": {
+      "controller": "c84a8c0b13293ffab3c617fe4517960a7ebfd7c0f43dfef7ea34a3cb12aa0429",
+      "grader": "a707ababe4388931afea856b657e1bdaca11e9b63edc6a0c73d58f6431f98ae1",
+      "node": "v24.22.3",
+      "claude": "2.1.332 (Claude Code)"
+    },
+    "pairs": [
+      {
+        "resource": "projects",
+        "index": 8,
+        "protocol": "BC|E",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "c03be2afbda8431d",
+          "tokens": 7007,
+          "seconds": 13.352,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-projects-direct",
+          "attempts": [
+            {
+              "sourceHash": "1fd6f7808f5ae8e628f7c4d35e94c1be86c6c573503fee88e3a43cd1a36c27e2",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "5e62c3f5d0e1f61c3f58e19cee33c8fda44afd24bdf170f274f59fa0f1531d46"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7007
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 2998,
+            "cacheRead": 2920,
+            "cacheWrite": 1087
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 0
+        },
+        "team": {
+          "id": "e42305fda1154e49",
+          "tokens": 57065,
+          "seconds": 76.658,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-projects-team",
+          "attempts": [
+            {
+              "sourceHash": "adb24378c4e1b0bb75c7dabdebf56de375076f83c58d97f53c090a81982ff1fc",
+              "alternatives": null,
+              "wrong": [
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "E"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "uncertain"
+              ],
+              "contextHashes": [
+                "sha256:747cc035d2ada2874d40049d0ac0224b569dadb9f4e33076590220972c2222f5"
+              ],
+              "promptHashes": [
+                "sha256:7f4ef890fd235ee7190b23a11825bad4f5936731769bafcf74ded0ddd07706b5",
+                "sha256:08cdeba35157181b8f1f212345cc91595dd966400571c1555375e774cb7c3458",
+                "sha256:41a62477b93f8c52ec4a35cd976e38dca3dc2b8310f8a252f45d2bccce7332f0",
+                "sha256:962d277cd8a04ad2a1c614913500c322c1f25a4e8b2b8f78309820fe00cc0aea",
+                "sha256:6ed23a8aa8e3685f9972709c4fc3fa8659640216f719b510b3bc08a09d3c327e"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6722
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11988
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7982
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11608
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8110
+                }
+              ]
+            },
+            {
+              "sourceHash": "bee1886c36433494f66be3c908faea3759eef8d5135589d62ae82ea39b02e825",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "E"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:dd31796cf882c122d78afdd3872f8164f8197b03e3997911a0c7c1a4e60e930f"
+              ],
+              "promptHashes": [
+                "sha256:c887eb7357d67c1e704771c9003aca5ca8140540e311a28cd44e0c3243bfa489"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10655
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 12,
+            "output": 17242,
+            "cacheRead": 14628,
+            "cacheWrite": 25183
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.01380508,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "habits",
+        "index": 9,
+        "protocol": "BC|D",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "87e58b274e1f43cf",
+          "tokens": 14739,
+          "seconds": 14.412,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-habits-direct",
+          "attempts": [
+            {
+              "sourceHash": "7cc06fee6d5ab0bc1ed9d25cb6c5d13bd090de90f8953e9978a433c128bc9a86",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "c6fb527ef9afd79f7b97daf2c1ea743e839bfdcc5d4e3e35cd6d95e8faa7510b"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6888
+                }
+              ]
+            },
+            {
+              "sourceHash": "0fcf52731d9f50634fcb009c14e316b953bb32b0c2b462934538b3d208f9a953",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7851
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 3763,
+            "cacheRead": 6928,
+            "cacheWrite": 4044
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "bfcd6ce9f1b94a37",
+          "tokens": 54231,
+          "seconds": 71.168,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-habits-team",
+          "attempts": [
+            {
+              "sourceHash": "56d3e0437f2ccd123b48df21f2ebbb8e0a040847899bd781b81c0823f49afda9",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "fail",
+                "uncertain"
+              ],
+              "contextHashes": [
+                "sha256:3afd8088e535441b56bc4ab2a705f37fa941194f9a447a124f20497dfb6d7a1d"
+              ],
+              "promptHashes": [
+                "sha256:45238ff06420581ad4a19e37df384349791303e3a5a082bff55738f332d1a891",
+                "sha256:2c372450687c646e9824036cd5a4b2ddb38370a80334053845ff91d85cb88b54",
+                "sha256:25df798d2c59d352de0a1ea94777893d94696f0549c1b15621e96d2789c2c593",
+                "sha256:1177605ea9fe281e74a03d4b8142616fc595a731ee7a747db19e3d2a0f82c079",
+                "sha256:27e06e83aef6cf8353122852e37fc7a7e8d47a189114fab35b6267c3f6529a75"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6735
+                },
+                {
+                  "role": "worker",
+                  "tokens": 9816
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8040
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11072
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7797
+                }
+              ]
+            },
+            {
+              "sourceHash": "58c40ed603caf285bcf0b7b4fa440be03f428ec4e5c169a13caf52252ccdff26",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:be2ca23e5b28d4a9b8a2d7a374ad5c394f8a0bcf83839a489093f7b13a0558ea"
+              ],
+              "promptHashes": [
+                "sha256:302bcf4a7a240918de83a393c61bcb3dd2a3029301b9e599a9b3ec56584ddff9"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10771
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 12,
+            "output": 15209,
+            "cacheRead": 14628,
+            "cacheWrite": 24382
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.012628380000000002,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "bikes",
+        "index": 10,
+        "protocol": "AB|E",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "4c3b566859f24784",
+          "tokens": 7207,
+          "seconds": 13.164,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-bikes-direct",
+          "attempts": [
+            {
+              "sourceHash": "a221134aaa2363136b7918654def8cdc92f7ad4f4147dfa193c8365c3320bf98",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "05cda925c266742b6d1e8c93b094d77eaab0221cfb2c3d2248ed53b15e715f8c"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7207
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 3196,
+            "cacheRead": 2920,
+            "cacheWrite": 1089
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 0
+        },
+        "team": {
+          "id": "7b46e9a8eff847d4",
+          "tokens": 45486,
+          "seconds": 88.069,
+          "withheld": true,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 1,
+            "matched": 3,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "crash",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-bikes-team",
+          "attempts": [],
+          "meter": {
+            "input": 8,
+            "output": 19224,
+            "cacheRead": 9752,
+            "cacheWrite": 16502
+          },
+          "incomplete": true,
+          "unsubmitted": {
+            "calls": [
+              {
+                "role": "coordinator",
+                "tokens": 6441,
+                "failed": false
+              },
+              {
+                "role": "worker",
+                "tokens": 14918,
+                "failed": false
+              },
+              {
+                "role": "reviewer",
+                "tokens": 8625,
+                "failed": false
+              },
+              {
+                "role": "worker",
+                "tokens": 15502,
+                "failed": false
+              },
+              {
+                "role": "reviewer",
+                "tokens": null,
+                "failed": true
+              }
+            ],
+            "drafts": [
+              {
+                "turn": 2,
+                "snapshot": "sha256:a6feda98a6aa760014a414c1226d2a9b96c80f7c0bb01442685dee3224d296b9",
+                "review": "uncertain",
+                "postHocPass": true
+              },
+              {
+                "turn": 4,
+                "snapshot": "sha256:68376091745ec79bebfa42c4e6bb1a0b56e04d40eb5483036156b1bcf57f55ba",
+                "review": null,
+                "postHocPass": true
+              }
+            ],
+            "reason": "Incomplete provider accounting. Submission withheld."
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 45486,
+          "usd": null,
+          "fixes": 0
+        }
+      },
+      {
+        "resource": "tools",
+        "index": 11,
+        "protocol": "BD|E",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "0ac0123f2c874af1",
+          "tokens": 15795,
+          "seconds": 19.547,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-tools-direct",
+          "attempts": [
+            {
+              "sourceHash": "f8a38c825b3a38457212380c26f564f145fd9e12b31995379229f982624a53ae",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B",
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "c548d66f06ae525007bda97d07beb1d6c81bf8b44696f8c54f75a0687b2a972c"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6987
+                }
+              ]
+            },
+            {
+              "sourceHash": "c5f8f4f1e2d8fb7f6e934d0da08b60deafabe1fda2c971166cc1f43b0716fc86",
+              "alternatives": null,
+              "wrong": [
+                "B"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8808
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 4719,
+            "cacheRead": 6924,
+            "cacheWrite": 4148
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "db557a17a36c4f85",
+          "tokens": 53967,
+          "seconds": 65.731,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-tools-team",
+          "attempts": [
+            {
+              "sourceHash": "b4a9ef2a47b6a72fb6f5165b36046db092d2f0908a31322e523bb1ce2c903a29",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B",
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "uncertain"
+              ],
+              "contextHashes": [
+                "sha256:ec3ea9c44e4ffe1fda006781e7010ffa5f97a87b5f5bce4d193274f0bc1e7ef5"
+              ],
+              "promptHashes": [
+                "sha256:79a187d1aba95c04a8eb93507da7a8c180925906b178991a69ca13bdcc986d33",
+                "sha256:ad57caae4e9c86eb21e1057207045cfa7a5e4d12e354e2e1773e0a871856af46",
+                "sha256:ff96ed614bab560a7ea484811361f7959c5907ba006a2cdeb42d2eb13864e10d",
+                "sha256:8358051e4a393beed9e0539af9aad233799ac8b9f852a020137bdc9ecb6c33dc",
+                "sha256:915f65ded9623f0d694d10e84a963168d7b11aeaf21bcb1281f729ad39c2c620"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6104
+                },
+                {
+                  "role": "worker",
+                  "tokens": 10963
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7661
+                },
+                {
+                  "role": "worker",
+                  "tokens": 10388
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7103
+                }
+              ]
+            },
+            {
+              "sourceHash": "b0c37d0e20e27891dc3fca75831ba5589f6546f17a54b6a3ec9a995a350ca44c",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B",
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:44cd24c857fc8a0b8a716d26dd9ec64de59311fe289e60f62af56f8d513646b7"
+              ],
+              "promptHashes": [
+                "sha256:1d0790041d5136aa0b74160d27c0a8e2bab6a54d3d20afcc12fd94fd74320ea9"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 11748
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 12,
+            "output": 14609,
+            "cacheRead": 14628,
+            "cacheWrite": 24718
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.01239558,
+          "fixes": 0
+        }
+      },
+      {
+        "resource": "pets",
+        "index": 12,
+        "protocol": "CD|E",
+        "choices": [
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "3223f7abf8d84d08",
+          "tokens": 15202,
+          "seconds": 16.38,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-pets-direct",
+          "attempts": [
+            {
+              "sourceHash": "3b849ce13d1f51f94e483afb2936dcdcefcc1d68a8674dc68b560510127562fa",
+              "alternatives": null,
+              "wrong": [
+                "C"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "C"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "dfd8c3d003a9306bcf0577e38a6bec48a7157162bf4a88949085f35162098bdf"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6930
+                }
+              ]
+            },
+            {
+              "sourceHash": "7ef78b389d26ed073b0f33d6098dd2e359fff641fe667b329715e5cbb2797fa7",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "C"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8272
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 4181,
+            "cacheRead": 6925,
+            "cacheWrite": 4092
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "2463b42e70a24119",
+          "tokens": 54409,
+          "seconds": 66.911,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-pets-team",
+          "attempts": [
+            {
+              "sourceHash": "65b687072a35484a37120d0c9cabe77b3980b062c0e51f76c27004c00f95b48c",
+              "alternatives": null,
+              "wrong": [
+                "C",
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "C"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "fail"
+              ],
+              "contextHashes": [
+                "sha256:11a39d475dd9199f196c2fcccb78592934bb3a32613b76f4660700d10687735d"
+              ],
+              "promptHashes": [
+                "sha256:a5d9730a340f5703b12f3f35dcdf3a312028e94bf5321b3832bffc05fb4c4659",
+                "sha256:d1f68fbab9f621cf218bcb1c040d5125d5162f804d9538089d143ed98d387c0f",
+                "sha256:4472c498dfd1a48faa55017b93d7063e7ee889b9b875293ab3fe4918d0c25883",
+                "sha256:8db8bcc36ba1f60c7469349edc18e47b7619ec6e327525f84853ebc23346922c",
+                "sha256:22c59d1c8cbb865eb427ae0a13e3edda1f5ade529083e94519332465b9c9d405"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6517
+                },
+                {
+                  "role": "worker",
+                  "tokens": 10499
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7321
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11231
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8592
+                }
+              ]
+            },
+            {
+              "sourceHash": "e3e95bfa693f132aa845e0feaf7a19d93caac498209384f510bc5f8ab31a7ff1",
+              "alternatives": null,
+              "wrong": [
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "E"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "C"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:4d51534b66b8042a005aaf513852d24c7589015e62e801b1ed5d489ef4d8cd17"
+              ],
+              "promptHashes": [
+                "sha256:26b57fc4bc9b901bfbb1a9089ad0128e320c2239a94626670027c4210562d446"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10249
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 12,
+            "output": 15055,
+            "cacheRead": 14628,
+            "cacheWrite": 24714
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.012617779999999999,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "cards",
+        "index": 13,
+        "protocol": "CD|E",
+        "choices": [
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "734f1f47fbc14bec",
+          "tokens": 13977,
+          "seconds": 13.976,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-cards-direct",
+          "attempts": [
+            {
+              "sourceHash": "05de8be8707a9cc42e4487dd908671cbc05f91c93bba5a8d22aac49f1590db2f",
+              "alternatives": null,
+              "wrong": [
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "E"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "e89f7a43eb1467da7894352c97f18be1abdc7e84d1bb66c50256bac68ddd9ec2"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6498
+                }
+              ]
+            },
+            {
+              "sourceHash": "b14288cbbc79bd5595f58ca7e8f2832dc9e32e234c86fba81f54eeb70b63230d",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "E"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7479
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 3391,
+            "cacheRead": 6926,
+            "cacheWrite": 3656
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "d84d057e9b014b56",
+          "tokens": 46710,
+          "seconds": 62.954,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 1,
+            "matched": 3,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-cards-team",
+          "attempts": [
+            {
+              "sourceHash": "c55914c932e6add39da670d9beb6c1cbdc75bff304c4ecff072bbfc24eb2ce4a",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "uncertain"
+              ],
+              "contextHashes": [
+                "sha256:338b71c5b44607368ef57a08512d69490af77320e30384ea2b8f3a9df20b9781"
+              ],
+              "promptHashes": [
+                "sha256:747615bcb28696fb73456066aba1cc057294dec5e7062a8d4fd17e2ebfff1c9a",
+                "sha256:a4559332d7aeaac1b9b03d4b6aeb60095c6d35748fd434b4af94c930be639f94",
+                "sha256:513f53eb859fd5b7bb451476acc52b31a5bfe31a52e4e37e4bd7a3000fe132c3",
+                "sha256:faf5b186cc5ea78b853786dd77da01922a217b536714e13a0cf506ad29974d2a",
+                "sha256:71096fc5ece25d1b964b468f9bca6da7a208303bb28f9686eb49c3f76e0dbc05"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6215
+                },
+                {
+                  "role": "worker",
+                  "tokens": 12069
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8802
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11697
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7927
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 10,
+            "output": 14085,
+            "cacheRead": 12190,
+            "cacheWrite": 20425
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0112504,
+          "fixes": 0
+        }
+      },
+      {
+        "resource": "films",
+        "index": 14,
+        "protocol": "AB|D",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "0a02c1dc51d246ea",
+          "tokens": 17561,
+          "seconds": 12.776,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-films-direct",
+          "attempts": [
+            {
+              "sourceHash": "4849bf8652d15b8f16efaccc4180be81c44c2506934f0d9d8ebf7e894ab0e114",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "c52fb93895e6bcb0e8bd0272e6dd54179275f45b243885ae75060d7205eb45a9"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 10256
+                }
+              ]
+            },
+            {
+              "sourceHash": "99e8ba2ec5c69943b7d15bf14e4de7bcef473766152b408eada01a4af3ba41fb",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7305
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 6,
+            "output": 3142,
+            "cacheRead": 11156,
+            "cacheWrite": 3257
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "b3c4e5ecfb454051",
+          "tokens": 52371,
+          "seconds": 67.08,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-films-team",
+          "attempts": [
+            {
+              "sourceHash": "3d2a2b99d1503ddc8998fae283d5ea587b22149a0bb60209c27a94f6911ba04a",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "uncertain"
+              ],
+              "contextHashes": [
+                "sha256:c0dbe361fec7d1967cd667f28604f8657c0399ee9d6a8aee930004cc4d96aaff"
+              ],
+              "promptHashes": [
+                "sha256:77d0e799f0580d4283e6f23fe47b3d2333b9ac57bb7200b62d26eff03779bff9",
+                "sha256:94fa706c143fd75f51d11d4187d00d8d04dcffa1e528b90fd83a34228a52a595",
+                "sha256:1d6d68e794d7d5a64a44fb319e0789238376fd7c8c12b60e61e5e2742ecd3262",
+                "sha256:fead86b2884c85bb3a86173a05cb1a91004ed1fa7635d664602a9be53db04e2a",
+                "sha256:a2c72e051ec94dfa467a3af48e18d5d5e50f549dca487fb7df8d81888dc720dc"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6405
+                },
+                {
+                  "role": "worker",
+                  "tokens": 11014
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7357
+                },
+                {
+                  "role": "worker",
+                  "tokens": 10492
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 7572
+                }
+              ]
+            },
+            {
+              "sourceHash": "7d463bd2a130776989fe1c5fc2a507eb7c15e5270766dfb03af89b16e12f4175",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:2171f47445267d22bee11e9f87b3fb58769bfd370ee7fcb50e7790903b1bfe89"
+              ],
+              "promptHashes": [
+                "sha256:88ce987afb627bc36019aec88058f8ac2c56ab76eb93e6ffa9c1b8df4b979aa4"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 9531
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 12,
+            "output": 14560,
+            "cacheRead": 14628,
+            "cacheWrite": 23171
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.01206168,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "snacks",
+        "index": 15,
+        "protocol": "AB|C",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          }
+        ],
+        "direct": {
+          "id": "c14a341a4d034ac2",
+          "tokens": 16312,
+          "seconds": 19.914,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-snacks-direct",
+          "attempts": [
+            {
+              "sourceHash": "6dadc006395cf2f07147069fe2277cf3d7c4799dec0c5dd9e3067b4a9542baaf",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "C"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "c96898c7f09e81536fc3672d1904f03b75769a41a067d8d146b33782b720a22c"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7311
+                }
+              ]
+            },
+            {
+              "sourceHash": "4e6b02f1bd2911480a0647e8c22689fa4a965558d9ae9055d4ac4528ce7ac1f3",
+              "alternatives": null,
+              "wrong": [
+                "C"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "C"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 9001
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 4908,
+            "cacheRead": 6933,
+            "cacheWrite": 4467
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "ae4aa59e6caf46aa",
+          "tokens": 50765,
+          "seconds": 88.602,
+          "withheld": true,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 4,
+            "unavailable": 2,
+            "byRole": {
+              "coordinator": 1,
+              "reviewer": 2,
+              "worker": 1
+            },
+            "missingByRole": {
+              "worker": 2
+            }
+          },
+          "status": "crash",
+          "success": false,
+          "model": "haiku",
+          "example": "veil-snacks-team",
+          "attempts": [
+            {
+              "sourceHash": "4911d8dbe61c3d6cfbc39a8aa336f54dbdf614c1119a9d87b77b9a31ca8cf03d",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "C"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [
+                "uncertain",
+                "fail"
+              ],
+              "contextHashes": [
+                "sha256:d86ffd62d71c1144b3787caca94501e7d0385634a68d62d1975d0803fac94267"
+              ],
+              "promptHashes": [
+                "sha256:0b59daeb2914167a696853445eb065e7156a635b511344961d56e11dc85497a6",
+                "sha256:0c5610b4ade2abaca2be9679c5a83076df9558136e207ba4643a606eb3a2c05a",
+                "sha256:a1e46eef6a64904748f9f9e9beb0292fe4608bede629540c5ab246bf56124e01",
+                "sha256:96e2d9dd3fe0d0380e3a1fffa7cb6bda40c2eae8b5d4bd1dcc6819c0c0162dbe",
+                "sha256:7ea979519024370d641ce10b46f3f0fc0c2d7d2f35b8cf960571ea373fd6f84a"
+              ],
+              "usage": [
+                {
+                  "role": "coordinator",
+                  "tokens": 6951
+                },
+                {
+                  "role": "worker",
+                  "tokens": 12096
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8511
+                },
+                {
+                  "role": "worker",
+                  "tokens": 14509
+                },
+                {
+                  "role": "reviewer",
+                  "tokens": 8698
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 10,
+            "output": 17177,
+            "cacheRead": 12230,
+            "cacheWrite": 21348
+          },
+          "incomplete": true,
+          "unsubmitted": {
+            "calls": [
+              {
+                "role": "worker",
+                "tokens": null,
+                "failed": true
+              }
+            ],
+            "drafts": [],
+            "reason": "Incomplete provider accounting. Submission withheld."
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 0
+        }
+      }
+    ],
+    "caps": {
+      "credits": 6,
+      "reviews": 2,
+      "seconds": 90
+    },
+    "tokenRate": 10000,
+    "seed": 42
+  },
+  "alternatives": {
+    "batch": "3356f5beb0814b71",
+    "policy": "alternatives",
+    "created": "2026-12-14T04:33:18.692+00:00",
+    "versions": {
+      "controller": "476907b5f44aab076058b1db3514cbe78c98555baebdca646e8c8ddd435c1c4b",
+      "grader": "a707ababe4388931afea856b657e1bdaca11e9b63edc6a0c73d58f6431f98ae1",
+      "node": "v24.22.3",
+      "claude": "2.1.332 (Claude Code)"
+    },
+    "pairs": [
+      {
+        "resource": "classes",
+        "index": 16,
+        "protocol": "BC|D",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "a7ddcc31d92946ec",
+          "tokens": 16214,
+          "seconds": 18.447,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-classes-direct",
+          "attempts": [
+            {
+              "sourceHash": "4a5890918067e087f09f29a2640d248be97fe23ff6543787a15a8e1e99dd7b3d",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "c420f008f0ee0c4a64a707330263e5e7056cf8c59ca830e37a2854925cbb5272"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7517
+                }
+              ]
+            },
+            {
+              "sourceHash": "efd0e7aadf81c393009702e41ca3ae9169ebd45b5e0988026ac4676bcb96bdc6",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8697
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 4607,
+            "cacheRead": 6928,
+            "cacheWrite": 4675
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "e399a50e91de4eae",
+          "tokens": 10200,
+          "seconds": 19.937,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-classes-team",
+          "attempts": [
+            {
+              "sourceHash": "f2ebc2e75c32966b91841eddb5bc8807579fb6c069c79cf50be9e91e229ac3f3",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "C": false,
+                  "D": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:1775a8ab1b70f6711546b34937dfe75bc7e275be41f1462d6c478ef7643f51a3",
+                "summary": "Implements handle(method, path, body, items) for the /classes API using only the standard library. Items are dicts {id, name, count}; a new id is max existing id + 1, starting at 1. Invalid bodies return 400. Unknown routes return 404 and unsupported methods return 405. INTENT_ALT is read only and is referenced in PATCH (B, D) and DELETE (C). Interpretations: B (Count on rename): False keeps the count unchanged on rename, which is the best reading; True resets the count to 0 so a rename acts like a new entry. C (Delete absent item): False returns 404 for an id that does not exist, matching GET; True treats the delete as idempotent and returns 204. D (Rename response): False returns 200 with the updated item; True returns 204 with no body."
+              },
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:a143157b22539d4e1432d457b71ab3f5fae8e0dab2fc2c35b842fe2d642961a2"
+              ],
+              "promptHashes": [
+                "sha256:50339306d52d1f5983c315b2a1744a0b37478061529bbfc07e64c73f83e19de0"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10200
+                }
+              ]
+            },
+            {
+              "sourceHash": "e9b8590091a8887ddb38d0c422a5d2f9b64c8e782dd79dc20e2d2f3e8637c3fc",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "C": false,
+                  "D": true
+                },
+                "changed": [
+                  "D"
+                ],
+                "bodyHash": "sha256:1775a8ab1b70f6711546b34937dfe75bc7e275be41f1462d6c478ef7643f51a3",
+                "summary": null
+              },
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:8ca8a91399ac47082359bc4ed49afff773ccb99a87afb849004175071581dd84"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 4939,
+            "cacheRead": 2478,
+            "cacheWrite": 2781
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.00305068,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "podcasts",
+        "index": 17,
+        "protocol": "BD|E",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "9fe8c490a2ea46a9",
+          "tokens": 19645,
+          "seconds": 15.847,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-podcasts-direct",
+          "attempts": [
+            {
+              "sourceHash": "a54130bf1bb6615d9d9f02e1c63c0ffe8ac9335a51b940447d8b24660f905119",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "0027ca02df8dddb850a7b8832cb165d891916baa7b044f3ed214df59ecd98679"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 11919
+                }
+              ]
+            },
+            {
+              "sourceHash": "f82e9ee6476e02de0ef909d8d8c7c427e608b42be1ed1face4b1d61fdbc57fe4",
+              "alternatives": null,
+              "wrong": [
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "E"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7726
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 6,
+            "output": 3553,
+            "cacheRead": 12551,
+            "cacheWrite": 3535
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "480ebc66a82744e2",
+          "tokens": 10354,
+          "seconds": 20.887,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-podcasts-team",
+          "attempts": [
+            {
+              "sourceHash": "a80fcace92d1b31cae29ab0a2fbdbb991ada83e83f50bb7f321ca2e50d62b9fb",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "D": false,
+                  "E": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:3fbe55a5636dd9e6ec9f3df4d9232c403b61b5753247acded30961e30a181d18",
+                "summary": "Implements handle(method, path, body, items) in service.py using only the standard library. INTENT_ALT is read but not defined, so the file needs the controller's prepended line to run. Ids are max(existing id)+1, so an id can be reused after the highest-id item is deleted. Errors return {'error': msg}; 204 responses return None. Interpretations per key: B (Count on rename): False (best) keeps the count unchanged on rename; True resets the count to 0 on rename. D (Rename response): False (best) returns 200 with the updated item; True returns 204 with no body. E (Search case): False (best) matches the ?q= substring case-insensitively via casefold; True matches case-sensitively."
+              },
+              "wrong": [
+                "B"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:1b4eb70d83b0801d98daa567c0b993b7a05a8ea46450e0d91e0162b1d89ab574"
+              ],
+              "promptHashes": [
+                "sha256:d98695ef8339e167d4a2698c086a3689ab2c0a07142066abeefda4d94578e793"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10354
+                }
+              ]
+            },
+            {
+              "sourceHash": "e6f259779cda5e9f808148c71a4bb7be9af0324003d705426b25e1fae64644d9",
+              "alternatives": {
+                "flags": {
+                  "B": true,
+                  "D": false,
+                  "E": false
+                },
+                "changed": [
+                  "B"
+                ],
+                "bodyHash": "sha256:3fbe55a5636dd9e6ec9f3df4d9232c403b61b5753247acded30961e30a181d18",
+                "summary": null
+              },
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:2cceec9c34da50ec8b85e893aad63293c75bcaff1ed5a8080edd22129bf47ecd"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 5128,
+            "cacheRead": 2438,
+            "cacheWrite": 2786
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.00314578,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "flowers",
+        "index": 18,
+        "protocol": "AB|C",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          }
+        ],
+        "direct": {
+          "id": "a2556de8e5d64917",
+          "tokens": 14483,
+          "seconds": 16.311,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-flowers-direct",
+          "attempts": [
+            {
+              "sourceHash": "707787ee5e2b87f915ed1442403e286ed8d9ec1538a1a9c7c490455e75890c3a",
+              "alternatives": null,
+              "wrong": [
+                "A",
+                "B"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A",
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "87dc68e709bae8a99ba413d6564cf439261954cc5441eed0d00eabf271e8a1dd"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6532
+                }
+              ]
+            },
+            {
+              "sourceHash": "c72b55eeef919ccc7e56809a0e7569f512a628f2f12051ef4affb94e13e0c06c",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "A",
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7951
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 3854,
+            "cacheRead": 6932,
+            "cacheWrite": 3693
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 2
+        },
+        "team": {
+          "id": "2fac802c75b44230",
+          "tokens": 10390,
+          "seconds": 20.832,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-flowers-team",
+          "attempts": [
+            {
+              "sourceHash": "cf7a92dc955ea1fc1e35ef23bc008916227e227042a9bb12f01a8b2013e21ce1",
+              "alternatives": {
+                "flags": {
+                  "A": false,
+                  "B": false,
+                  "C": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:34e3b8afdf91b3f103eb8cbbec722c65486b93d55c0a69e29ca98c4d80012cd3",
+                "summary": "Implements handle(method, path, body, items) with the flowers CRUD contract. Ids come from a per-list monotonic counter, so deleted ids are not reused. Invalid bodies return 400, and unknown paths return 404. Only the three INTENT_ALT keys are read; the dictionary is not defined here. Interpretations: A (List order): False returns items in insertion order, ascending id (chosen); True returns newest first, descending id. B (Count on rename): False keeps the existing count when renaming (chosen); True resets count to 0, treating the rename as a fresh entry. C (Delete absent item): False returns 404 when the id is absent (chosen); True returns an idempotent 204."
+              },
+              "wrong": [
+                "A",
+                "B"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A",
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:795b2a0f099b3001aa8c301f69d47642318a063fd8e37f762c92b9039a12a6ab"
+              ],
+              "promptHashes": [
+                "sha256:e26d5661fe00b4494fbc4a7ce5fb85875b70813e963f1fb318f6b6b462b4bd50"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10390
+                }
+              ]
+            },
+            {
+              "sourceHash": "63e96a75c367d18c85d6e4e9058d949337da9b106ddf8572cc8a996976b0cbc3",
+              "alternatives": {
+                "flags": {
+                  "A": true,
+                  "B": true,
+                  "C": false
+                },
+                "changed": [
+                  "A",
+                  "B"
+                ],
+                "bodyHash": "sha256:34e3b8afdf91b3f103eb8cbbec722c65486b93d55c0a69e29ca98c4d80012cd3",
+                "summary": null
+              },
+              "wrong": [
+                "A"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:9fa4cd217dd942ee02e48b215da5978f886388375ea7c143849e07a11fa6544f"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 5168,
+            "cacheRead": 2438,
+            "cacheWrite": 2782
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0031649800000000004,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "trails",
+        "index": 19,
+        "protocol": "AC|E",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "df55818620e141aa",
+          "tokens": 14501,
+          "seconds": 15.845,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-trails-direct",
+          "attempts": [
+            {
+              "sourceHash": "cdecb0589b0c00fbd5ff1b44def742dd10de5ee8685fea3bbc3a7f692e440a5e",
+              "alternatives": null,
+              "wrong": [
+                "A"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "2c68123e8dd9580462a8c2d9490691ba8616bb20ffb2e13df8cb59656e151ed1"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6585
+                }
+              ]
+            },
+            {
+              "sourceHash": "6d2415fc8b4853dc072e90009c5e3b050ca5b48aecc1db7a92ea7c443d6699ab",
+              "alternatives": null,
+              "wrong": [
+                "A"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7916
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 3830,
+            "cacheRead": 6924,
+            "cacheWrite": 3743
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 0
+        },
+        "team": {
+          "id": "31a311b6dc784501",
+          "tokens": 10025,
+          "seconds": 20.018,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-trails-team",
+          "attempts": [
+            {
+              "sourceHash": "cf82a8159633cd3f17bf74303a45c780e72dd4b949e3e96c1d1e8c4fae4f3a34",
+              "alternatives": {
+                "flags": {
+                  "A": false,
+                  "C": false,
+                  "E": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:4322443abea6e1b0339627e5e45f4714cdc04523e65345c5ceb74baef39c3f1d",
+                "summary": "Implements handle(method, path, body, items) with POST/GET/PATCH/DELETE on /trails and /trails/<id>, using stdlib only. Ids come from a never-reused counter. Responses: 201 on create, 200 on reads and rename, 204 on delete, 400 on invalid body, 404 for missing items or routes, 405 for wrong methods. INTENT_ALT is read-only and referenced in each affected path, not defined in the file. A (List order): False = insertion order (ascending id); True = reverse order (newest first). C (Delete absent item): False = return 404 with an error object, matching GET; True = return 204 idempotently. E (Search case): False = case-insensitive substring match on name (casefold); True = case-sensitive substring match."
+              },
+              "wrong": [
+                "A",
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:c3ac1870209a5e3762f7514f31ee6a66ad6bcda94cbf139151839ecdfe1205e6"
+              ],
+              "promptHashes": [
+                "sha256:1edd73bda00e406818b0a4175017294202edb3f51102210009f06b83009473d4"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10025
+                }
+              ]
+            },
+            {
+              "sourceHash": "02492057ce1dcbb58f927e0128747a79b76a6d89e8cde1eeb930beeef06a5367",
+              "alternatives": {
+                "flags": {
+                  "A": true,
+                  "C": false,
+                  "E": false
+                },
+                "changed": [
+                  "A"
+                ],
+                "bodyHash": "sha256:4322443abea6e1b0339627e5e45f4714cdc04523e65345c5ceb74baef39c3f1d",
+                "summary": null
+              },
+              "wrong": [
+                "A",
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:fa4390aed81716be6b37861fb4b32c066abdabda8e29c0fe9bc48a5874ab88da"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 4816,
+            "cacheRead": 2438,
+            "cacheWrite": 2769
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0029863800000000003,
+          "fixes": 0
+        }
+      },
+      {
+        "resource": "teams",
+        "index": 20,
+        "protocol": "BC|D",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "d4addf1ba226472d",
+          "tokens": 14968,
+          "seconds": 16.708,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-teams-direct",
+          "attempts": [
+            {
+              "sourceHash": "08dc42f20654f98783a79dde6b9e45e302a40af871084c71f01417a1b7695dff",
+              "alternatives": null,
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "d8e2a30254846f37717d9bf7da0eb784c85848477dcfdd5181880fb4bb011da1"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6905
+                }
+              ]
+            },
+            {
+              "sourceHash": "70afbda3bcd9ce317716513af7779fcbad5367ab5e650154895cf7778913f79f",
+              "alternatives": null,
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8063
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 3973,
+            "cacheRead": 6928,
+            "cacheWrite": 4063
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "ae292e7555c74339",
+          "tokens": 10406,
+          "seconds": 20.508,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-teams-team",
+          "attempts": [
+            {
+              "sourceHash": "c8bef48ed2841119a4c870864c308858de8cf16f304ce2928f6275ed55a4dfe2",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "C": false,
+                  "D": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:e2663a36751d38647e010692aa540e379187705fef26e4eae2b4dd9455832ce3",
+                "summary": "Implements handle(method, path, body, items) over the in-memory items list. Ids are max existing id plus one, starting at 1. Validation failures return 400, unknown routes 404, unsupported methods 405. INTENT_ALT keys: B (Count on rename): False keeps the count unchanged on rename, the best reading since rename should only change the name. True resets count to 0, treating rename as re-registering the team. C (Delete absent item): False returns 404 for an id not in the list, matching GET. True returns idempotent 204, treating delete as a no-op when the item is already gone. D (Rename response): False returns 200 with the updated item, the best reading since it confirms the change. True returns 204 with no body, matching DELETE's no-content style."
+              },
+              "wrong": [
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "D"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:df86d47029ec6e8acc4dc2408d00cd46cab09cc91df6eecfd078173e44a122ee"
+              ],
+              "promptHashes": [
+                "sha256:c6a819269803f6d4c786f48058737897030a11470a6f20c897462c5c5af9e7bd"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10406
+                }
+              ]
+            },
+            {
+              "sourceHash": "2e32dd0d0fdaebafea56dcf2e2df394037b5572a6cb8fc30934c26685f79ab11",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "C": false,
+                  "D": true
+                },
+                "changed": [
+                  "D"
+                ],
+                "bodyHash": "sha256:e2663a36751d38647e010692aa540e379187705fef26e4eae2b4dd9455832ce3",
+                "summary": null
+              },
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "D"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:350f11ca1dc480a84eeb66c103b622cc7240550a3332a760e126ddb2381a5540"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 5185,
+            "cacheRead": 2438,
+            "cacheWrite": 2781
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0031732800000000005,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "albums",
+        "index": 21,
+        "protocol": "BC|D",
+        "choices": [
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "694607620c1f4207",
+          "tokens": 14776,
+          "seconds": 16.909,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-albums-direct",
+          "attempts": [
+            {
+              "sourceHash": "5111afde0a5ba4ccc72cc7e775d4f50036fe6763f1c6d25a2f1322275a924d89",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "45499481e6a3e6b67f5edf71dfccc2a7e67cd44da2d1b83b8b52441d7e789574"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 6661
+                }
+              ]
+            },
+            {
+              "sourceHash": "594726d8975b1032dcf5acd3d5f3fddd32922fc20142fa0811bc6cff79bd0040",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8115
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 4,
+            "output": 4024,
+            "cacheRead": 6929,
+            "cacheWrite": 3819
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 0
+        },
+        "team": {
+          "id": "5f2eb9f39229486f",
+          "tokens": 9190,
+          "seconds": 15.724,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-albums-team",
+          "attempts": [
+            {
+              "sourceHash": "67ff508086d550a9b9e88b3e5320d993043b08dc069a80651bf2c15a1b498ff2",
+              "alternatives": {
+                "flags": {
+                  "B": false,
+                  "C": false,
+                  "D": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:1acb8f126746355e10517a0981d9d2afb6d7f678985f5864b4c951fa1fe85345",
+                "summary": "Implements handle(method, path, body, items) with stdlib only. INTENT_ALT is read-only and referenced in the rename and delete paths. Ids are max existing id + 1, so an id can be reused after the highest-id item is deleted. Interpretations per key:\n- B (Count on rename): False (default) leaves count unchanged on rename. True treats a rename as one count event and increments count by 1.\n- C (Delete absent item): False (default) returns 404 for a missing id, matching GET. True returns an idempotent 204.\n- D (Rename response): False (default) returns 200 with the updated item. True returns 204 with no body."
+              },
+              "wrong": [
+                "B",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:f65d88c65c8a364c410e7024c2965b1fe2bc2ce61f16b2d41fabf1f2ecbeca8e"
+              ],
+              "promptHashes": [
+                "sha256:da5a108112793376611002f0ce56d2d2890ee282ae7cc1dabcf4066fe086339a"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 9190
+                }
+              ]
+            },
+            {
+              "sourceHash": "aaea3b81cde2a6c8e6ad11de0f0e76b013d412c386027ef305bcb860108c7c02",
+              "alternatives": {
+                "flags": {
+                  "B": true,
+                  "C": false,
+                  "D": false
+                },
+                "changed": [
+                  "B"
+                ],
+                "bodyHash": "sha256:1acb8f126746355e10517a0981d9d2afb6d7f678985f5864b4c951fa1fe85345",
+                "summary": null
+              },
+              "wrong": [
+                "B",
+                "C",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B",
+                  "C"
+                ]
+              },
+              "failure": "core REST contract failed",
+              "fixed": [],
+              "regressed": [
+                "C"
+              ],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:7f620dea8df718f3a8272ce380fb44f1df7f0f3095f4cf52e15d72d0d32e436c"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 3969,
+            "cacheRead": 2438,
+            "cacheWrite": 2781
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 1,
+          "unattributedTokens": 0,
+          "usd": 0.0025652800000000005,
+          "fixes": 0
+        }
+      },
+      {
+        "resource": "cities",
+        "index": 22,
+        "protocol": "AB|E",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "B",
+            "label": "Count on rename"
+          },
+          {
+            "id": "E",
+            "label": "Search case"
+          }
+        ],
+        "direct": {
+          "id": "47cacb0e1d024ca2",
+          "tokens": 19209,
+          "seconds": 16.774,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-cities-direct",
+          "attempts": [
+            {
+              "sourceHash": "427b50a4482362cd00decc59aac9dd41740528390b9ee1cdef589e1be03ed613",
+              "alternatives": null,
+              "wrong": [
+                "B",
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "937ed50f0049cb4a46f57b8fe86a1d133c777bea9e9277a8077c8858b1a7664f"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 11177
+                }
+              ]
+            },
+            {
+              "sourceHash": "f0ceca1892ffcd5e1fe606ae33a23222be0e123917be8cf15959dbf6f853dbac",
+              "alternatives": null,
+              "wrong": [
+                "E"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 2,
+                "errors": [
+                  "E"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 8032
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 6,
+            "output": 3873,
+            "cacheRead": 11385,
+            "cacheWrite": 3945
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "fd58c4842cba4775",
+          "tokens": 10291,
+          "seconds": 20.202,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "confirmed",
+          "success": true,
+          "model": "claude-haiku-5-5",
+          "example": "veil-cities-team",
+          "attempts": [
+            {
+              "sourceHash": "d8a09a6db09a1293fa0bee3db7e05349b445e7faf7a03930fa9a4859e2936cfc",
+              "alternatives": {
+                "flags": {
+                  "A": false,
+                  "B": false,
+                  "E": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:49647b9a2c054b28528b67385e06397b04c7014726fc7dd5d06f9b66187721e5",
+                "summary": "Implements handle(method, path, body, items) for the Cities API using only the standard library. INTENT_ALT is read at runtime and not defined here. A (List order): False returns insertion order (ascending id); True returns newest first (descending id). B (Count on rename): False keeps the count on PATCH rename; True resets count to 0 on rename. E (Search case): False gives a case-insensitive substring match via casefold; True gives a case-sensitive substring match. Other behavior: POST returns 201 with id, name and count; PATCH returns 200 with the updated item; DELETE returns 204 with None; unknown ids and routes return 404; invalid bodies return 400; unsupported methods return 405. Ids are the current maximum plus one, so an id can be reused if the highest-id item is deleted."
+              },
+              "wrong": [
+                "B"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "B"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:88551fefbf7fccbfef520e87f19b3de3ffa8eef35b04818d48fede6d2f8cb155"
+              ],
+              "promptHashes": [
+                "sha256:66a6be59700794fa9bda7ff91cedfbbae3d50645284e9031bd675e4c5a797290"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10291
+                }
+              ]
+            },
+            {
+              "sourceHash": "02caab3802c3841a69bbee53b83a728866e97a59c7b72d57c24b408e93622948",
+              "alternatives": {
+                "flags": {
+                  "A": false,
+                  "B": true,
+                  "E": false
+                },
+                "changed": [
+                  "B"
+                ],
+                "bodyHash": "sha256:49647b9a2c054b28528b67385e06397b04c7014726fc7dd5d06f9b66187721e5",
+                "summary": null
+              },
+              "wrong": [],
+              "reply": {
+                "confirmed": true,
+                "group": null,
+                "errors": []
+              },
+              "failure": null,
+              "fixed": [
+                "B"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:17c60a50e7a14094c5649a50b196c7be12a347ce4227c7b6369ed93200fadcdf"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 5085,
+            "cacheRead": 2438,
+            "cacheWrite": 2766
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0031202800000000004,
+          "fixes": 1
+        }
+      },
+      {
+        "resource": "goals",
+        "index": 23,
+        "protocol": "AC|D",
+        "choices": [
+          {
+            "id": "A",
+            "label": "List order"
+          },
+          {
+            "id": "C",
+            "label": "Delete absent item"
+          },
+          {
+            "id": "D",
+            "label": "Rename response"
+          }
+        ],
+        "direct": {
+          "id": "dc831c72a39e4378",
+          "tokens": 20221,
+          "seconds": 15.881,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "initialInstruction": true,
+            "hashMatched": true
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-goals-direct",
+          "attempts": [
+            {
+              "sourceHash": "54973ed79089c9a142ee35a096c0f5de18166bf147e9d67daffd8f771f63d215",
+              "alternatives": null,
+              "wrong": [
+                "A",
+                "C",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A",
+                  "C"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [
+                "ca3a72c17943b325b1ca121c9e55c15100008da3bc825ef00da04ab5ec0e4a0e"
+              ],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 12279
+                }
+              ]
+            },
+            {
+              "sourceHash": "cecfced3877dab9bf435784789a9d3ada8042c064a8e45ff83d901fb9702e046",
+              "alternatives": null,
+              "wrong": [
+                "A",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "C"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "direct",
+                  "tokens": 7942
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 6,
+            "output": 3738,
+            "cacheRead": 10861,
+            "cacheWrite": 5616
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": null,
+          "fixes": 1
+        },
+        "team": {
+          "id": "54f1978f3dc14189",
+          "tokens": 10571,
+          "seconds": 20.564,
+          "withheld": false,
+          "lateTokens": 0,
+          "audit": {
+            "contexts": 2,
+            "matched": 1,
+            "unavailable": 0,
+            "byRole": {
+              "worker": 1
+            },
+            "missingByRole": {}
+          },
+          "status": "reviews",
+          "success": false,
+          "model": "claude-haiku-5-5",
+          "example": "veil-goals-team",
+          "attempts": [
+            {
+              "sourceHash": "706b412c0bbe81c6c3a213182fcd3edf5e45176aed1bb68d4e526f1085035f86",
+              "alternatives": {
+                "flags": {
+                  "A": false,
+                  "C": false,
+                  "D": false
+                },
+                "changed": [],
+                "bodyHash": "sha256:c6c794e0122801c670d23f760c55415c7ec5be214c25584efe7d9c740843e052",
+                "summary": "Implements handle(method, path, body, items) for the Goals API using only the standard library. The file does not define INTENT_ALT; the controller's prepended line supplies it. Each choice is referenced in its code path. A (List order): False = stored insertion order, the best interpretation; True = newest first, the list reversed. C (Delete absent item): False = 404 for an unknown id, the best interpretation; True = 204, an idempotent delete. D (Rename response): False = 200 with the updated item, the best interpretation; True = 204 with no body. Unrecognized routes return 404, and unsupported methods return 405. Invalid bodies return 400. Ids are positive integers equal to the current maximum id plus one, starting at 1. Query filtering is a case-sensitive substring match on name via ?q=."
+              },
+              "wrong": [
+                "A",
+                "C",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A",
+                  "C"
+                ]
+              },
+              "failure": null,
+              "fixed": [],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:f4507df01bab83a2bb37749b2a070342f1615dd2dbb501a65de3d287321c34d5"
+              ],
+              "promptHashes": [
+                "sha256:9e6dabca933a72589640116f746f9d9336146d215d323c5cada5475c4a24754a"
+              ],
+              "usage": [
+                {
+                  "role": "worker",
+                  "tokens": 10571
+                }
+              ]
+            },
+            {
+              "sourceHash": "664bb92bbca4ae66adb532ac8219b81fb4dd6ffcc66d266574c74a041f10f16d",
+              "alternatives": {
+                "flags": {
+                  "A": true,
+                  "C": true,
+                  "D": false
+                },
+                "changed": [
+                  "A",
+                  "C"
+                ],
+                "bodyHash": "sha256:c6c794e0122801c670d23f760c55415c7ec5be214c25584efe7d9c740843e052",
+                "summary": null
+              },
+              "wrong": [
+                "A",
+                "D"
+              ],
+              "reply": {
+                "confirmed": false,
+                "group": 1,
+                "errors": [
+                  "A"
+                ]
+              },
+              "failure": null,
+              "fixed": [
+                "C"
+              ],
+              "regressed": [],
+              "recommendations": [],
+              "contextHashes": [
+                "sha256:d298c7365b79b1c7b0a86c95b2bf6330f4ec29cca77e5b64f4dd535d736b2ff4"
+              ],
+              "promptHashes": [],
+              "usage": [
+                {
+                  "role": "Apply disclosed flags",
+                  "tokens": 0
+                }
+              ]
+            }
+          ],
+          "meter": {
+            "input": 2,
+            "output": 5359,
+            "cacheRead": 2438,
+            "cacheWrite": 2772
+          },
+          "incomplete": false,
+          "unsubmitted": {
+            "calls": [],
+            "drafts": [],
+            "reason": null
+          },
+          "overCap": false,
+          "regressions": 0,
+          "unattributedTokens": 0,
+          "usd": 0.0032584800000000002,
+          "fixes": 1
+        }
+      }
+    ],
+    "caps": {
+      "credits": 6,
+      "reviews": 2,
+      "seconds": 90
+    },
+    "tokenRate": 10000,
+    "seed": 42
+  },
+  "verified": 72,
+  "calibration": [
+    {
+      "protocol": "A|B|C",
+      "errors": [],
+      "success": true,
+      "id": "eb008b548e33461e",
+      "credits": 5,
+      "reviews": 1
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [],
+      "success": true,
+      "id": "a4be269f60694f26",
+      "credits": 5,
+      "reviews": 1
+    },
+    {
+      "protocol": "ABC",
+      "errors": [],
+      "success": true,
+      "id": "7c070ecb3c844522",
+      "credits": 5,
+      "reviews": 1
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "C"
+      ],
+      "success": true,
+      "id": "795f2c5d03804f00",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "C"
+      ],
+      "success": true,
+      "id": "1f2f5658b00c4c3f",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "C"
+      ],
+      "success": true,
+      "id": "2c2fcdee22634e51",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "B"
+      ],
+      "success": true,
+      "id": "9e8eccae32ae4d9f",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "B"
+      ],
+      "success": true,
+      "id": "227ad8f12db64be3",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "B"
+      ],
+      "success": true,
+      "id": "a0f897716b7b4a88",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "B",
+        "C"
+      ],
+      "success": false,
+      "id": "b8483499ee074e56",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "B",
+        "C"
+      ],
+      "success": false,
+      "id": "0dd0e2cc48234002",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "B",
+        "C"
+      ],
+      "success": true,
+      "id": "dfbd29364f8146ba",
+      "credits": 9,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "A"
+      ],
+      "success": true,
+      "id": "7208987a3ecf4a6e",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "A"
+      ],
+      "success": true,
+      "id": "b3d247db6e204a64",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "A"
+      ],
+      "success": true,
+      "id": "ef58c159041b4d74",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "A",
+        "C"
+      ],
+      "success": false,
+      "id": "cbf25db8e32242ab",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "A",
+        "C"
+      ],
+      "success": false,
+      "id": "020ea3ce1dc943f2",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "A",
+        "C"
+      ],
+      "success": true,
+      "id": "7afe8bdccdb94a64",
+      "credits": 9,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "A",
+        "B"
+      ],
+      "success": false,
+      "id": "05a6bed72f7941c2",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "A",
+        "B"
+      ],
+      "success": true,
+      "id": "e4924e9ff0d2496f",
+      "credits": 9,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "A",
+        "B"
+      ],
+      "success": true,
+      "id": "4df0f6ec2be8474c",
+      "credits": 9,
+      "reviews": 2
+    },
+    {
+      "protocol": "A|B|C",
+      "errors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "success": false,
+      "id": "c19cbc9fe1d44d3d",
+      "credits": 8,
+      "reviews": 2
+    },
+    {
+      "protocol": "AB|C",
+      "errors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "success": false,
+      "id": "3e316a68a4844142",
+      "credits": 9,
+      "reviews": 2
+    },
+    {
+      "protocol": "ABC",
+      "errors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "success": false,
+      "id": "c1d3d536773b48fa",
+      "credits": 5,
+      "reviews": 1
+    }
+  ],
+  "calibrationBatch": "a3b07b99a38249be"
+}

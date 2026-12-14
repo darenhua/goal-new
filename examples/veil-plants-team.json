@@ -1,0 +1,216 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · plants · team",
+  "description": "Post-run reconstruction from submitted files, metered roles and permitted HTTP replies. Correction nodes describe how feedback can guide a follow-up. No automatic product acceptance.",
+  "marks": [
+    {
+      "version": 7,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-1"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for plants. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /plants accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /plants returns a JSON array, optionally filtered by ?q=substring on name.\nGET /plants/<id> returns one item or 404. Successful reads use status 200.\nPATCH /plants/<id> accepts {name: str} and renames. DELETE /plants/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Plants API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Each ambiguous preference is an investigation. Its outcome may inform a later implementation."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "A-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "A",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "A-idea"
+        },
+        "objective": "Which interpretation of List order will the user prefer?",
+        "op": "decompose",
+        "output": "A-out",
+        "parent": "app",
+        "reason": "Separate List order from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "List order",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "D-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "D",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "D-idea"
+        },
+        "objective": "Which interpretation of Rename response will the user prefer?",
+        "op": "decompose",
+        "output": "D-out",
+        "parent": "app",
+        "reason": "Separate Rename response from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Rename response",
+        "use": "evidence"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "E-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "E",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "E-idea"
+        },
+        "objective": "Which interpretation of Search case will the user prefer?",
+        "op": "decompose",
+        "output": "E-out",
+        "parent": "app",
+        "reason": "Separate Search case from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Search case",
+        "use": "evidence"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:94eb9f5069d8e61dd645bbfe1752d8c9667fdab5b987ad69bf916403a16f781f",
+            "text": "{\"files\":{\"service.py\":\"# Plants API handler: pure stdlib logic over a caller-owned list of items.\\nfrom urllib.parse import parse_qs, urlsplit\\n\\n# Maps id(items) -> (items, highest id issued for that list). Holding the list\\n# keeps its id() from being reused while the entry exists, so ids never repeat.\\n_ISSUED = {}\\n\\n\\ndef _valid_name(value):\\n    return isinstance(value, str) and value != ''\\n\\n\\ndef _valid_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _parse_id(segment):\\n    if not segment or not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item['id'] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _view(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _next_id(items):\\n    entry = _ISSUED.get(id(items))\\n    last = entry[1] if entry is not None and entry[0] is items else 0\\n    last = max([last] + [item['id'] for item in items])\\n    new_id = last + 1\\n    _ISSUED[id(items)] = (items, new_id)\\n    return new_id\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not _valid_name(name) or not _valid_count(count):\\n        return 400, None\\n    item = {'id': _next_id(items), 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, _view(item)\\n\\n\\ndef _list(query, items):\\n    needle = parse_qs(query, keep_blank_values=True).get('q')\\n    if needle is None:\\n        selected = list(items)\\n    else:\\n        term = needle[0].casefold()\\n        selected = [item for item in items if term in item['name'].casefold()]\\n    return 200, [_view(item) for item in selected]\\n\\n\\ndef handle(method, path, body, items):\\n    method = method.upper()\\n    parts = urlsplit(path)\\n    segments = [seg for seg in parts.path.split('/') if seg]\\n    if not segments or segments[0] != 'plants' or len(segments) > 2:\\n        return 404, None\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(parts.query, items)\\n        return 404, None\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return 404, None\\n    if method == 'GET':\\n        item = _find(items, item_id)\\n        return (200, _view(item)) if item is not None else (404, None)\\n    if method == 'PATCH':\\n        if not isinstance(body, dict) or not _valid_name(body.get('name')):\\n            return 400, None\\n        item = _find(items, item_id)\\n        if item is None:\\n            return 404, None\\n        item['name'] = body['name']\\n        return 200, _view(item)\\n    if method == 'DELETE':\\n        for index, item in enumerate(items):\\n            if item['id'] == item_id:\\n                del items[index]\\n                return 204, None\\n        return 404, None\\n    return 404, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2478,\n        \"cacheWrite\": 2067,\n        \"output\": 1668\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2876,\n        \"output\": 4911\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3488,\n        \"output\": 1820\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4613,\n        \"output\": 2650\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3695,\n        \"output\": 1881\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 41909
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    }
+  ]
+}

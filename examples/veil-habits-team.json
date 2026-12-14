@@ -1,0 +1,481 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · habits · team",
+  "description": "Post-run reconstruction from submitted files, metered roles and permitted HTTP replies. Correction nodes describe how feedback can guide a follow-up. No automatic product acceptance.",
+  "marks": [
+    {
+      "version": 9,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at D. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 17,
+      "title": "Correction at D",
+      "note": "The next submission can use this observation. Inspect both files to check what changed.",
+      "problem": "D",
+      "bet": "submit-1-D-probe"
+    },
+    {
+      "version": 19,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for habits. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /habits accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /habits returns a JSON array, optionally filtered by ?q=substring on name.\nGET /habits/<id> returns one item or 404. Successful reads use status 200.\nPATCH /habits/<id> accepts {name: str} and renames. DELETE /habits/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Habits API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Each ambiguous preference is an investigation. Its outcome may inform a later implementation."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "B-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "B",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "B-idea"
+        },
+        "objective": "Which interpretation of Count on rename will the user prefer?",
+        "op": "decompose",
+        "output": "B-out",
+        "parent": "app",
+        "reason": "Separate Count on rename from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Count on rename",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "C-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "C",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "C-idea"
+        },
+        "objective": "Which interpretation of Delete absent item will the user prefer?",
+        "op": "decompose",
+        "output": "C-out",
+        "parent": "app",
+        "reason": "Separate Delete absent item from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Delete absent item",
+        "use": "evidence"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "D-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "D",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "D-idea"
+        },
+        "objective": "Which interpretation of Rename response will the user prefer?",
+        "op": "decompose",
+        "output": "D-out",
+        "parent": "app",
+        "reason": "Separate Rename response from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Rename response",
+        "use": "evidence"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under BC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:1ea9a817be9c7395744e8d83b689be251cf5e854faeffc5cc3ae42a926afa476",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\n_COUNTERS = {}\\n\\n\\ndef _public(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _find(items, ident):\\n    for item in items:\\n        if item['id'] == ident:\\n            return item\\n    return None\\n\\n\\ndef _parse_id(segment):\\n    if not segment or not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _is_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _next_id(items):\\n    floor = max((item['id'] for item in items), default=0) + 1\\n    entry = _COUNTERS.get(id(items))\\n    if entry is not None and entry[0] is items:\\n        next_id = max(entry[1], floor)\\n    else:\\n        next_id = floor\\n    _COUNTERS[id(items)] = (items, next_id + 1)\\n    return next_id\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not isinstance(name, str) or not _is_count(count):\\n        return 400, None\\n    item = {'id': _next_id(items), 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, _public(item)\\n\\n\\ndef _list(query, items):\\n    q = urllib.parse.parse_qs(query, keep_blank_values=True).get('q', [None])[0]\\n    result = []\\n    for item in items:\\n        if q is None or q in item['name']:\\n            result.append(_public(item))\\n    return 200, result\\n\\n\\ndef _get(ident, items):\\n    item = _find(items, ident)\\n    if item is None:\\n        return 404, None\\n    return 200, _public(item)\\n\\n\\ndef _rename(ident, body, items):\\n    item = _find(items, ident)\\n    if item is None:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    item['name'] = body['name']\\n    return 200, _public(item)\\n\\n\\ndef _delete(ident, items):\\n    for index, item in enumerate(items):\\n        if item['id'] == ident:\\n            del items[index]\\n            return 204, None\\n    return 404, None\\n\\n\\ndef handle(method, path, body, items):\\n    split = urllib.parse.urlsplit(path)\\n    segments = [segment for segment in split.path.split('/') if segment]\\n    if not segments or segments[0] != 'habits' or len(segments) > 2:\\n        return 404, None\\n\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(split.query, items)\\n        return 404, None\\n\\n    ident = _parse_id(segments[1])\\n    if ident is None:\\n        return 404, None\\n    if method == 'GET':\\n        return _get(ident, items)\\n    if method == 'PATCH':\\n        return _rename(ident, body, items)\\n    if method == 'DELETE':\\n        return _delete(ident, items)\\n    return 404, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"D\"\n    ],\n    \"group\": 2\n  },\n  \"roles\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2564,\n        \"output\": 1731\n      },\n      \"usd\": 0.00140288\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3537,\n        \"output\": 3839\n      },\n      \"usd\": 0.00265148\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3697,\n        \"output\": 1903\n      },\n      \"usd\": 0.0017154800000000001\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 5722,\n        \"output\": 2910\n      },\n      \"usd\": 0.0026239799999999997\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3829,\n        \"output\": 1528\n      },\n      \"usd\": 0.0015543800000000002\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at D. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 43460
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at D. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "id": "submit-1-D",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "D",
+          "rev": 1
+        },
+        "text": "Reviewer reported a mismatch for Rename response on submit-1."
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "submit-1-D",
+        "id": "submit-1-D-diagnosis",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The submitted behavior failed its visible check. The cause is unresolved.",
+        "source": {
+          "id": "D-criterion",
+          "rev": 1
+        },
+        "subject": {
+          "id": "submit-1-D",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-D-diagnosis",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "D-criterion",
+              "rev": 1
+            },
+            "expectation": "The reviewer identified this behavior.",
+            "id": "submit-1-D-probe-q0",
+            "integration": false,
+            "method": "Inspect the permitted group response."
+          }
+        ],
+        "feedback": [
+          "submit-1-D"
+        ],
+        "hypothesis": "The reviewer identified this behavior.",
+        "id": "submit-1-D-probe",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "D",
+        "procedure": "Inspect the permitted group response.",
+        "purpose": "investigation"
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "bet": "submit-1-D-probe",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-D-probe-obs",
+        "observation": "Review 1 disclosed a mismatch at D. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "reuseReason": "The parent received this precise reviewer reply.",
+        "usedReturns": []
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "bet": "submit-1-D-probe",
+        "candidate": null,
+        "check": "submit-1-D-probe-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-D-probe-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "The reviewer named D in this response.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-14"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1-D-probe",
+        "disposition": "complete-investigation",
+        "id": "submit-1-D-probe-s",
+        "op": "settleBet",
+        "reason": "The named mismatch is an observation, even though the candidate failed."
+      },
+      "commandId": "doc-15"
+    },
+    {
+      "command": {
+        "bet": "submit-1-D-probe",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-D-probe-return",
+        "op": "returnResult",
+        "outcome": "finding",
+        "use": "evidence"
+      },
+      "commandId": "doc-16"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "submit-1-D-diagnosis",
+            "rev": 1
+          },
+          {
+            "id": "submit-1-D-probe-return",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "D",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "objective": "The submitted Rename response behavior failed on submit-1. Check both the implementation and the interpretation. Preserve unrelated behavior.",
+        "op": "revise",
+        "problem": "D",
+        "reason": "Refine the next experiment after disclosure"
+      },
+      "commandId": "doc-17"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [
+          {
+            "id": "submit-1-D-probe-return",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under BC|D. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [
+          "submit-1-D"
+        ],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BC|D. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-18"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:ec76fe4b4dac748dc448dc514a35107fd2bd0a5a5312195484687d58cc5ffe80",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\n_COUNTERS = {}\\n\\n\\ndef _public(item):\\n    return {'id': item['id'], 'name': item['name'], 'count': item['count']}\\n\\n\\ndef _find(items, ident):\\n    for item in items:\\n        if item['id'] == ident:\\n            return item\\n    return None\\n\\n\\ndef _parse_id(segment):\\n    if not segment or not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _is_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool)\\n\\n\\ndef _next_id(items):\\n    floor = max((item['id'] for item in items), default=0) + 1\\n    entry = _COUNTERS.get(id(items))\\n    if entry is not None and entry[0] is items:\\n        next_id = max(entry[1], floor)\\n    else:\\n        next_id = floor\\n    _COUNTERS[id(items)] = (items, next_id + 1)\\n    return next_id\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not isinstance(name, str) or not _is_count(count):\\n        return 400, None\\n    item = {'id': _next_id(items), 'name': name, 'count': count}\\n    items.append(item)\\n    return 201, _public(item)\\n\\n\\ndef _list(query, items):\\n    q = urllib.parse.parse_qs(query, keep_blank_values=True).get('q', [None])[0]\\n    result = []\\n    for item in items:\\n        if q is None or q in item['name']:\\n            result.append(_public(item))\\n    return 200, result\\n\\n\\ndef _get(ident, items):\\n    item = _find(items, ident)\\n    if item is None:\\n        return 404, None\\n    return 200, _public(item)\\n\\n\\ndef _rename(ident, body, items):\\n    item = _find(items, ident)\\n    if item is None:\\n        return 404, None\\n    if not isinstance(body, dict) or not isinstance(body.get('name'), str):\\n        return 400, None\\n    item['name'] = body['name']\\n    return 204, None\\n\\n\\ndef _delete(ident, items):\\n    for index, item in enumerate(items):\\n        if item['id'] == ident:\\n            del items[index]\\n            return 204, None\\n    return 404, None\\n\\n\\ndef handle(method, path, body, items):\\n    split = urllib.parse.urlsplit(path)\\n    segments = [segment for segment in split.path.split('/') if segment]\\n    if not segments or segments[0] != 'habits' or len(segments) > 2:\\n        return 404, None\\n\\n    if len(segments) == 1:\\n        if method == 'POST':\\n            return _create(body, items)\\n        if method == 'GET':\\n            return _list(split.query, items)\\n        return 404, None\\n\\n    ident = _parse_id(segments[1])\\n    if ident is None:\\n        return 404, None\\n    if method == 'GET':\\n        return _get(ident, items)\\n    if method == 'PATCH':\\n        return _rename(ident, body, items)\\n    if method == 'DELETE':\\n        return _delete(ident, items)\\n    return 404, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 5033,\n        \"output\": 3298\n      },\n      \"usd\": 0.00268018\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 10771
+        },
+        "usedReturns": [
+          "submit-1-D-probe-return"
+        ]
+      },
+      "commandId": "doc-19"
+    }
+  ]
+}

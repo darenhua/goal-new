@@ -1,0 +1,97 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · books · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 3,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-1"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for books. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /books accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /books returns a JSON array, optionally filtered by ?q=substring on name.\nGET /books/<id> returns one item or 404. Successful reads use status 200.\nPATCH /books/<id> accepts {name: str} and renames. DELETE /books/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Books API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:fb69736f890e5519d38e26a6ce5a212dc4dffdf82b348596c01a8e20ff50af81",
+            "text": "{\"files\":{\"service.py\":\"\\\"\\\"\\\"Minimal in-memory book count API.\\n\\nhandle(method, path, body, items) -> (status_code, json_value_or_None)\\n\\nitems: mutable list shared across requests, initially empty.\\nEach entry is a dict {\\\"id\\\": int, \\\"name\\\": str, \\\"count\\\": int}.\\n\\\"\\\"\\\"\\n\\nimport urllib.parse\\n\\n# Last id issued per items list, so ids keep increasing even after deletions.\\n_last_issued = {}\\n\\n\\ndef _next_id(items):\\n    key = id(items)\\n    last = max(\\n        _last_issued.get(key, 0),\\n        max((it[\\\"id\\\"] for it in items), default=0),\\n    )\\n    new_id = last + 1\\n    _last_issued[key] = new_id\\n    return new_id\\n\\n\\ndef _find(items, item_id):\\n    for it in items:\\n        if it[\\\"id\\\"] == item_id:\\n            return it\\n    return None\\n\\n\\ndef _is_count(value):\\n    return isinstance(value, int) and not isinstance(value, bool) and value >= 0\\n\\n\\ndef _create(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get(\\\"name\\\")\\n    count = body.get(\\\"count\\\")\\n    if not isinstance(name, str) or not _is_count(count):\\n        return 400, None\\n    item = {\\\"id\\\": _next_id(items), \\\"name\\\": name, \\\"count\\\": count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    params = urllib.parse.parse_qs(query, keep_blank_values=True)\\n    if \\\"q\\\" in params:\\n        q = params[\\\"q\\\"][0]\\n        result = [dict(it) for it in items if q in it[\\\"name\\\"]]\\n    else:\\n        result = [dict(it) for it in items]\\n    return 200, result\\n\\n\\ndef _rename(item, body):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get(\\\"name\\\")\\n    if not isinstance(name, str):\\n        return 400, None\\n    item[\\\"name\\\"] = name\\n    return 200, dict(item)\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    route = parsed.path\\n    if len(route) > 1:\\n        route = route.rstrip(\\\"/\\\")\\n\\n    if route == \\\"/books\\\":\\n        if method == \\\"POST\\\":\\n            return _create(body, items)\\n        if method == \\\"GET\\\":\\n            return _list(parsed.query, items)\\n        return 405, None\\n\\n    prefix = \\\"/books/\\\"\\n    if route.startswith(prefix):\\n        raw = route[len(prefix):]\\n        if not raw or not all(\\\"0\\\" <= ch <= \\\"9\\\" for ch in raw):\\n            return 404, None\\n        item_id = int(raw)\\n        if item_id <= 0:\\n            return 404, None\\n        item = _find(items, item_id)\\n        if item is None:\\n            return 404, None\\n\\n        if method == \\\"GET\\\":\\n            return 200, dict(item)\\n        if method == \\\"PATCH\\\":\\n            return _rename(item, body)\\n        if method == \\\"DELETE\\\":\\n            items.remove(item)\\n            return 204, None\\n        return 405, None\\n\\n    return 404, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 3289,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1077\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 7288
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    }
+  ]
+}

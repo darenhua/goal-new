@@ -1,0 +1,327 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Evidence design",
+  "description": "Retain a local design without adding a permanent product responsibility.",
+  "marks": [
+    {
+      "version": 9,
+      "title": "Retain a local design",
+      "note": "The essential tree still contains just the root.",
+      "problem": "study",
+      "bet": "format"
+    },
+    {
+      "version": 14,
+      "title": "Adopt explicitly",
+      "note": "The return informed a manual Spec edit. It never acted as a required part.",
+      "problem": "app",
+      "bet": "use-table"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "Show each action and count."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Save an observation for each tap.",
+          "id": "app-design"
+        },
+        "objective": "Make a mismatch reproducible.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Counter evidence"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Integrate the exact compatible parts into the counter."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "study-criterion",
+            "text": "The format names the action and the count."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "study",
+        "idea": {
+          "hypothesis": "Use a before and after table.",
+          "id": "study-idea"
+        },
+        "objective": "Compare screenshots and event tables.",
+        "op": "decompose",
+        "output": "study-out",
+        "parent": "app",
+        "reason": "Separate Evidence format from its parent",
+        "retention": "trial",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Evidence format",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "study-criterion",
+              "rev": 1
+            },
+            "expectation": "The table will show which action changed the count.",
+            "id": "format-q0",
+            "integration": false,
+            "method": "Compare two examples."
+          }
+        ],
+        "hypothesis": "The table will show which action changed the count.",
+        "id": "format",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "study",
+        "procedure": "Compare two examples.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "bet": "format",
+        "candidate": {
+          "content": {
+            "text": "action | before | after"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "A row names both the tap and its result."
+            },
+            "description": "Observation for format",
+            "id": "format-e"
+          }
+        ],
+        "id": "format-obs",
+        "observation": "A row names both the tap and its result.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "bet": "format",
+        "candidate": {
+          "id": "study-out",
+          "rev": 1
+        },
+        "check": "format-q0",
+        "evidence": [
+          "format-e"
+        ],
+        "id": "format-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "A row names both the tap and its result.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "format",
+        "disposition": "accept",
+        "id": "format-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "format",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "format-e"
+        ],
+        "id": "format-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "study-out",
+          "rev": 1
+        },
+        "use": "evidence"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "basis": [],
+        "expected": {
+          "id": "study",
+          "rev": 1
+        },
+        "kind": "retention",
+        "op": "revise",
+        "problem": "study",
+        "reason": "Keep the comparison for the next review.",
+        "retention": "retained"
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "anchors": [
+          "app-design-slot"
+        ],
+        "basis": [
+          {
+            "id": "format-return",
+            "rev": 1
+          }
+        ],
+        "content": {
+          "text": "Record a row for each action with its before and after values."
+        },
+        "expected": {
+          "id": "app-spec",
+          "rev": 1
+        },
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Adopt the returned format"
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "format-return",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "A reader can locate the changed count.",
+            "id": "use-table-q0",
+            "integration": false,
+            "method": "Follow each row."
+          }
+        ],
+        "hypothesis": "A reader can locate the changed count.",
+        "id": "use-table",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Follow each row.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "bet": "use-table",
+        "candidate": {
+          "content": {
+            "text": "tap | 0 | 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "The first tap moves the count from zero to one."
+            },
+            "description": "Observation for use-table",
+            "id": "use-table-e"
+          }
+        ],
+        "id": "use-table-obs",
+        "observation": "The first tap moves the count from zero to one.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "format-return"
+        ]
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "bet": "use-table",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "use-table-q0",
+        "evidence": [
+          "use-table-e"
+        ],
+        "id": "use-table-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "The first tap moves the count from zero to one.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "use-table",
+        "disposition": "accept",
+        "id": "use-table-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-14"
+    }
+  ]
+}

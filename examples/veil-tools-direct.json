@@ -1,0 +1,227 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · tools · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at B, D. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 9,
+      "title": "Submission 2 rejected",
+      "note": "Review 2 disclosed a mismatch at B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for tools. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /tools accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /tools returns a JSON array, optionally filtered by ?q=substring on name.\nGET /tools/<id> returns one item or 404. Successful reads use status 200.\nPATCH /tools/<id> accepts {name: str} and renames. DELETE /tools/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Tools API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under BD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:9adc03d3c87ebeb449d2c98ffd5ef17c637300a8ebf90332b1433815080dcef4",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs\\n\\n# Highest id ever assigned by this process, so ids are not reused after deletes.\\n_last_id = 0\\n\\n\\ndef _json_item(item):\\n    return {\\\"id\\\": item[\\\"id\\\"], \\\"name\\\": item[\\\"name\\\"], \\\"count\\\": item[\\\"count\\\"]}\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item[\\\"id\\\"] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _parse_id(segment):\\n    if segment.isascii() and segment.isdigit():\\n        value = int(segment)\\n        if value > 0:\\n            return value\\n    return None\\n\\n\\ndef handle(method, path, body, items):\\n    global _last_id\\n\\n    method = method.upper()\\n    parts = urlsplit(path)\\n    segs = [s for s in parts.path.split(\\\"/\\\") if s != \\\"\\\"]\\n\\n    if not segs or segs[0] != \\\"tools\\\" or len(segs) > 2:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if len(segs) == 1:\\n        if method == \\\"GET\\\":\\n            q = parse_qs(parts.query).get(\\\"q\\\", [None])[0]\\n            result = [\\n                _json_item(item)\\n                for item in items\\n                if q is None or q in item[\\\"name\\\"]\\n            ]\\n            return 200, result\\n\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n                return 400, {\\\"error\\\": \\\"name must be str and count must be int\\\"}\\n            highest = max((item[\\\"id\\\"] for item in items), default=0)\\n            new_id = max(highest, _last_id) + 1\\n            _last_id = new_id\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, _json_item(item)\\n\\n        return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\\n    item_id = _parse_id(segs[1])\\n    if item_id is None:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n    item = _find(items, item_id)\\n    if item is None:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if method == \\\"GET\\\":\\n        return 200, _json_item(item)\\n\\n    if method == \\\"PATCH\\\":\\n        if not isinstance(body, dict):\\n            return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n        name = body.get(\\\"name\\\")\\n        if not isinstance(name, str):\\n            return 400, {\\\"error\\\": \\\"name must be str\\\"}\\n        item[\\\"name\\\"] = name\\n        return 200, _json_item(item)\\n\\n    if method == \\\"DELETE\\\":\\n        items.remove(item)\\n        return 204, None\\n\\n    return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\",\n      \"D\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 2981,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1084\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at B, D. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 6987
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at B, D. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under BD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under BD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:03013e089e863b9ad3f13b8833962a6501f4e6a76e6bbf9df65fed016929b81f",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs\\n\\n# Highest id ever assigned by this process, so ids are not reused after deletes.\\n_last_id = 0\\n\\n\\ndef _json_item(item):\\n    return {\\\"id\\\": item[\\\"id\\\"], \\\"name\\\": item[\\\"name\\\"], \\\"count\\\": item[\\\"count\\\"]}\\n\\n\\ndef _find(items, item_id):\\n    for item in items:\\n        if item[\\\"id\\\"] == item_id:\\n            return item\\n    return None\\n\\n\\ndef _parse_id(segment):\\n    if segment.isascii() and segment.isdigit():\\n        value = int(segment)\\n        if value > 0:\\n            return value\\n    return None\\n\\n\\ndef handle(method, path, body, items):\\n    global _last_id\\n\\n    method = method.upper()\\n    parts = urlsplit(path)\\n    segs = [s for s in parts.path.split(\\\"/\\\") if s != \\\"\\\"]\\n\\n    if not segs or segs[0] != \\\"tools\\\" or len(segs) > 2:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if len(segs) == 1:\\n        if method == \\\"GET\\\":\\n            q = parse_qs(parts.query).get(\\\"q\\\", [None])[0]\\n            result = [\\n                _json_item(item)\\n                for item in items\\n                if q is None or q in item[\\\"name\\\"]\\n            ]\\n            return 200, result\\n\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not isinstance(count, int) or isinstance(count, bool):\\n                return 400, {\\\"error\\\": \\\"name must be str and count must be int\\\"}\\n            highest = max((item[\\\"id\\\"] for item in items), default=0)\\n            new_id = max(highest, _last_id) + 1\\n            _last_id = new_id\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, _json_item(item)\\n\\n        return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\\n    item_id = _parse_id(segs[1])\\n    if item_id is None:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n    item = _find(items, item_id)\\n    if item is None:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if method == \\\"GET\\\":\\n        return 200, _json_item(item)\\n\\n    if method == \\\"PATCH\\\":\\n        if not isinstance(body, dict):\\n            return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n        name = body.get(\\\"name\\\")\\n        if not isinstance(name, str):\\n            return 400, {\\\"error\\\": \\\"name must be str\\\"}\\n        count = body.get(\\\"count\\\", item[\\\"count\\\"])\\n        if not isinstance(count, int) or isinstance(count, bool):\\n            return 400, {\\\"error\\\": \\\"count must be int\\\"}\\n        item[\\\"name\\\"] = name\\n        item[\\\"count\\\"] = count\\n        return 204, None\\n\\n    if method == \\\"DELETE\\\":\\n        items.remove(item)\\n        return 204, None\\n\\n    return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 1738,\n        \"cacheRead\": 4004,\n        \"cacheWrite\": 3064\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "Review 2 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 8808
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "submit-2-q0",
+        "evidence": [
+          "submit-2-e"
+        ],
+        "id": "submit-2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 2 disclosed a mismatch at B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-2",
+        "disposition": "reject",
+        "id": "submit-2-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-9"
+    }
+  ]
+}

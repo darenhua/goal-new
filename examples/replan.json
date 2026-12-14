@@ -1,0 +1,243 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Plan deviation",
+  "description": "An extra commit is observed before a person chooses to revise the plan.",
+  "marks": [
+    {
+      "version": 6,
+      "title": "Plan diverged",
+      "note": "One split step, a change, an extra step and an unrealized integration.",
+      "problem": "app",
+      "bet": "attempt"
+    },
+    {
+      "version": 7,
+      "title": "A deliberate replan",
+      "note": "The original step and evidence remain inspectable.",
+      "problem": "app",
+      "bet": "attempt"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "Keep IDs through import."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Parse saved JSON.",
+          "id": "app-design"
+        },
+        "objective": "Restore a saved order list.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Menu import"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "read",
+            "text": "Read the file.",
+            "unit": "commit"
+          },
+          {
+            "after": [
+              "read"
+            ],
+            "id": "ship",
+            "text": "Integrate the reader.",
+            "unit": "pr"
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Reader, then integration."
+        },
+        "expected": null,
+        "kind": "dag",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Publish the first work order"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "A JSON reader is enough.",
+            "id": "attempt-q0",
+            "integration": false,
+            "method": "Read an older file."
+          }
+        ],
+        "hypothesis": "A JSON reader is enough.",
+        "id": "attempt",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [
+          {
+            "id": "read",
+            "rev": 1
+          },
+          {
+            "id": "ship",
+            "rev": 1
+          }
+        ],
+        "problem": "app",
+        "procedure": "Read an older file.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "actualSteps": [
+          {
+            "planned": {
+              "id": "read",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Parser"
+            }
+          },
+          {
+            "changed": true,
+            "planned": {
+              "id": "read",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Separate input guard"
+            }
+          },
+          {
+            "realized": {
+              "text": "Unexpected migration spike"
+            }
+          }
+        ],
+        "bet": "attempt",
+        "candidate": {
+          "content": {
+            "text": "JSON.parse(input)"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Legacy records lack IDs."
+            },
+            "description": "Observation for attempt",
+            "id": "attempt-e"
+          }
+        ],
+        "id": "attempt-obs",
+        "observation": "Legacy records lack IDs.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "bet": "attempt",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "attempt-q0",
+        "evidence": [
+          "attempt-e"
+        ],
+        "id": "attempt-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Legacy records lack IDs.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "attempt",
+        "disposition": "reject",
+        "id": "attempt-s",
+        "op": "settleBet",
+        "reason": "Missing ID migration."
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "anchors": [
+          "read",
+          {
+            "after": [
+              "read"
+            ],
+            "id": "move",
+            "text": "Restore missing IDs.",
+            "unit": "commit"
+          },
+          {
+            "after": [
+              "move"
+            ],
+            "id": "ship",
+            "text": "Integrate with legacy data.",
+            "unit": "pr"
+          }
+        ],
+        "basis": [
+          {
+            "id": "attempt-obs",
+            "rev": 1
+          }
+        ],
+        "content": {
+          "text": "Migrate legacy IDs before integration."
+        },
+        "expected": {
+          "id": "app-dag",
+          "rev": 1
+        },
+        "kind": "dag",
+        "op": "revise",
+        "problem": "app",
+        "reason": "The old plan omitted migration"
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "id": "open-question",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "move",
+          "rev": 1
+        },
+        "text": "If a file has duplicate names, which record wins?"
+      },
+      "commandId": "doc-8"
+    }
+  ]
+}

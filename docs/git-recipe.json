@@ -1,0 +1,10 @@
+{
+  "title": "Counter module",
+  "objective": "Keep order counts attached to the correct drink after renaming and reordering.",
+  "criteria": [
+    "Renaming Tea to Chai preserves the count.",
+    "Reordering the drinks preserves both counts."
+  ],
+  "hypothesis": "Use stable IDs at the storage boundary.",
+  "paths": ["src/counter.py", "tests/test_counter.py"]
+}

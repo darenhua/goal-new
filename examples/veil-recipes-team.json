@@ -1,0 +1,216 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · recipes · team",
+  "description": "Post-run reconstruction from submitted files, metered roles and permitted HTTP replies. Correction nodes describe how feedback can guide a follow-up. No automatic product acceptance.",
+  "marks": [
+    {
+      "version": 7,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-1"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for recipes. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /recipes accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /recipes returns a JSON array, optionally filtered by ?q=substring on name.\nGET /recipes/<id> returns one item or 404. Successful reads use status 200.\nPATCH /recipes/<id> accepts {name: str} and renames. DELETE /recipes/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Recipes API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Each ambiguous preference is an investigation. Its outcome may inform a later implementation."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "C-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "C",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "C-idea"
+        },
+        "objective": "Which interpretation of Delete absent item will the user prefer?",
+        "op": "decompose",
+        "output": "C-out",
+        "parent": "app",
+        "reason": "Separate Delete absent item from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Delete absent item",
+        "use": "evidence"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "D-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "D",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "D-idea"
+        },
+        "objective": "Which interpretation of Rename response will the user prefer?",
+        "op": "decompose",
+        "output": "D-out",
+        "parent": "app",
+        "reason": "Separate Rename response from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Rename response",
+        "use": "evidence"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "E-criterion",
+            "text": "An explicit reviewer response determines whether the submitted behavior matches."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "E",
+        "idea": {
+          "hypothesis": "Compare the observed endpoint behavior with permitted feedback.",
+          "id": "E-idea"
+        },
+        "objective": "Which interpretation of Search case will the user prefer?",
+        "op": "decompose",
+        "output": "E-out",
+        "parent": "app",
+        "reason": "Separate Search case from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Search case",
+        "use": "evidence"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under CD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under CD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:6d35472fa59af9affd316ecb5f855c988872fef7bed4430a5b04a0d4e5a85a79",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\n_MARKER = '__next_id__'\\n\\n\\ndef _public(item):\\n    return {'id': item.get('id'), 'name': item.get('name'), 'count': item.get('count')}\\n\\n\\ndef _is_marker(entry):\\n    return isinstance(entry, tuple) and len(entry) == 2 and entry[0] == _MARKER\\n\\n\\ndef _marker_index(items):\\n    for index, entry in enumerate(items):\\n        if _is_marker(entry):\\n            return index\\n    return -1\\n\\n\\ndef _last_issued(items):\\n    index = _marker_index(items)\\n    if index < 0:\\n        return 0\\n    value = items[index][1]\\n    return value if type(value) is int and value > 0 else 0\\n\\n\\ndef _record_issued(items, value):\\n    index = _marker_index(items)\\n    if index < 0:\\n        items.append((_MARKER, value))\\n    else:\\n        items[index] = (_MARKER, value)\\n\\n\\ndef _find_index(items, item_id):\\n    for index, item in enumerate(items):\\n        if isinstance(item, dict) and type(item.get('id')) is int and item.get('id') == item_id:\\n            return index\\n    return -1\\n\\n\\ndef _next_id(items):\\n    ids = [item['id'] for item in items if isinstance(item, dict) and type(item.get('id')) is int]\\n    return max(ids + [_last_issued(items)]) + 1\\n\\n\\ndef _valid_name(value):\\n    return isinstance(value, str) and value.strip() != ''\\n\\n\\ndef _valid_count(value):\\n    return type(value) is int and value >= 0\\n\\n\\ndef _parse_id(segment):\\n    if not segment or not segment.isascii() or not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _list_recipes(items, query):\\n    params = urllib.parse.parse_qs(query, keep_blank_values=True)\\n    needle = params['q'][0].casefold() if 'q' in params else None\\n    result = []\\n    for item in items:\\n        if not isinstance(item, dict):\\n            continue\\n        if needle is not None:\\n            name = item.get('name')\\n            if not isinstance(name, str) or needle not in name.casefold():\\n                continue\\n        result.append(_public(item))\\n    return 200, result\\n\\n\\ndef _create_recipe(body, items):\\n    if not isinstance(body, dict):\\n        return 400, None\\n    name = body.get('name')\\n    count = body.get('count')\\n    if not _valid_name(name) or not _valid_count(count):\\n        return 400, None\\n    new_id = _next_id(items)\\n    item = {'id': new_id, 'name': name, 'count': count}\\n    items.append(item)\\n    _record_issued(items, new_id)\\n    return 201, _public(item)\\n\\n\\ndef _rename_recipe(index, body, items):\\n    if not isinstance(body, dict) or not _valid_name(body.get('name')):\\n        return 400, None\\n    if index < 0:\\n        return 404, None\\n    items[index]['name'] = body['name']\\n    return 200, _public(items[index])\\n\\n\\ndef handle(method, path, body, items):\\n    verb = str(method).upper()\\n    route, _, query = str(path).partition('?')\\n\\n    if route == '/recipes':\\n        if verb == 'GET':\\n            return _list_recipes(items, query)\\n        if verb == 'POST':\\n            return _create_recipe(body, items)\\n        return 405, None\\n\\n    prefix = '/recipes/'\\n    if route.startswith(prefix):\\n        item_id = _parse_id(route[len(prefix):])\\n        if item_id is None:\\n            return 404, None\\n        index = _find_index(items, item_id)\\n        if verb == 'GET':\\n            if index < 0:\\n                return 404, None\\n            return 200, _public(items[index])\\n        if verb == 'PATCH':\\n            return _rename_recipe(index, body, items)\\n        if verb == 'DELETE':\\n            if index < 0:\\n                return 404, None\\n            del items[index]\\n            return 204, None\\n        return 405, None\\n\\n    return 404, None\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"coordinator\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 2086,\n        \"output\": 2072\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2478,\n        \"cacheWrite\": 2797,\n        \"output\": 7557\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3628,\n        \"output\": 1874\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"worker\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 4719,\n        \"output\": 4096\n      },\n      \"usd\": null\n    },\n    {\n      \"role\": \"reviewer\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"cacheRead\": 2438,\n        \"cacheWrite\": 3923,\n        \"output\": 3336\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 48328
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    }
+  ]
+}

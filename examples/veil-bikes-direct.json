@@ -1,0 +1,97 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · bikes · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 3,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-1"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for bikes. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /bikes accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /bikes returns a JSON array, optionally filtered by ?q=substring on name.\nGET /bikes/<id> returns one item or 404. Successful reads use status 200.\nPATCH /bikes/<id> accepts {name: str} and renames. DELETE /bikes/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Bikes API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:3e994989ab3795cd62a2de58a0ab737a0ab2e0893cbd8006e00fda7351cd23d3",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n\\n# Interpretation choices (see final message):\\n#   A: list order   -> insertion order (oldest first)\\n#   B: count on rename -> PATCH changes only the name; count is preserved\\n#   E: search case  -> case-insensitive substring match (casefold)\\n\\n\\ndef _find(items, item_id):\\n    for i, it in enumerate(items):\\n        if it[\\\"id\\\"] == item_id:\\n            return i\\n    return -1\\n\\n\\ndef _valid_name(v):\\n    return isinstance(v, str) and v.strip() != \\\"\\\"\\n\\n\\ndef _valid_count(v):\\n    return isinstance(v, int) and not isinstance(v, bool) and v >= 0\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    parts = [p for p in parsed.path.split(\\\"/\\\") if p]\\n\\n    if not parts or parts[0] != \\\"bikes\\\" or len(parts) > 2:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if len(parts) == 1:\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not _valid_name(name) or not _valid_count(count):\\n                return 400, {\\\"error\\\": \\\"name must be a non-empty string and count a non-negative integer\\\"}\\n            next_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n            item = {\\\"id\\\": next_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, dict(item)\\n\\n        if method == \\\"GET\\\":\\n            q = urllib.parse.parse_qs(parsed.query).get(\\\"q\\\", [None])[0]\\n            result = items\\n            if q is not None:\\n                needle = q.casefold()\\n                result = [it for it in items if needle in it[\\\"name\\\"].casefold()]\\n            return 200, [dict(it) for it in result]\\n\\n        return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\\n    # /bikes/<id>\\n    raw_id = parts[1]\\n    if not (raw_id.isascii() and raw_id.isdigit()):\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n    item_id = int(raw_id)\\n    idx = _find(items, item_id)\\n    if idx < 0:\\n        return 404, {\\\"error\\\": \\\"not found\\\"}\\n\\n    if method == \\\"GET\\\":\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"PATCH\\\":\\n        if not isinstance(body, dict):\\n            return 400, {\\\"error\\\": \\\"body must be an object\\\"}\\n        name = body.get(\\\"name\\\")\\n        if not _valid_name(name):\\n            return 400, {\\\"error\\\": \\\"name must be a non-empty string\\\"}\\n        items[idx][\\\"name\\\"] = name\\n        return 200, dict(items[idx])\\n\\n    if method == \\\"DELETE\\\":\\n        del items[idx]\\n        return 204, None\\n\\n    return 405, {\\\"error\\\": \\\"method not allowed\\\"}\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 3196,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1089\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 7207
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    }
+  ]
+}

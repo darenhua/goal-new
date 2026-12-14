@@ -1,0 +1,227 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · snacks · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 9,
+      "title": "Submission 2 rejected",
+      "note": "Review 2 disclosed a mismatch at C. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for snacks. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /snacks accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /snacks returns a JSON array, optionally filtered by ?q=substring on name.\nGET /snacks/<id> returns one item or 404. Successful reads use status 200.\nPATCH /snacks/<id> accepts {name: str} and renames. DELETE /snacks/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Snacks API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|C. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|C. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:48ec1247b67e79f5560a3fc0cfdf9550f49e9282e5f55d22703717f315bc9d25",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs\\n\\n# Highest id ever issued per items list, so ids keep increasing even after deletes.\\n_last_issued = {}\\n\\n\\ndef _error(status, message):\\n    return status, {\\\"error\\\": message}\\n\\n\\ndef _next_id(items):\\n    key = id(items)\\n    top = max((item[\\\"id\\\"] for item in items), default=0)\\n    top = max(top, _last_issued.get(key, 0))\\n    new_id = top + 1\\n    _last_issued[key] = new_id\\n    return new_id\\n\\n\\ndef _parse_id(segment):\\n    if not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _find(items, item_id):\\n    for index, item in enumerate(items):\\n        if item[\\\"id\\\"] == item_id:\\n            return index, item\\n    return None, None\\n\\n\\ndef _create(body, items):\\n    name = body.get(\\\"name\\\")\\n    count = body.get(\\\"count\\\")\\n    if not isinstance(name, str):\\n        return _error(400, \\\"name must be a string\\\")\\n    if not isinstance(count, int) or isinstance(count, bool):\\n        return _error(400, \\\"count must be an integer\\\")\\n    item = {\\\"id\\\": _next_id(items), \\\"name\\\": name, \\\"count\\\": count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    needle = query.get(\\\"q\\\", [None])[0]\\n    result = []\\n    for item in items:\\n        if needle is None or needle in item[\\\"name\\\"]:\\n            result.append(dict(item))\\n    return 200, result\\n\\n\\ndef _get(item_id, items):\\n    _, item = _find(items, item_id)\\n    if item is None:\\n        return _error(404, \\\"not found\\\")\\n    return 200, dict(item)\\n\\n\\ndef _rename(item_id, body, items):\\n    name = body.get(\\\"name\\\")\\n    if not isinstance(name, str):\\n        return _error(400, \\\"name must be a string\\\")\\n    _, item = _find(items, item_id)\\n    if item is None:\\n        return _error(404, \\\"not found\\\")\\n    item[\\\"name\\\"] = name\\n    return 200, dict(item)\\n\\n\\ndef _delete(item_id, items):\\n    index, _ = _find(items, item_id)\\n    if index is None:\\n        return _error(404, \\\"not found\\\")\\n    del items[index]\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    if body is None:\\n        body = {}\\n    if not isinstance(body, dict):\\n        return _error(400, \\\"body must be an object\\\")\\n\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split(\\\"/\\\") if s]\\n    query = parse_qs(parts.query)\\n\\n    if not segments or segments[0] != \\\"snacks\\\" or len(segments) > 2:\\n        return _error(404, \\\"no such route\\\")\\n\\n    if len(segments) == 1:\\n        if method == \\\"POST\\\":\\n            return _create(body, items)\\n        if method == \\\"GET\\\":\\n            return _list(query, items)\\n        return _error(405, \\\"method not allowed\\\")\\n\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return _error(404, \\\"not found\\\")\\n\\n    if method == \\\"GET\\\":\\n        return _get(item_id, items)\\n    if method == \\\"PATCH\\\":\\n        return _rename(item_id, body, items)\\n    if method == \\\"DELETE\\\":\\n        return _delete(item_id, items)\\n    return _error(405, \\\"method not allowed\\\")\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"B\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 3296,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1093\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 7311
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at B. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under AB|C. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under AB|C. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:d577cf45273167a97d214e0c5d8ae37132ac1976bb2907f5ea17e4538dcd199b",
+            "text": "{\"files\":{\"service.py\":\"from urllib.parse import urlsplit, parse_qs\\n\\n# Highest id ever issued per items list, so ids keep increasing even after deletes.\\n_last_issued = {}\\n\\n\\ndef _error(status, message):\\n    return status, {\\\"error\\\": message}\\n\\n\\ndef _next_id(items):\\n    key = id(items)\\n    top = max((item[\\\"id\\\"] for item in items), default=0)\\n    top = max(top, _last_issued.get(key, 0))\\n    new_id = top + 1\\n    _last_issued[key] = new_id\\n    return new_id\\n\\n\\ndef _parse_id(segment):\\n    if not segment.isdigit():\\n        return None\\n    value = int(segment)\\n    return value if value > 0 else None\\n\\n\\ndef _find(items, item_id):\\n    for index, item in enumerate(items):\\n        if item[\\\"id\\\"] == item_id:\\n            return index, item\\n    return None, None\\n\\n\\ndef _create(body, items):\\n    name = body.get(\\\"name\\\")\\n    count = body.get(\\\"count\\\")\\n    if not isinstance(name, str):\\n        return _error(400, \\\"name must be a string\\\")\\n    if not isinstance(count, int) or isinstance(count, bool):\\n        return _error(400, \\\"count must be an integer\\\")\\n    item = {\\\"id\\\": _next_id(items), \\\"name\\\": name, \\\"count\\\": count}\\n    items.append(item)\\n    return 201, dict(item)\\n\\n\\ndef _list(query, items):\\n    needle = query.get(\\\"q\\\", [None])[0]\\n    result = []\\n    for item in items:\\n        if needle is None or needle in item[\\\"name\\\"]:\\n            result.append(dict(item))\\n    return 200, result\\n\\n\\ndef _get(item_id, items):\\n    _, item = _find(items, item_id)\\n    if item is None:\\n        return _error(404, \\\"not found\\\")\\n    return 200, dict(item)\\n\\n\\ndef _rename(item_id, body, items):\\n    name = body.get(\\\"name\\\")\\n    if not isinstance(name, str):\\n        return _error(400, \\\"name must be a string\\\")\\n    _, item = _find(items, item_id)\\n    if item is None:\\n        return _error(404, \\\"not found\\\")\\n    item[\\\"name\\\"] = name\\n    item[\\\"count\\\"] = 0\\n    return 200, dict(item)\\n\\n\\ndef _delete(item_id, items):\\n    index, _ = _find(items, item_id)\\n    if index is None:\\n        return _error(404, \\\"not found\\\")\\n    del items[index]\\n    return 204, None\\n\\n\\ndef handle(method, path, body, items):\\n    if body is None:\\n        body = {}\\n    if not isinstance(body, dict):\\n        return _error(400, \\\"body must be an object\\\")\\n\\n    parts = urlsplit(path)\\n    segments = [s for s in parts.path.split(\\\"/\\\") if s]\\n    query = parse_qs(parts.query)\\n\\n    if not segments or segments[0] != \\\"snacks\\\" or len(segments) > 2:\\n        return _error(404, \\\"no such route\\\")\\n\\n    if len(segments) == 1:\\n        if method == \\\"POST\\\":\\n            return _create(body, items)\\n        if method == \\\"GET\\\":\\n            return _list(query, items)\\n        return _error(405, \\\"method not allowed\\\")\\n\\n    item_id = _parse_id(segments[1])\\n    if item_id is None:\\n        return _error(404, \\\"not found\\\")\\n\\n    if method == \\\"GET\\\":\\n        return _get(item_id, items)\\n    if method == \\\"PATCH\\\":\\n        return _rename(item_id, body, items)\\n    if method == \\\"DELETE\\\":\\n        return _delete(item_id, items)\\n    return _error(405, \\\"method not allowed\\\")\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"C\"\n    ],\n    \"group\": 2\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 1612,\n        \"cacheRead\": 4013,\n        \"cacheWrite\": 3374\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "Review 2 disclosed a mismatch at C. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 9001
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "submit-2-q0",
+        "evidence": [
+          "submit-2-e"
+        ],
+        "id": "submit-2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 2 disclosed a mismatch at C. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-2",
+        "disposition": "reject",
+        "id": "submit-2-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-9"
+    }
+  ]
+}

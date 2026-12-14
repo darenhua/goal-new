@@ -1,0 +1,866 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Drink register",
+  "description": "",
+  "marks": [],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "criterion-19473a8cb0af4d043f",
+            "text": "Counts follow both drinks across reordering and renaming. One tap raises only the chosen count."
+          }
+        ],
+        "id": "root",
+        "idea": {
+          "hypothesis": "Combine identity, increment and display.",
+          "id": "idea-7c0ceb6be4ff8f1cce"
+        },
+        "objective": "Count orders even when the menu changes.",
+        "op": "init",
+        "title": "Drink register"
+      },
+      "commandId": "cmd-3dabeb9dde6611b970"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "design-e11913b5dfd48338d0",
+            "text": "Integrate compatible results into Drink register."
+          }
+        ],
+        "content": {
+          "text": "Count orders even when the menu changes."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "root",
+        "reason": "Declare the destination for child results."
+      },
+      "commandId": "cmd-2f72efae03b6927eb2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "criterion-50705915200278c657",
+            "text": "The key is stable across reorder and rename."
+          }
+        ],
+        "expected": {
+          "id": "idea-7c0ceb6be4ff8f1cce",
+          "rev": 1
+        },
+        "id": "problem-910614e4267b443c3f",
+        "idea": {
+          "hypothesis": "Use the original row position.",
+          "id": "idea-b90f2ab77b3f8c25fb"
+        },
+        "objective": "Find the key for a drink.",
+        "op": "decompose",
+        "parent": "root",
+        "reason": "Give this obligation its own checks and history.",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "design-e11913b5dfd48338d0",
+          "kind": "design"
+        },
+        "title": "Identity",
+        "use": "part"
+      },
+      "commandId": "cmd-7e565b0ad789214a09"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "problem-910614e4267b443c3f",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "problem-910614e4267b443c3f",
+        "reason": "This must continue to work after every integration."
+      },
+      "commandId": "cmd-7cd71d41f2ddc9ff18"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "criterion-2623b01827312469bb",
+            "text": "Missing rows start at zero."
+          }
+        ],
+        "expected": {
+          "id": "idea-7c0ceb6be4ff8f1cce",
+          "rev": 2
+        },
+        "id": "problem-29b2fde940b1862f76",
+        "idea": {
+          "hypothesis": "Read the value at the drink key.",
+          "id": "idea-5421c23cd21e3fabd2"
+        },
+        "objective": "Render counts for a row.",
+        "op": "decompose",
+        "parent": "root",
+        "reason": "Give this obligation its own checks and history.",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "design-e11913b5dfd48338d0",
+          "kind": "design"
+        },
+        "title": "Display",
+        "use": "part"
+      },
+      "commandId": "cmd-b4ca131ea9f6487839"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "problem-29b2fde940b1862f76",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "problem-29b2fde940b1862f76",
+        "reason": "This must continue to work after every integration."
+      },
+      "commandId": "cmd-b740a487311d8004b5"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "criterion-646d33c619c0d68213",
+            "text": "One becomes two."
+          }
+        ],
+        "expected": {
+          "id": "idea-7c0ceb6be4ff8f1cce",
+          "rev": 3
+        },
+        "id": "problem-a8f0b6200308675ed9",
+        "idea": {
+          "hypothesis": "Add one.",
+          "id": "idea-11e3ca4130813622d8"
+        },
+        "objective": "Add one to the total.",
+        "op": "decompose",
+        "parent": "root",
+        "reason": "Give this obligation its own checks and history.",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "design-e11913b5dfd48338d0",
+          "kind": "design"
+        },
+        "title": "Increment",
+        "use": "part"
+      },
+      "commandId": "cmd-78f0acff393e5b589f"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "problem-a8f0b6200308675ed9",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "problem-a8f0b6200308675ed9",
+        "reason": "This must continue to work after every integration."
+      },
+      "commandId": "cmd-1ab3df92da3d9d368b"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-19473a8cb0af4d043f",
+              "rev": 1
+            },
+            "expectation": "Counts follow both drinks across reordering and renaming. One tap raises only the chosen count.",
+            "id": "check-8b12a4fcf3cf2bdbec",
+            "method": "Reorder Tea and Coffee, rename Tea and tap Chai."
+          },
+          {
+            "expectation": "Counts follow both drinks across reordering and renaming. One tap raises only the chosen count.",
+            "id": "interaction-0871e51ab13d2521e2",
+            "integration": true,
+            "method": "Reorder Tea and Coffee, rename Tea and tap Chai."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "Combine identity, increment and display.",
+        "id": "bet-5e4a0e320a102daef4",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "root",
+        "procedure": "Reorder Tea and Coffee, rename Tea and tap Chai.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-eaf9cb2cd94bf64856"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-50705915200278c657",
+              "rev": 1
+            },
+            "expectation": "The key is stable across reorder and rename.",
+            "id": "check-56f2d1e63dbf366b77",
+            "method": "Compare keys at row zero, after moving to row one, and after renaming Tea."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "bet-5e4a0e320a102daef4",
+        "hypothesis": "Use the original row position.",
+        "id": "bet-d56417ad24d30c1cc9",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "problem-910614e4267b443c3f",
+        "procedure": "Compare keys at row zero, after moving to row one, and after renaming Tea.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-e4b6740c4b8cc119a4"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-d56417ad24d30c1cc9",
+        "candidate": {
+          "content": {
+            "text": "export const key = (d,i) => i"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "0 1 1"
+            },
+            "description": "Moving the drink changed its key.",
+            "id": "evidence-d0262eb9e684aefb15"
+          }
+        ],
+        "id": "outcome-c1ecca69aed30b3c9a",
+        "observation": "Moving the drink changed its key.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-502437ebe723109f69"
+    },
+    {
+      "command": {
+        "bet": "bet-d56417ad24d30c1cc9",
+        "candidate": {
+          "id": "problem-910614e4267b443c3f-output",
+          "rev": 1
+        },
+        "check": "check-56f2d1e63dbf366b77",
+        "evidence": [
+          "evidence-d0262eb9e684aefb15"
+        ],
+        "id": "judgment-69250b908cd7b4ab60",
+        "kind": "check",
+        "op": "review",
+        "reason": "Moving the drink changed its key.",
+        "verdict": "fail"
+      },
+      "commandId": "cmd-be921c4a581c3db4e3"
+    },
+    {
+      "command": {
+        "approved": false,
+        "bet": "bet-d56417ad24d30c1cc9",
+        "disposition": "reject",
+        "id": "settlement-a9212a8fcf5483ddd1",
+        "op": "settleBet",
+        "reason": "Moving the drink changed its key."
+      },
+      "commandId": "cmd-87661ab76ca04b9418"
+    },
+    {
+      "command": {
+        "basis": [],
+        "hypothesis": "Use the name of the drink.",
+        "id": "idea-94bf34c124559bff97",
+        "investigations": [],
+        "op": "addIdea",
+        "parts": [],
+        "problem": "problem-910614e4267b443c3f"
+      },
+      "commandId": "cmd-d20f2bf756fb73cf6f"
+    },
+    {
+      "command": {
+        "basis": [],
+        "expected": {
+          "id": "idea-b90f2ab77b3f8c25fb",
+          "rev": 1
+        },
+        "idea": {
+          "id": "idea-94bf34c124559bff97",
+          "rev": 1
+        },
+        "kind": "selection",
+        "op": "revise",
+        "problem": "problem-910614e4267b443c3f",
+        "reason": "Revise the approach after observing a mismatch."
+      },
+      "commandId": "cmd-f4bcedd5261f6db0ce"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-50705915200278c657",
+              "rev": 1
+            },
+            "expectation": "The key is stable across reorder and rename.",
+            "id": "check-6022574dcf5a7414c7",
+            "method": "Compare keys at row zero, after moving to row one, and after renaming Tea."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "bet-5e4a0e320a102daef4",
+        "hypothesis": "Use the name of the drink.",
+        "id": "bet-84080a8dcfba579e58",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "bet-d56417ad24d30c1cc9",
+          "reason": "Revise the approach after observing a mismatch."
+        },
+        "plannedSteps": [],
+        "problem": "problem-910614e4267b443c3f",
+        "procedure": "Compare keys at row zero, after moving to row one, and after renaming Tea.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-9a68d5fca33d79ebad"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-84080a8dcfba579e58",
+        "candidate": {
+          "content": {
+            "text": "export const key = d => d.name"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Tea Tea Chai"
+            },
+            "description": "Renaming the drink changed its key.",
+            "id": "evidence-4a29372fb909fe0cff"
+          }
+        ],
+        "id": "outcome-c74b0affd451f4ebc4",
+        "observation": "Renaming the drink changed its key.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-301af2e2487d8bcc81"
+    },
+    {
+      "command": {
+        "bet": "bet-84080a8dcfba579e58",
+        "candidate": {
+          "id": "problem-910614e4267b443c3f-output",
+          "rev": 2
+        },
+        "check": "check-6022574dcf5a7414c7",
+        "evidence": [
+          "evidence-4a29372fb909fe0cff"
+        ],
+        "id": "judgment-1a105d74344031ff2d",
+        "kind": "check",
+        "op": "review",
+        "reason": "Renaming the drink changed its key.",
+        "verdict": "fail"
+      },
+      "commandId": "cmd-76c97ece10f09bc24e"
+    },
+    {
+      "command": {
+        "approved": false,
+        "bet": "bet-84080a8dcfba579e58",
+        "disposition": "reject",
+        "id": "settlement-16bf4ef395ab730ca1",
+        "op": "settleBet",
+        "reason": "Renaming the drink changed its key."
+      },
+      "commandId": "cmd-766076f14905a7d60d"
+    },
+    {
+      "command": {
+        "basis": [],
+        "hypothesis": "Use the underlying drink identifier.",
+        "id": "idea-25e6312c908123d033",
+        "investigations": [],
+        "op": "addIdea",
+        "parts": [],
+        "problem": "problem-910614e4267b443c3f"
+      },
+      "commandId": "cmd-180d2819392c0e3aab"
+    },
+    {
+      "command": {
+        "basis": [],
+        "expected": {
+          "id": "idea-94bf34c124559bff97",
+          "rev": 1
+        },
+        "idea": {
+          "id": "idea-25e6312c908123d033",
+          "rev": 1
+        },
+        "kind": "selection",
+        "op": "revise",
+        "problem": "problem-910614e4267b443c3f",
+        "reason": "Revise the approach after observing a mismatch."
+      },
+      "commandId": "cmd-960dfe0378ebba8102"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-50705915200278c657",
+              "rev": 1
+            },
+            "expectation": "The key is stable across reorder and rename.",
+            "id": "check-f13f938dc07a04c69f",
+            "method": "Compare keys at row zero, after moving to row one, and after renaming Tea."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "bet-5e4a0e320a102daef4",
+        "hypothesis": "Use the underlying drink identifier.",
+        "id": "bet-1ef5f0fc7c5afffd30",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "bet-84080a8dcfba579e58",
+          "reason": "Revise the approach after observing a mismatch."
+        },
+        "plannedSteps": [],
+        "problem": "problem-910614e4267b443c3f",
+        "procedure": "Compare keys at row zero, after moving to row one, and after renaming Tea.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-1b9be1c37fe9edce82"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-1ef5f0fc7c5afffd30",
+        "candidate": {
+          "content": {
+            "text": "export const key = drink => drink.id"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "7 7 7"
+            },
+            "description": "The same identifier survived both changes.",
+            "id": "evidence-ffe38491a8ba7f5495"
+          }
+        ],
+        "id": "outcome-c0f313874fe17b289a",
+        "observation": "The same identifier survived both changes.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-65b52dc6c467ce319d"
+    },
+    {
+      "command": {
+        "bet": "bet-1ef5f0fc7c5afffd30",
+        "candidate": {
+          "id": "problem-910614e4267b443c3f-output",
+          "rev": 3
+        },
+        "check": "check-f13f938dc07a04c69f",
+        "evidence": [
+          "evidence-ffe38491a8ba7f5495"
+        ],
+        "id": "judgment-f1de1ab634378cd5c9",
+        "kind": "check",
+        "op": "review",
+        "reason": "The same identifier survived both changes.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-d96af95dab581da810"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-1ef5f0fc7c5afffd30",
+        "disposition": "accept",
+        "id": "settlement-a6c4305ce37876530f",
+        "op": "settleBet",
+        "reason": "The same identifier survived both changes."
+      },
+      "commandId": "cmd-a7756cf88da47981fc"
+    },
+    {
+      "command": {
+        "bet": "bet-1ef5f0fc7c5afffd30",
+        "destination": {
+          "id": "design-e11913b5dfd48338d0",
+          "rev": 1
+        },
+        "evidence": [
+          "evidence-ffe38491a8ba7f5495"
+        ],
+        "id": "return-e926d5827298c3d2c2",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "problem-910614e4267b443c3f-output",
+          "rev": 3
+        },
+        "use": "part"
+      },
+      "commandId": "cmd-61e6db6621e7eacf06"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-2623b01827312469bb",
+              "rev": 1
+            },
+            "expectation": "Missing rows start at zero.",
+            "id": "check-f6c9553a85ec8096fe",
+            "method": "Read the count for two different IDs."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "bet-5e4a0e320a102daef4",
+        "hypothesis": "Read the value at the drink key.",
+        "id": "bet-5f9022bc22cf2c153d",
+        "inputs": [
+          {
+            "head": "accepted",
+            "ref": {
+              "id": "problem-910614e4267b443c3f-output",
+              "rev": 3
+            }
+          }
+        ],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "problem-29b2fde940b1862f76",
+        "procedure": "Read the count for two different IDs.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-a98303fb431512b781"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-5f9022bc22cf2c153d",
+        "candidate": {
+          "content": {
+            "text": "export const display = (row, counts, key) => counts[key(row)] ?? 0"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "3 0"
+            },
+            "description": "Chai has three orders and Coffee starts at zero.",
+            "id": "evidence-2b42f293cddb5bbb86"
+          }
+        ],
+        "id": "outcome-05525e292087ad7611",
+        "observation": "Chai has three orders and Coffee starts at zero.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-3a5110e5a8df1392d1"
+    },
+    {
+      "command": {
+        "bet": "bet-5f9022bc22cf2c153d",
+        "candidate": {
+          "id": "problem-29b2fde940b1862f76-output",
+          "rev": 1
+        },
+        "check": "check-f6c9553a85ec8096fe",
+        "evidence": [
+          "evidence-2b42f293cddb5bbb86"
+        ],
+        "id": "judgment-5e8d3218e56cd25d34",
+        "kind": "check",
+        "op": "review",
+        "reason": "Chai has three orders and Coffee starts at zero.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-be9809f3af511baea6"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-5f9022bc22cf2c153d",
+        "disposition": "accept",
+        "id": "settlement-a4ca60d509d6992b75",
+        "op": "settleBet",
+        "reason": "Chai has three orders and Coffee starts at zero."
+      },
+      "commandId": "cmd-6814807f35f4cdb46c"
+    },
+    {
+      "command": {
+        "bet": "bet-5f9022bc22cf2c153d",
+        "destination": {
+          "id": "design-e11913b5dfd48338d0",
+          "rev": 1
+        },
+        "evidence": [
+          "evidence-2b42f293cddb5bbb86"
+        ],
+        "id": "return-1f93233438d4ef3bb9",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "problem-29b2fde940b1862f76-output",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "cmd-27364c2802392bed2a"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "criterion-646d33c619c0d68213",
+              "rev": 1
+            },
+            "expectation": "One becomes two.",
+            "id": "check-0463cec3c90a23584d",
+            "method": "Increment one."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "bet-5e4a0e320a102daef4",
+        "hypothesis": "Add one.",
+        "id": "bet-3e65d8c9c60aea03b7",
+        "inputs": [],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [],
+        "problem": "problem-a8f0b6200308675ed9",
+        "procedure": "Increment one.",
+        "purpose": "improvement"
+      },
+      "commandId": "cmd-c45ef9799498d70ec7"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-3e65d8c9c60aea03b7",
+        "candidate": {
+          "content": {
+            "text": "export const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "2"
+            },
+            "description": "One order became two.",
+            "id": "evidence-2ae39aad132e90b750"
+          }
+        ],
+        "id": "outcome-81c5e492875f7c78d2",
+        "observation": "One order became two.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "cmd-6637cb0bf6332be674"
+    },
+    {
+      "command": {
+        "bet": "bet-3e65d8c9c60aea03b7",
+        "candidate": {
+          "id": "problem-a8f0b6200308675ed9-output",
+          "rev": 1
+        },
+        "check": "check-0463cec3c90a23584d",
+        "evidence": [
+          "evidence-2ae39aad132e90b750"
+        ],
+        "id": "judgment-f34086c2ff4b636347",
+        "kind": "check",
+        "op": "review",
+        "reason": "One order became two.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-53121e7a59800739c8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-3e65d8c9c60aea03b7",
+        "disposition": "accept",
+        "id": "settlement-66bbca5cde2f8eda98",
+        "op": "settleBet",
+        "reason": "One order became two."
+      },
+      "commandId": "cmd-f20556c8051595ddd5"
+    },
+    {
+      "command": {
+        "bet": "bet-3e65d8c9c60aea03b7",
+        "destination": {
+          "id": "design-e11913b5dfd48338d0",
+          "rev": 1
+        },
+        "evidence": [
+          "evidence-2ae39aad132e90b750"
+        ],
+        "id": "return-472b80a2525c30111d",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "problem-a8f0b6200308675ed9-output",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "cmd-5e8c1497f23e7d098a"
+    },
+    {
+      "command": {
+        "actualSteps": [],
+        "bet": "bet-5e4a0e320a102daef4",
+        "candidate": {
+          "content": {
+            "text": "export const key = drink => drink.id\nexport const display = (row, counts, key) => counts[key(row)] ?? 0\nexport const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "1 3\n1 4"
+            },
+            "description": "Coffee had one, Chai had three. Tapping Chai changed only its count to four.",
+            "id": "evidence-a30ca85620b8827b8e"
+          }
+        ],
+        "id": "outcome-09f23d33751c7adbf8",
+        "observation": "Coffee had one, Chai had three. Tapping Chai changed only its count to four.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "return-e926d5827298c3d2c2",
+          "return-1f93233438d4ef3bb9",
+          "return-472b80a2525c30111d"
+        ]
+      },
+      "commandId": "cmd-2f3636444b580a76e6"
+    },
+    {
+      "command": {
+        "bet": "bet-5e4a0e320a102daef4",
+        "candidate": {
+          "id": "root-output",
+          "rev": 1
+        },
+        "check": "check-8b12a4fcf3cf2bdbec",
+        "evidence": [
+          "evidence-a30ca85620b8827b8e"
+        ],
+        "id": "judgment-4959415bf869e7e35c",
+        "kind": "check",
+        "op": "review",
+        "reason": "Coffee had one, Chai had three. Tapping Chai changed only its count to four.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-c38abc27cd9c37d5d8"
+    },
+    {
+      "command": {
+        "bet": "bet-5e4a0e320a102daef4",
+        "candidate": {
+          "id": "root-output",
+          "rev": 1
+        },
+        "check": "interaction-0871e51ab13d2521e2",
+        "evidence": [
+          "evidence-a30ca85620b8827b8e"
+        ],
+        "id": "judgment-13d48e7c04463bf74a",
+        "kind": "check",
+        "op": "review",
+        "reason": "Coffee had one, Chai had three. Tapping Chai changed only its count to four.",
+        "verdict": "pass"
+      },
+      "commandId": "cmd-8847726d9b058682c8"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "bet-5e4a0e320a102daef4",
+        "disposition": "accept",
+        "id": "settlement-4e8f75a2c81b5625e8",
+        "op": "settleBet",
+        "reason": "Coffee had one, Chai had three. Tapping Chai changed only its count to four."
+      },
+      "commandId": "cmd-df46b6742511f47758"
+    }
+  ]
+}

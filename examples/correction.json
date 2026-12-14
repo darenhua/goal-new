@@ -1,0 +1,1384 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "Drink counter · correction",
+  "description": "Trace a user challenge to the exact criterion, verify the unchanged display and integrate a repaired identity.",
+  "marks": [
+    {
+      "version": 28,
+      "title": "Old contract",
+      "note": "Every part applies to a fixed menu.",
+      "problem": "app",
+      "bet": "app-b1"
+    },
+    {
+      "version": 30,
+      "title": "Challenge the key",
+      "note": "Three results are suspended. Increment still works.",
+      "problem": "identity",
+      "bet": null
+    },
+    {
+      "version": 46,
+      "title": "Repair identity",
+      "note": "The parent has no new acceptance. Display still pins the old key.",
+      "problem": "display",
+      "bet": null
+    },
+    {
+      "version": 55,
+      "title": "Resolve on the integrated version",
+      "note": "The original plan is unchanged. Increment was reused, display was reverified.",
+      "problem": "app",
+      "bet": "app-b2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "Tea and Coffee show the right counts throughout the tested journey."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Combine identity, display and increment.",
+          "id": "app-design"
+        },
+        "objective": "Keep each order with the drink the customer chose.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Drink counter"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "app-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Integrate the exact compatible parts into the counter."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "key",
+            "text": "A fixed list keeps counts by name."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 1
+        },
+        "id": "identity",
+        "idea": {
+          "hypothesis": "Use the current drink name.",
+          "id": "position"
+        },
+        "objective": "Decide which order count belongs to which drink.",
+        "op": "decompose",
+        "output": "identity-out",
+        "parent": "app",
+        "reason": "Separate Drink identity from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Drink identity",
+        "use": "part"
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "identity",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "identity",
+        "reason": "Keep Drink identity visible as a product responsibility"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "display-criterion",
+            "text": "Each label shows its own count."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 2
+        },
+        "id": "display",
+        "idea": {
+          "hypothesis": "Look up the displayed key.",
+          "id": "display-idea"
+        },
+        "objective": "Render the count for the chosen key.",
+        "op": "decompose",
+        "output": "display-out",
+        "parent": "app",
+        "reason": "Separate Display from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Display",
+        "use": "part"
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "display",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "display",
+        "reason": "Keep Display visible as a product responsibility"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "basis": [],
+        "criteria": [
+          {
+            "id": "increment-criterion",
+            "text": "Each click adds exactly one."
+          }
+        ],
+        "expected": {
+          "id": "app-design",
+          "rev": 3
+        },
+        "id": "increment",
+        "idea": {
+          "hypothesis": "Add one to a numeric value.",
+          "id": "increment-idea"
+        },
+        "objective": "Apply one order at a time.",
+        "op": "decompose",
+        "output": "increment-out",
+        "parent": "app",
+        "reason": "Separate Increment from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "app-design-slot",
+          "kind": "design"
+        },
+        "title": "Increment",
+        "use": "part"
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "basis": [],
+        "essential": true,
+        "expected": {
+          "id": "increment",
+          "rev": 1
+        },
+        "kind": "essential",
+        "op": "revise",
+        "problem": "increment",
+        "reason": "Keep Increment visible as a product responsibility"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "implement",
+            "text": "Implement the parts.",
+            "unit": "commit"
+          },
+          {
+            "after": [
+              "implement"
+            ],
+            "id": "bundle",
+            "text": "Integrate the counter.",
+            "unit": "pr"
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Implement the counter."
+        },
+        "expected": null,
+        "id": "steps",
+        "kind": "dag",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Separate build from integration"
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The fixed menu counts correctly.",
+            "id": "app-b1-q0",
+            "integration": true,
+            "method": "Tap Tea three times, then Coffee once."
+          }
+        ],
+        "hypothesis": "The fixed menu counts correctly.",
+        "id": "app-b1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "plannedSteps": [
+          {
+            "id": "implement",
+            "rev": 1
+          },
+          {
+            "id": "bundle",
+            "rev": 1
+          }
+        ],
+        "problem": "app",
+        "procedure": "Tap Tea three times, then Coffee once.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "key",
+              "rev": 1
+            },
+            "expectation": "A fixed name identifies the drink.",
+            "id": "id-b1-q0",
+            "integration": false,
+            "method": "Read the key twice."
+          }
+        ],
+        "forParentBet": "app-b1",
+        "hypothesis": "A fixed name identifies the drink.",
+        "id": "id-b1",
+        "inputs": [
+          {
+            "head": "current",
+            "ref": {
+              "id": "key",
+              "rev": 1
+            }
+          }
+        ],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "identity",
+        "procedure": "Read the key twice.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "bet": "id-b1",
+        "candidate": {
+          "content": {
+            "text": "export const key = d => d.name"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Tea → Tea on both reads."
+            },
+            "description": "Observation for id-b1",
+            "id": "id-b1-e"
+          }
+        ],
+        "id": "id-b1-obs",
+        "observation": "Tea → Tea on both reads.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "bet": "id-b1",
+        "candidate": {
+          "id": "identity-out",
+          "rev": 1
+        },
+        "check": "id-b1-q0",
+        "evidence": [
+          "id-b1-e"
+        ],
+        "id": "id-b1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Tea → Tea on both reads.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "id-b1",
+        "disposition": "accept",
+        "id": "id-b1-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-14"
+    },
+    {
+      "command": {
+        "bet": "id-b1",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "id-b1-e"
+        ],
+        "id": "id-b1-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "identity-out",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-15"
+    },
+    {
+      "command": {
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "display-criterion",
+              "rev": 1
+            },
+            "expectation": "Labels and counts agree.",
+            "id": "display-b1-q0",
+            "integration": false,
+            "method": "Read each count after the current identity test."
+          }
+        ],
+        "feedback": [],
+        "forParentBet": "app-b1",
+        "hypothesis": "Labels and counts agree.",
+        "id": "display-b1",
+        "inputs": [
+          {
+            "head": "current",
+            "ref": {
+              "id": "key",
+              "rev": 1
+            }
+          },
+          {
+            "head": "accepted",
+            "ref": {
+              "id": "identity-out",
+              "rev": 1
+            }
+          }
+        ],
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "display",
+        "procedure": "Read each count after the current identity test.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-16"
+    },
+    {
+      "command": {
+        "bet": "display-b1",
+        "candidate": {
+          "content": {
+            "text": "export const display = (row, counts, key) => counts[key(row)] ?? 0"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Tea 3, Coffee 1. Each label keeps its own count."
+            },
+            "description": "Observation for display-b1",
+            "id": "display-b1-e"
+          }
+        ],
+        "id": "display-b1-obs",
+        "observation": "Tea 3, Coffee 1. Each label keeps its own count.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-17"
+    },
+    {
+      "command": {
+        "bet": "display-b1",
+        "candidate": {
+          "id": "display-out",
+          "rev": 1
+        },
+        "check": "display-b1-q0",
+        "evidence": [
+          "display-b1-e"
+        ],
+        "id": "display-b1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Tea 3, Coffee 1. Each label keeps its own count.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-18"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "display-b1",
+        "disposition": "accept",
+        "id": "display-b1-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-19"
+    },
+    {
+      "command": {
+        "bet": "display-b1",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "display-b1-e"
+        ],
+        "id": "display-b1-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "display-out",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-20"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "increment-criterion",
+              "rev": 1
+            },
+            "expectation": "A click adds one.",
+            "id": "increment-b1-q0",
+            "integration": false,
+            "method": "Evaluate 0 and 3."
+          }
+        ],
+        "forParentBet": "app-b1",
+        "hypothesis": "A click adds one.",
+        "id": "increment-b1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "increment",
+        "procedure": "Evaluate 0 and 3.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-21"
+    },
+    {
+      "command": {
+        "bet": "increment-b1",
+        "candidate": {
+          "content": {
+            "text": "export const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "0 → 1 and 3 → 4."
+            },
+            "description": "Observation for increment-b1",
+            "id": "increment-b1-e"
+          }
+        ],
+        "id": "increment-b1-obs",
+        "observation": "0 → 1 and 3 → 4.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-22"
+    },
+    {
+      "command": {
+        "bet": "increment-b1",
+        "candidate": {
+          "id": "increment-out",
+          "rev": 1
+        },
+        "check": "increment-b1-q0",
+        "evidence": [
+          "increment-b1-e"
+        ],
+        "id": "increment-b1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "0 → 1 and 3 → 4.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-23"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "increment-b1",
+        "disposition": "accept",
+        "id": "increment-b1-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-24"
+    },
+    {
+      "command": {
+        "bet": "increment-b1",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "increment-b1-e"
+        ],
+        "id": "increment-b1-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "increment-out",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-25"
+    },
+    {
+      "command": {
+        "actualSteps": [
+          {
+            "planned": {
+              "id": "implement",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Parts implemented."
+            }
+          },
+          {
+            "planned": {
+              "id": "bundle",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Fixed menu check passed."
+            }
+          }
+        ],
+        "bet": "app-b1",
+        "candidate": {
+          "content": {
+            "text": "export const key = d => d.name\nexport const display = (row, counts, key) => counts[key(row)] ?? 0\nexport const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Tea 3 and Coffee 1 on the fixed menu."
+            },
+            "description": "Observation for app-b1",
+            "id": "app-b1-e"
+          }
+        ],
+        "id": "app-b1-obs",
+        "observation": "Tea 3 and Coffee 1 on the fixed menu.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "id-b1-return",
+          "display-b1-return",
+          "increment-b1-return"
+        ]
+      },
+      "commandId": "doc-26"
+    },
+    {
+      "command": {
+        "bet": "app-b1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "app-b1-q0",
+        "evidence": [
+          "app-b1-e"
+        ],
+        "id": "app-b1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Tea 3 and Coffee 1 on the fixed menu.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-27"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "app-b1",
+        "disposition": "accept",
+        "id": "app-b1-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-28"
+    },
+    {
+      "command": {
+        "challenge": {
+          "id": "key",
+          "rev": 1
+        },
+        "id": "rename",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "text": "Tea loses three orders when renamed to Chai. The count should follow the drink."
+      },
+      "commandId": "doc-29"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "rename",
+        "id": "key-cause",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The name is mutable. The display relies on that key too.",
+        "source": {
+          "id": "key",
+          "rev": 1
+        },
+        "subject": {
+          "id": "rename",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-30"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          },
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "key",
+          "rev": 1
+        },
+        "kind": "anchor",
+        "op": "revise",
+        "problem": "identity",
+        "reason": "Clarify identity",
+        "text": "Use a stable drink ID across swap and rename."
+      },
+      "commandId": "doc-31"
+    },
+    {
+      "command": {
+        "anchors": [
+          {
+            "id": "identity-design-slot",
+            "text": "Integrate what this investigation or component establishes."
+          }
+        ],
+        "basis": [],
+        "content": {
+          "text": "Integrate the exact compatible parts into the counter."
+        },
+        "expected": null,
+        "kind": "spec",
+        "op": "revise",
+        "problem": "identity",
+        "reason": "Specify where child contributions return"
+      },
+      "commandId": "doc-32"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "criteria": [
+          {
+            "id": "migration-criterion",
+            "text": "Historical orders keep their keys."
+          }
+        ],
+        "expected": {
+          "id": "position",
+          "rev": 1
+        },
+        "id": "migration",
+        "idea": {
+          "hypothesis": "Map each name to its durable ID.",
+          "id": "migration-idea"
+        },
+        "objective": "Recover counts saved by name.",
+        "op": "decompose",
+        "output": "migration-out",
+        "parent": "identity",
+        "reason": "Separate Migrate names from its parent",
+        "retention": "retained",
+        "returnTo": {
+          "anchor": "identity-design-slot",
+          "kind": "design"
+        },
+        "title": "Migrate names",
+        "use": "part"
+      },
+      "commandId": "doc-33"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "hypothesis": "Use a stable identifier after migration.",
+        "id": "durable",
+        "investigations": [],
+        "op": "addIdea",
+        "parts": [
+          "migration"
+        ],
+        "problem": "identity"
+      },
+      "commandId": "doc-34"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "expected": {
+          "id": "position",
+          "rev": 2
+        },
+        "idea": {
+          "id": "durable",
+          "rev": 1
+        },
+        "kind": "selection",
+        "op": "revise",
+        "problem": "identity",
+        "reason": "Try Use a stable identifier after migration."
+      },
+      "commandId": "doc-35"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "Counts follow drinks through swap and rename.",
+            "id": "app-b2-q0",
+            "integration": true,
+            "method": "Swap, rename, then increment Chai."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "hypothesis": "Counts follow drinks through swap and rename.",
+        "id": "app-b2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "app-b1",
+          "reason": "Repair the reported loss."
+        },
+        "plannedSteps": [
+          {
+            "id": "implement",
+            "rev": 1
+          },
+          {
+            "id": "bundle",
+            "rev": 1
+          }
+        ],
+        "problem": "app",
+        "procedure": "Swap, rename, then increment Chai.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-36"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "key",
+              "rev": 2
+            },
+            "expectation": "The identity survives both edits.",
+            "id": "id-b2-q0",
+            "integration": true,
+            "method": "Compare keys after swap and rename."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "forParentBet": "app-b2",
+        "hypothesis": "The identity survives both edits.",
+        "id": "id-b2",
+        "inputs": [
+          {
+            "head": "current",
+            "ref": {
+              "id": "key",
+              "rev": 2
+            }
+          }
+        ],
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "id-b1",
+          "reason": "Test the revised approach"
+        },
+        "problem": "identity",
+        "procedure": "Compare keys after swap and rename.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-37"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "key-cause",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "migration-criterion",
+              "rev": 1
+            },
+            "expectation": "The count survives migration.",
+            "id": "migrate-q0",
+            "integration": false,
+            "method": "Map Tea to ID 7."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "forParentBet": "id-b2",
+        "hypothesis": "The count survives migration.",
+        "id": "migrate",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "migration",
+        "procedure": "Map Tea to ID 7.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-38"
+    },
+    {
+      "command": {
+        "bet": "migrate",
+        "candidate": {
+          "content": {
+            "text": "const migrate=(menu,counts)=>Object.fromEntries(menu.map(d=>[d.id,counts[d.name]]))"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "ID 7 has three orders."
+            },
+            "description": "Observation for migrate",
+            "id": "migrate-e"
+          }
+        ],
+        "id": "migrate-obs",
+        "observation": "ID 7 has three orders.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-39"
+    },
+    {
+      "command": {
+        "bet": "migrate",
+        "candidate": {
+          "id": "migration-out",
+          "rev": 1
+        },
+        "check": "migrate-q0",
+        "evidence": [
+          "migrate-e"
+        ],
+        "id": "migrate-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "ID 7 has three orders.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-40"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "migrate",
+        "disposition": "accept",
+        "id": "migrate-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-41"
+    },
+    {
+      "command": {
+        "bet": "migrate",
+        "destination": {
+          "id": "identity-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "migrate-e"
+        ],
+        "id": "migrate-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "migration-out",
+          "rev": 1
+        },
+        "use": "part"
+      },
+      "commandId": "doc-42"
+    },
+    {
+      "command": {
+        "bet": "id-b2",
+        "candidate": {
+          "content": {
+            "text": "export const key = drink => drink.id"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Swapping and renaming both keep ID 7."
+            },
+            "description": "Observation for id-b2",
+            "id": "id-b2-e"
+          }
+        ],
+        "id": "id-b2-obs",
+        "observation": "Swapping and renaming both keep ID 7.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "migrate-return"
+        ]
+      },
+      "commandId": "doc-43"
+    },
+    {
+      "command": {
+        "bet": "id-b2",
+        "candidate": {
+          "id": "identity-out",
+          "rev": 2
+        },
+        "check": "id-b2-q0",
+        "evidence": [
+          "id-b2-e"
+        ],
+        "id": "id-b2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Swapping and renaming both keep ID 7.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-44"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "id-b2",
+        "disposition": "accept",
+        "id": "id-b2-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-45"
+    },
+    {
+      "command": {
+        "bet": "id-b2",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "id-b2-e"
+        ],
+        "id": "id-b2-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "identity-out",
+          "rev": 2
+        },
+        "use": "part"
+      },
+      "commandId": "doc-46"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "rename",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "display-criterion",
+              "rev": 1
+            },
+            "expectation": "Labels and counts agree.",
+            "id": "display-b2-q0",
+            "integration": false,
+            "method": "Read each count after the current identity test."
+          }
+        ],
+        "feedback": [
+          "rename"
+        ],
+        "forParentBet": "app-b2",
+        "hypothesis": "Labels and counts agree.",
+        "id": "display-b2",
+        "inputs": [
+          {
+            "head": "current",
+            "ref": {
+              "id": "key",
+              "rev": 2
+            }
+          },
+          {
+            "head": "accepted",
+            "ref": {
+              "id": "identity-out",
+              "rev": 2
+            }
+          }
+        ],
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "display-b1",
+          "reason": "Repeat display checks on the new identity."
+        },
+        "problem": "display",
+        "procedure": "Read each count after the current identity test.",
+        "purpose": "reassessment"
+      },
+      "commandId": "doc-47"
+    },
+    {
+      "command": {
+        "bet": "display-b2",
+        "candidate": {
+          "content": {
+            "text": "export const display = (row, counts, key) => counts[key(row)] ?? 0"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Tea 3, Coffee 1. Each label keeps its own count."
+            },
+            "description": "Observation for display-b2",
+            "id": "display-b2-e"
+          }
+        ],
+        "id": "display-b2-obs",
+        "observation": "Tea 3, Coffee 1. Each label keeps its own count.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-48"
+    },
+    {
+      "command": {
+        "bet": "display-b2",
+        "candidate": {
+          "id": "display-out",
+          "rev": 2
+        },
+        "check": "display-b2-q0",
+        "evidence": [
+          "display-b2-e"
+        ],
+        "id": "display-b2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Tea 3, Coffee 1. Each label keeps its own count.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-49"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "display-b2",
+        "disposition": "reverify",
+        "id": "display-b2-s",
+        "op": "settleBet",
+        "reason": "Same content, checked with the new dependency pins."
+      },
+      "commandId": "doc-50"
+    },
+    {
+      "command": {
+        "bet": "display-b2",
+        "destination": {
+          "id": "app-design-slot",
+          "rev": 1
+        },
+        "evidence": [
+          "display-b2-e"
+        ],
+        "id": "display-b2-return",
+        "op": "returnResult",
+        "outcome": "accepted",
+        "result": {
+          "id": "display-out",
+          "rev": 2
+        },
+        "use": "part"
+      },
+      "commandId": "doc-51"
+    },
+    {
+      "command": {
+        "actualSteps": [
+          {
+            "planned": {
+              "id": "implement",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Key migration"
+            }
+          },
+          {
+            "realized": {
+              "text": "Extra regression example"
+            }
+          },
+          {
+            "planned": {
+              "id": "bundle",
+              "rev": 1
+            },
+            "realized": {
+              "text": "Integrated the saved menu and checked both interactions."
+            }
+          }
+        ],
+        "bet": "app-b2",
+        "candidate": {
+          "content": {
+            "text": "export const key = drink => drink.id\nexport const display = (row, counts, key) => counts[key(row)] ?? 0\nexport const increment = n => n + 1"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "Coffee 1, Chai 3. Tap Chai and it reaches 4."
+            },
+            "description": "Observation for app-b2",
+            "id": "app-b2-e"
+          }
+        ],
+        "id": "app-b2-obs",
+        "observation": "Coffee 1, Chai 3. Tap Chai and it reaches 4.",
+        "op": "recordOutcome",
+        "usedReturns": [
+          "id-b2-return",
+          "display-b2-return",
+          "increment-b1-return"
+        ]
+      },
+      "commandId": "doc-52"
+    },
+    {
+      "command": {
+        "bet": "app-b2",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "app-b2-q0",
+        "evidence": [
+          "app-b2-e"
+        ],
+        "id": "app-b2-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Coffee 1, Chai 3. Tap Chai and it reaches 4.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-53"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "app-b2",
+        "disposition": "accept",
+        "id": "app-b2-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-54"
+    },
+    {
+      "command": {
+        "correctiveBets": [
+          "id-b2",
+          "display-b2",
+          "app-b2"
+        ],
+        "disposition": "resolved",
+        "feedback": "rename",
+        "id": "rename-resolved",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The swap and rename tests passed on the integrated result.",
+        "resolution": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "subject": {
+          "id": "rename",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-55"
+    }
+  ]
+}

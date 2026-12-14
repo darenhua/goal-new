@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.sqlite3 binary
+dist/*.html linguist-generated=true
+eval/*.json linguist-generated=true
+evidence/** linguist-generated=true
+examples/*.json linguist-generated=true
+vendor/** linguist-vendored=true

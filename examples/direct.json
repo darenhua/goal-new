@@ -1,0 +1,337 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "One counter",
+  "description": "A direct improvement and a follow-up. No specification document or plan is required.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "First improvement",
+      "note": "A single check and judgment establish the first output.",
+      "problem": "app",
+      "bet": "tap"
+    },
+    {
+      "version": 8,
+      "title": "New intent",
+      "note": "The first acceptance remains in history. The updated criterion needs new proof.",
+      "problem": "app",
+      "bet": null
+    },
+    {
+      "version": 14,
+      "title": "Carry the work forward",
+      "note": "Two accepted versions, with the earlier candidate as the new baseline.",
+      "problem": "app",
+      "bet": "clear"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "Every tap adds one."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Keep one integer in memory.",
+          "id": "app-design"
+        },
+        "objective": "Let a barista count orders in a single tap.",
+        "op": "init",
+        "output": "app-out",
+        "title": "One counter"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "A tap changes 0 to 1.",
+            "id": "tap-q0",
+            "integration": false,
+            "method": "Tap once and read the count."
+          }
+        ],
+        "hypothesis": "A tap changes 0 to 1.",
+        "id": "tap",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Tap once and read the count.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "tap",
+        "candidate": {
+          "content": {
+            "text": "let count=0; function tap(){return ++count}"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "0 → 1 on one tap."
+            },
+            "description": "Observation for tap",
+            "id": "tap-e"
+          }
+        ],
+        "id": "tap-obs",
+        "observation": "0 → 1 on one tap.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "tap",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "tap-q0",
+        "evidence": [
+          "tap-e"
+        ],
+        "id": "tap-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "0 → 1 on one tap.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "tap",
+        "disposition": "accept",
+        "id": "tap-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "id": "new-shift",
+        "kind": "feedback",
+        "op": "review",
+        "subject": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "text": "Can we clear it for the next shift?"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "disposition": "correct",
+        "feedback": "new-shift",
+        "id": "shift",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The objective needs a separate reset action.",
+        "source": {
+          "id": "app",
+          "rev": 1
+        },
+        "subject": {
+          "id": "new-shift",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-7"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "new-shift",
+            "rev": 1
+          },
+          {
+            "id": "shift",
+            "rev": 1
+          }
+        ],
+        "criteria": [
+          "contract",
+          {
+            "id": "reset",
+            "text": "Reset clears the count."
+          }
+        ],
+        "expected": {
+          "id": "app",
+          "rev": 1
+        },
+        "kind": "formulation",
+        "objective": "Count orders in one tap and start each shift at zero.",
+        "op": "revise",
+        "problem": "app",
+        "reason": "Add the reset requirement"
+      },
+      "commandId": "doc-8"
+    },
+    {
+      "command": {
+        "basis": [
+          {
+            "id": "shift",
+            "rev": 1
+          }
+        ],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "A tap adds one and reset clears it.",
+            "id": "clear-q0",
+            "integration": false,
+            "method": "Tap twice, reset, then tap again."
+          },
+          {
+            "criterion": {
+              "id": "reset",
+              "rev": 1
+            },
+            "expectation": "A tap adds one and reset clears it.",
+            "id": "clear-q1",
+            "integration": false,
+            "method": "Tap twice, reset, then tap again."
+          }
+        ],
+        "feedback": [
+          "new-shift"
+        ],
+        "hypothesis": "A tap adds one and reset clears it.",
+        "id": "clear",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "tap",
+          "reason": "Support the next shift"
+        },
+        "problem": "app",
+        "procedure": "Tap twice, reset, then tap again.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-9"
+    },
+    {
+      "command": {
+        "bet": "clear",
+        "candidate": {
+          "content": {
+            "text": "let count=0; function tap(){return ++count} function reset(){return count=0}"
+          },
+          "needs": []
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "0 → 1 → 2 → 0 → 1."
+            },
+            "description": "Observation for clear",
+            "id": "clear-e"
+          }
+        ],
+        "id": "clear-obs",
+        "observation": "0 → 1 → 2 → 0 → 1.",
+        "op": "recordOutcome",
+        "usedReturns": []
+      },
+      "commandId": "doc-10"
+    },
+    {
+      "command": {
+        "bet": "clear",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "clear-q0",
+        "evidence": [
+          "clear-e"
+        ],
+        "id": "clear-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "0 → 1 → 2 → 0 → 1.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-11"
+    },
+    {
+      "command": {
+        "bet": "clear",
+        "candidate": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "check": "clear-q1",
+        "evidence": [
+          "clear-e"
+        ],
+        "id": "clear-j1",
+        "kind": "check",
+        "op": "review",
+        "reason": "0 → 1 → 2 → 0 → 1.",
+        "verdict": "pass"
+      },
+      "commandId": "doc-12"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "clear",
+        "disposition": "accept",
+        "id": "clear-s",
+        "op": "settleBet",
+        "reason": "Behavior matches the planned observation and advances the goal."
+      },
+      "commandId": "doc-13"
+    },
+    {
+      "command": {
+        "correctiveBets": [
+          "clear"
+        ],
+        "disposition": "resolved",
+        "feedback": "new-shift",
+        "id": "new-shift-resolved",
+        "kind": "decision",
+        "op": "review",
+        "reason": "The reset action cleared two orders without changing tap behavior.",
+        "resolution": {
+          "id": "app-out",
+          "rev": 2
+        },
+        "subject": {
+          "id": "new-shift",
+          "rev": 1
+        }
+      },
+      "commandId": "doc-14"
+    }
+  ]
+}

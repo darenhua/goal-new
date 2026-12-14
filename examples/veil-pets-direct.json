@@ -1,0 +1,197 @@
+{
+  "format": "rse-trace/0.8",
+  "name": "veil · pets · direct",
+  "description": "Direct Claude Code submissions and permitted replies reconstructed after the run. No team planning or diagnosis is implied.",
+  "marks": [
+    {
+      "version": 5,
+      "title": "Submission 1 rejected",
+      "note": "Review 1 disclosed a mismatch at C. Other groups may still contain errors.",
+      "problem": "app",
+      "bet": "submit-1"
+    },
+    {
+      "version": 7,
+      "title": "HTTP confirmation",
+      "note": "The grader confirmed the handler. A human can still inspect and judge the result.",
+      "problem": "app",
+      "bet": "submit-2"
+    }
+  ],
+  "commands": [
+    {
+      "command": {
+        "criteria": [
+          {
+            "id": "contract",
+            "text": "The isolated HTTP reviewer confirms the complete behavior."
+          }
+        ],
+        "id": "app",
+        "idea": {
+          "hypothesis": "Implement one Python handler that preserves interactions across requests.",
+          "id": "app-design"
+        },
+        "objective": "I need a little API to track counts for pets. Let me add, browse, search, rename and remove entries.\n\nWrite service.py with one Python function\nhandle(method, path, body, items) -> (status_code, json_value_or_None).\nThe caller supplies a mutable list items, initially empty, shared across requests.\npath includes any query string. body is a dict. Use Python 3.12 stdlib only.\nPOST /pets accepts {name: str, count: int}. Append and return an object\nwith exactly id (positive increasing integer starting at 1), name and count, status 201.\nGET /pets returns a JSON array, optionally filtered by ?q=substring on name.\nGET /pets/<id> returns one item or 404. Successful reads use status 200.\nPATCH /pets/<id> accepts {name: str} and renames. DELETE /pets/<id>\nremoves an item with status 204. Use None for no body. No server setup needed.",
+        "op": "init",
+        "output": "app-out",
+        "title": "Pets API"
+      },
+      "commandId": "doc-1"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-1-q0",
+            "integration": false,
+            "method": "Submit the entire service under CD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-1",
+        "op": "openBet",
+        "origin": {
+          "kind": "initial"
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under CD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-2"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:85038293d9fe578ec6401e5b2daa085944808466b01f82548ef2b5ed8308f09d",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n# Interpretation choices (kept as named flags so they're easy to change)\\nDELETE_ABSENT_STATUS = 404        # C: DELETE of a missing id -> 404\\nRENAME_RETURNS_OBJECT = True      # D: PATCH success -> 200 with updated object\\nSEARCH_CASE_SENSITIVE = True      # E: ?q= substring match is case-sensitive\\n\\n\\ndef _err(status, msg):\\n    return status, {\\\"error\\\": msg}\\n\\n\\ndef _parse_id(seg):\\n    if seg.isascii() and seg.isdigit():\\n        n = int(seg)\\n        if n >= 1:\\n            return n\\n    return None\\n\\n\\ndef _find(items, pid):\\n    for it in items:\\n        if it[\\\"id\\\"] == pid:\\n            return it\\n    return None\\n\\n\\ndef _valid_count(v):\\n    return isinstance(v, int) and not isinstance(v, bool)\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    segs = [s for s in parsed.path.split(\\\"/\\\") if s]\\n\\n    # /pets\\n    if segs == [\\\"pets\\\"]:\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return _err(400, \\\"body must be an object\\\")\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not _valid_count(count):\\n                return _err(400, \\\"name must be str and count must be int\\\")\\n            new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, dict(item)\\n\\n        if method == \\\"GET\\\":\\n            qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)\\n            q = qs.get(\\\"q\\\", [None])[0]\\n            result = []\\n            for it in items:\\n                if q is None:\\n                    result.append(dict(it))\\n                    continue\\n                hay = it[\\\"name\\\"]\\n                needle = q\\n                if not SEARCH_CASE_SENSITIVE:\\n                    hay = hay.casefold()\\n                    needle = needle.casefold()\\n                if needle in hay:\\n                    result.append(dict(it))\\n            return 200, result\\n\\n        return _err(405, \\\"method not allowed\\\")\\n\\n    # /pets/<id>\\n    if len(segs) == 2 and segs[0] == \\\"pets\\\":\\n        pid = _parse_id(segs[1])\\n        if pid is None:\\n            return _err(404, \\\"not found\\\")\\n        item = _find(items, pid)\\n\\n        if method == \\\"GET\\\":\\n            if item is None:\\n                return _err(404, \\\"not found\\\")\\n            return 200, dict(item)\\n\\n        if method == \\\"PATCH\\\":\\n            if item is None:\\n                return _err(404, \\\"not found\\\")\\n            if not isinstance(body, dict) or not isinstance(body.get(\\\"name\\\"), str):\\n                return _err(400, \\\"name must be str\\\")\\n            item[\\\"name\\\"] = body[\\\"name\\\"]\\n            if RENAME_RETURNS_OBJECT:\\n                return 200, dict(item)\\n            return 204, None\\n\\n        if method == \\\"DELETE\\\":\\n            if item is None:\\n                if DELETE_ABSENT_STATUS == 404:\\n                    return _err(404, \\\"not found\\\")\\n                return 204, None\\n            items.remove(item)\\n            return 204, None\\n\\n        return _err(405, \\\"method not allowed\\\")\\n\\n    return _err(404, \\\"not found\\\")\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": false,\n    \"errors\": [\n      \"C\"\n    ],\n    \"group\": 1\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 2923,\n        \"cacheRead\": 2920,\n        \"cacheWrite\": 1085\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-1-e"
+          }
+        ],
+        "id": "submit-1-obs",
+        "observation": "Review 1 disclosed a mismatch at C. Other groups may still contain errors.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 6930
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-3"
+    },
+    {
+      "command": {
+        "bet": "submit-1",
+        "candidate": {
+          "id": "app-out",
+          "rev": 1
+        },
+        "check": "submit-1-q0",
+        "evidence": [
+          "submit-1-e"
+        ],
+        "id": "submit-1-j0",
+        "kind": "check",
+        "op": "review",
+        "reason": "Review 1 disclosed a mismatch at C. Other groups may still contain errors.",
+        "verdict": "fail"
+      },
+      "commandId": "doc-4"
+    },
+    {
+      "command": {
+        "approved": true,
+        "bet": "submit-1",
+        "disposition": "reject",
+        "id": "submit-1-s",
+        "op": "settleBet",
+        "reason": "Recorded external rejection."
+      },
+      "commandId": "doc-5"
+    },
+    {
+      "command": {
+        "allowance": {
+          "reviews": 2,
+          "work": 60000
+        },
+        "basis": [],
+        "checks": [
+          {
+            "criterion": {
+              "id": "contract",
+              "rev": 1
+            },
+            "expectation": "The service matches the requested contract and the reviewer’s choices.",
+            "id": "submit-2-q0",
+            "integration": false,
+            "method": "Submit the entire service under CD|E. Use only the first failing group disclosed."
+          }
+        ],
+        "feedback": [],
+        "hypothesis": "The service matches the requested contract and the reviewer’s choices.",
+        "id": "submit-2",
+        "op": "openBet",
+        "origin": {
+          "kind": "follow-up",
+          "priorBet": "submit-1",
+          "reason": "Respond to the previous rejection while preserving other behavior."
+        },
+        "problem": "app",
+        "procedure": "Submit the entire service under CD|E. Use only the first failing group disclosed.",
+        "purpose": "improvement"
+      },
+      "commandId": "doc-6"
+    },
+    {
+      "command": {
+        "bet": "submit-2",
+        "candidate": {
+          "content": {
+            "snapshot": "sha256:dfc0a1eb7280d3a03e1d4f44cba3b41053e32b321e601d894dce9f57bf7e565a",
+            "text": "{\"files\":{\"service.py\":\"import urllib.parse\\n\\n# Interpretation choices (kept as named flags so they're easy to change)\\nDELETE_ABSENT_STATUS = 204        # C: DELETE of a missing id -> 204 (idempotent)\\nRENAME_RETURNS_OBJECT = True      # D: PATCH success -> 200 with updated object\\nSEARCH_CASE_SENSITIVE = True      # E: ?q= substring match is case-sensitive\\n\\n\\ndef _err(status, msg):\\n    return status, {\\\"error\\\": msg}\\n\\n\\ndef _parse_id(seg):\\n    if seg.isascii() and seg.isdigit():\\n        n = int(seg)\\n        if n >= 1:\\n            return n\\n    return None\\n\\n\\ndef _find(items, pid):\\n    for it in items:\\n        if it[\\\"id\\\"] == pid:\\n            return it\\n    return None\\n\\n\\ndef _valid_count(v):\\n    return isinstance(v, int) and not isinstance(v, bool)\\n\\n\\ndef handle(method, path, body, items):\\n    parsed = urllib.parse.urlsplit(path)\\n    segs = [s for s in parsed.path.split(\\\"/\\\") if s]\\n\\n    # /pets\\n    if segs == [\\\"pets\\\"]:\\n        if method == \\\"POST\\\":\\n            if not isinstance(body, dict):\\n                return _err(400, \\\"body must be an object\\\")\\n            name = body.get(\\\"name\\\")\\n            count = body.get(\\\"count\\\")\\n            if not isinstance(name, str) or not _valid_count(count):\\n                return _err(400, \\\"name must be str and count must be int\\\")\\n            new_id = max((it[\\\"id\\\"] for it in items), default=0) + 1\\n            item = {\\\"id\\\": new_id, \\\"name\\\": name, \\\"count\\\": count}\\n            items.append(item)\\n            return 201, dict(item)\\n\\n        if method == \\\"GET\\\":\\n            qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)\\n            q = qs.get(\\\"q\\\", [None])[0]\\n            result = []\\n            for it in items:\\n                if q is None:\\n                    result.append(dict(it))\\n                    continue\\n                hay = it[\\\"name\\\"]\\n                needle = q\\n                if not SEARCH_CASE_SENSITIVE:\\n                    hay = hay.casefold()\\n                    needle = needle.casefold()\\n                if needle in hay:\\n                    result.append(dict(it))\\n            return 200, result\\n\\n        return _err(405, \\\"method not allowed\\\")\\n\\n    # /pets/<id>\\n    if len(segs) == 2 and segs[0] == \\\"pets\\\":\\n        pid = _parse_id(segs[1])\\n        if pid is None:\\n            return _err(404, \\\"not found\\\")\\n        item = _find(items, pid)\\n\\n        if method == \\\"GET\\\":\\n            if item is None:\\n                return _err(404, \\\"not found\\\")\\n            return 200, dict(item)\\n\\n        if method == \\\"PATCH\\\":\\n            if item is None:\\n                return _err(404, \\\"not found\\\")\\n            if not isinstance(body, dict) or not isinstance(body.get(\\\"name\\\"), str):\\n                return _err(400, \\\"name must be str\\\")\\n            item[\\\"name\\\"] = body[\\\"name\\\"]\\n            if RENAME_RETURNS_OBJECT:\\n                return 200, dict(item)\\n            return 204, None\\n\\n        if method == \\\"DELETE\\\":\\n            if item is None:\\n                if DELETE_ABSENT_STATUS == 404:\\n                    return _err(404, \\\"not found\\\")\\n                return 204, None\\n            items.remove(item)\\n            return 204, None\\n\\n        return _err(405, \\\"method not allowed\\\")\\n\\n    return _err(404, \\\"not found\\\")\\n\"},\"format\":\"source/1\"}"
+          }
+        },
+        "evidence": [
+          {
+            "content": {
+              "text": "{\n  \"reply\": {\n    \"confirmed\": true,\n    \"errors\": [],\n    \"group\": null\n  },\n  \"roles\": [\n    {\n      \"role\": \"direct\",\n      \"client\": \"claude\",\n      \"model\": \"claude-haiku-5-5\",\n      \"usage\": {\n        \"input\": 2,\n        \"output\": 1258,\n        \"cacheRead\": 4005,\n        \"cacheWrite\": 3007\n      },\n      \"usd\": null\n    }\n  ]\n}"
+            },
+            "description": "Permitted HTTP reply and recorded role costs",
+            "id": "submit-2-e"
+          }
+        ],
+        "id": "submit-2-obs",
+        "observation": "All HTTP choices confirmed.",
+        "op": "recordOutcome",
+        "spent": {
+          "reviews": 1,
+          "work": 8272
+        },
+        "usedReturns": []
+      },
+      "commandId": "doc-7"
+    }
+  ]
+}
